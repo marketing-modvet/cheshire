@@ -168,7 +168,7 @@ function renderVenueList(d){
   var out='';
   D.districts.filter(function(x){return !d||x.name===d}).forEach(function(x){
     var vs=D.venues.filter(function(v){return v.district===x.name});
-    out+='<div class="dist"><div><h2>'+esc(x.name)+'</h2><span class="kicker">'+esc(x.where)+'</span><p class="lead" style="font-size:.95rem">'+esc(x.desc)+'</p><div class="chips"><span class="chip gold">'+x.venues+' площадок</span><span class="chip gold">'+fmt(x.capacity)+' зрителей</span><span class="chip gold">'+x.beds+' спальных мест</span></div></div><div class="grid">'+vs.map(vcard).join('')+'</div></div>';
+    out+='<div class="dist"><div class="dhead">'+(x.key?'<div class="dimg zoom"><img src="img/districts/'+x.key+'.jpg" alt="'+esc(x.name)+'" loading="lazy" onerror="this.parentNode.remove()"></div>':'')+'<div class="dtext"><span class="kicker">'+esc(x.where)+'</span><h2>'+esc(x.name)+'</h2>'+(x.tagline?'<p class="dtag">'+esc(x.tagline)+'</p>':'')+'<p class="lead" style="font-size:.98rem">'+esc(x.desc)+'</p>'+(x.desc2?'<p class="lead" style="font-size:.98rem;margin-top:0">'+esc(x.desc2)+'</p>':'')+'<div class="chips"><span class="chip gold">'+x.venues+' площадок</span><span class="chip gold">'+fmt(x.capacity)+' зрителей</span><span class="chip gold">'+x.beds+' спальных мест</span></div></div></div><div class="grid">'+vs.map(vcard).join('')+'</div></div>';
   });
   $('#vlist').innerHTML=out;
 }
