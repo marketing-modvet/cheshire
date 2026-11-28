@@ -251,7 +251,7 @@ function activities(){
   var h='<span class="kicker">Целый месяц в Лорисанне</span><h1>Мероприятия и активности фестиваля</h1><p class="lead">'+esc(E.intro)+'</p>'+
   '<a class="feature" href="#/rules"><span class="evi big">'+ic('lute')+'</span><div><span class="where">Главное событие · первый тур 1–7 декабря</span><h3>Музыкальный конкурс «Двенадцать Струн Лорисанны»</h3><p>Двенадцать участников, шесть районов, пять обязательных выступлений. Правила, призы и ставки — в соседних разделах.</p></div></a>'+
   '<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
-  if(A&&A.items&&A.items.length){
+  if(A&&A.items&&A.items.length&&!A.hidden){
     h+='<h2 style="margin-top:2.4rem">'+esc(E.team_title)+'</h2>'+(A.draft?'<p><span class="draft">ЧЕРНОВИК · идеи для выбора и правок</span></p>':'')+'<p class="lead">'+esc(A.intro)+'</p><div class="grid" style="margin-top:1.2rem">'+
     A.items.map(function(a){return '<div class="panel act"><span class="where">'+esc(a.where)+'</span><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.what)+'</p><div class="row"><b>Подходит:</b> '+esc(a.who)+'</div><div class="row"><b>Награда:</b> '+esc(a.reward)+'</div></div>'}).join('')+'</div>';
   }
