@@ -99,7 +99,7 @@ function venueImg(v){
 }
 function rentTxt(v){return v.rent?fmt(v.rent)+' GP / сутки':'по запросу'}
 function vcard(v){
-  return '<a class="vcard" href="#/venues/'+v.id+'">'+venueImg(v)+'<div class="body"><h3>'+esc(v.name)+'</h3><span class="kicker">'+esc(v.district)+'</span><p style="color:var(--muted);font-size:.88rem;margin:.4rem 0 0">'+esc(v.type)+'</p><div class="vstats"><span class="vs"><b>'+fmt(v.capacity)+'</b> зрителей</span><span class="vs '+(v.beds?'':'fade')+'"><b>'+v.beds+'</b> мест</span>'+(v.base?'<span class="vs"><b>✓</b> база</span>':'')+'</div>'+(v.rent?'<div class="rent"><span>Аренда за сутки</span><b>'+fmt(v.rent)+' GP</b></div>':'')+'</div></a>';
+  return '<a class="vcard" href="#/venues/'+v.id+'">'+venueImg(v)+'<div class="body"><h3>'+esc(v.name)+'</h3><span class="kicker">'+esc(v.district)+'</span><p style="color:var(--muted);font-size:.88rem;margin:.4rem 0 0">'+esc(v.type)+'</p><div class="vstats"><span class="vs"><b>'+fmt(v.capacity)+'</b> зрителей</span><span class="vs '+(v.beds?'':'fade')+'"><b>'+v.beds+'</b> мест</span>'+(v.base?'<span class="vs"><b>✓</b> база</span>':'')+'<span class="vs stg '+v.stage+'">'+(v.stage==='big'?'большая сцена':'малая сцена')+'</span>'+'</div>'+(v.rent?'<div class="rent"><span>Аренда за сутки</span><b>'+fmt(v.rent)+' GP</b></div>':'')+'</div></a>';
 }
 
 /* ---------- views ---------- */
@@ -180,7 +180,7 @@ function venue(id){
   var v=D.venues.filter(function(x){return x.id===+id})[0]; if(!v)return notFound();
   var i=D.venues.indexOf(v), prev=D.venues[(i+D.venues.length-1)%D.venues.length], next=D.venues[(i+1)%D.venues.length];
   var s=function(t,x){return x?'<div class="sec"><h3>'+t+'</h3><p>'+esc(x)+'</p></div>':''};
-  return '<a class="back" href="#/venues">← Все площадки</a><div class="vd"><div class="zoom">'+venueImg(v)+'</div><div><span class="kicker">'+esc(v.district)+' · '+esc(v.type)+'</span><h1>'+esc(v.name)+'</h1><div class="chips"><span class="chip gold">'+fmt(v.capacity)+' зрителей</span><span class="chip '+(v.beds?'gold':'red')+'">'+v.beds+' спальных мест</span><span class="chip '+(v.base?'':'red')+'">'+(v.base?'Может служить базой':'Не база')+'</span>'+(v.rent?'<span class="chip gold">Аренда: '+rentTxt(v)+'</span>':'')+'</div><p class="lead">'+esc(v.desc)+'</p>'+
+  return '<a class="back" href="#/venues">← Все площадки</a><div class="vd"><div class="zoom">'+venueImg(v)+'</div><div><span class="kicker">'+esc(v.district)+' · '+esc(v.type)+'</span><h1>'+esc(v.name)+'</h1><div class="chips"><span class="chip gold">'+fmt(v.capacity)+' зрителей</span><span class="chip '+(v.beds?'gold':'red')+'">'+v.beds+' спальных мест</span><span class="chip '+(v.base?'':'red')+'">'+(v.base?'Может служить базой':'Не база')+'</span>'+'<span class="chip '+(v.stage==='big'?'gold':'')+'">'+(v.stage==='big'?'Большая сцена':'Малая сцена')+'</span>'+(v.rent?'<span class="chip gold">Аренда: '+rentTxt(v)+'</span>':'')+'</div><p class="lead">'+esc(v.desc)+'</p>'+
    s('Архитектура и интерьер',v.architecture)+s('Площадка выступлений',v.stage)+s('Проживание',v.lodging)+s('Публика',v.audience)+s('Подходящая музыка',v.music)+
    '<p style="margin-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><a href="#/venues/'+prev.id+'">← '+esc(prev.name)+'</a><a href="#/venues/'+next.id+'">'+esc(next.name)+' →</a></p></div></div>'+(v.gallery&&v.gallery.length?'<h2 style="margin-top:2rem">Галерея</h2><div class="gallery vgal">'+v.gallery.map(function(g){return '<div class="gimg zoom"><img src="'+esc(g)+'" alt="" loading="lazy"></div>'}).join('')+'</div>':'');
 }
@@ -214,6 +214,7 @@ function rules(){
   var shows='';for(var s=1;s<=4;s++)shows+='<div class="show small"><span>'+ic('music')+'</span><b>'+s+'</b><em>малая сцена</em></div>';
   shows+='<div class="show big"><span>'+ic('star')+'</span><b>5</b><em>большая сцена</em></div>';
   h+=sect('mic',R.r1_title,'<div class="days">'+days+'</div><div class="shows">'+shows+'</div><div class="chips"><span class="chip gold">5 обязательных выступлений</span><span class="chip gold">не менее 2 районов Лорисанны</span></div><p>'+esc(R.r1)+'</p>');
+  h+=sect('star',R.stage_title,'<p>'+esc(R.stage_lead)+'</p><div class="stages"><div class="stg-col small"><h3>'+ic('music')+' Малые сцены <em>'+R.stage_small.length+'</em></h3><ul>'+R.stage_small.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div><div class="stg-col big"><h3>'+ic('star')+' Большие сцены <em>'+R.stage_big.length+'</em></h3><ul>'+R.stage_big.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div></div>');
   /* jury */
   var seats='';for(var j=1;j<=9;j++)seats+='<span class="seat" title="Член жюри '+j+'">'+ic('user')+'<small>'+j+'</small></span>';
   var sc=[[0,'неудовлетворительно'],[1,'удовлетворительно'],[2,'хорошо'],[3,'выдающееся выступление']];
