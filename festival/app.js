@@ -1,7 +1,44 @@
 (function(){
 'use strict';
-var D={bards:[],venues:[],districts:[],rules:null,acts:null};
+var D={bards:[],venues:[],districts:[],rules:null,acts:null,fest:null};
 var DIST_COL={'Арканум':['#5b2fb0','#1f1450'],'Лазурные Террасы':['#2a74c8','#10305f'],'Сердце':['#b8872a','#4a2f10'],'Меднодым':['#b35a2a','#3a1c10'],'Торговое Кольцо':['#2f8f6a','#0f3a2c'],'Застенье':['#6b6470','#26222b']};
+var IC={
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+door:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
+bird:'<path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/>',
+scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 17l.6 1.4L7 19l-1.4.6L5 21l-.6-1.4L3 19l1.4-.6z"/>',
+utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+chef:'<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
+stall:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-5h6v5"/>',
+beer:'<path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>',
+flask:'<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+swords:'<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>',
+shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+gavel:'<path d="m14 13-8.5 8.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>',
+sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',
+coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+lute:'<circle cx="8.5" cy="15.5" r="5.5"/><path d="m12.5 11.5 8-8"/><path d="m17.5 2.5 4 4"/><circle cx="8.5" cy="15.5" r="1.2"/>',
+trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+dice:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/>',
+scroll:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+building:'<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 9v.01"/>',
+bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+tent:'<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+gem:'<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
+medal:'<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/>',
+ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+cross:'<path d="M12 2v20M5 8h14"/>',
+};
+function ic(n,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
 var $=function(s,r){return (r||document).querySelector(s)};
 var view=$('#view');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -64,16 +101,20 @@ function home(){
   var bases=D.venues.filter(function(v){return v.base}).length;
   var cap=D.venues.reduce(function(a,v){return a+v.capacity},0), beds=D.venues.reduce(function(a,v){return a+v.beds},0);
   return '<section class="hero"><div><span class="kicker">Фестиваль бардов</span><h1>Двенадцать Струн Лорисанны</h1><p class="lead">Двенадцать исполнителей. Шесть районов великого города. Двадцать площадок от подземного погреба до площади на четыре с половиной тысячи зрителей. Здесь собрано всё, что нужно участникам и их командам.</p></div>'+
-  '<div class="stats"><div class="stat"><b>'+D.bards.length+'</b><span>конкурсных заявок</span></div><div class="stat"><b>'+D.bards.reduce(function(a,x){return a+x.people.length},0)+'</b><span>именных участника</span></div><div class="stat"><b>'+D.venues.length+'</b><span>площадок</span></div><div class="stat"><b>'+bases+'</b><span>баз для команд</span></div><div class="stat"><b>'+fmt(cap)+'</b><span>мест для зрителей</span></div><div class="stat"><b>'+beds+'</b><span>спальных мест</span></div></div></section>'+
+  '<div class="stats"><div class="stat"><b>'+D.bards.length+'</b><span>конкурсных заявок</span></div><div class="stat"><b>'+D.bards.reduce(function(a,x){return a+x.people.length},0)+'</b><span>именных участника</span></div><div class="stat"><b>'+D.venues.length+'</b><span>площадок</span></div><div class="stat"><b>'+bases+'</b><span>баз для команд</span></div><div class="stat"><b>'+fmt(cap)+'</b><span>мест для зрителей</span></div><div class="stat"><b>'+beds+'</b><span>спальных мест</span></div><div class="stat"><b>1 000 000+</b><span>GP призовой фонд</span></div><div class="stat"><b>1–7</b><span>декабря · первый тур</span></div></div></section>'+
   '<div class="tiles">'+
-  '<a class="tile" href="#/bards"><h3>Участники</h3><p>Двенадцать заявок: портреты, плакаты, история и бюджет каждого исполнителя.</p></a>'+
-  '<a class="tile" href="#/songs"><h3>Песни</h3><p>Все песни фестиваля в одном плейлисте.</p></a>'+
-  '<a class="tile" href="#/venues"><h3>Площадки</h3><p>Двадцать мест выступлений в шести районах.</p></a>'+
-  '<a class="tile" href="#/bases"><h3>Базы</h3><p>Где жить команде: спальные места и подсчёт под ваш состав.</p></a>'+
-  '<a class="tile" href="#/rules"><h3>Правила</h3><p>Как проходит фестиваль.</p></a>'+
-  '<a class="tile" href="#/activities"><h3>Активности</h3><p>Чем заняться остальным членам команды.</p></a></div>';
+  tile('#/bards','users','Участники','Двенадцать заявок: портреты, плакаты, история и бюджет каждого исполнителя.')+
+  tile('#/songs','music','Песни','Все песни фестиваля в одном плейлисте.')+
+  tile('#/venues','building','Площадки','Двадцать мест выступлений в шести районах.')+
+  tile('#/bases','bed','Базы','Где жить команде: спальные места и подсчёт под ваш состав.')+
+  tile('#/rules','scroll','Правила','Регламент турнира, жюри, голосование и квалификация.')+
+  tile('#/prizes','trophy','Призы','Призовой фонд более 1 000 000 GP и награды первого тура.')+
+  tile('#/odds','dice','Ставки','Стартовые котировки на победителя «Двенадцати Струн».')+
+  tile('#/activities','tent','Активности','Кулинария, ярмарки, турниры, аукцион и многое другое.')+'</div>';
 }
+function tile(h,i,t,p){return '<a class="tile" href="'+h+'"><span class="ticon">'+ic(i)+'</span><h3>'+t+'</h3><p>'+p+'</p></a>'}
 function money(n){return fmt(n)+'\u00a0GP'}
+function oddsChip(no){var o=(D.fest.odds.rows||[]).filter(function(r){return r[0]===no})[0]; return o?'<a class="chip gold" href="#/odds">'+ic('dice')+' Ставки 1:'+o[2]+'</a>':''}
 function dots(b){return (b.colorHex||[]).map(function(c){return '<i class="dot" style="background:'+c+'"></i>'}).join('')}
 function bards(){
   var tot=D.bards.reduce(function(a,b){return a+b.budget},0);
@@ -91,7 +132,7 @@ function bard(no){
   var b=D.bards.filter(function(x){return x.no===no})[0]; if(!b)return notFound();
   var i=D.bards.indexOf(b), prev=D.bards[(i+D.bards.length-1)%D.bards.length], next=D.bards[(i+1)%D.bards.length];
   var c=(b.colorHex||['#e6c36a'])[0];
-  var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'"><span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span></div></div>';
+  var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'"><span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span>'+oddsChip(b.no)+'</div></div>';
   h+='<div class="people n'+b.people.length+'">'+b.people.map(personCard).join('')+'</div>';
   if(b.notes&&b.notes.length)h+='<p class="notes">'+b.notes.map(esc).join(' · ')+'</p>';
   h+='<div class="bio panel"><h2>Об исполнителе</h2><p>'+esc(b.bio)+'</p></div>';
@@ -150,15 +191,71 @@ function renderBases(sort,n){
   $('#calc-res').textContent='Подходит '+fit+' из '+list.length+' баз'+(n>0?' для команды из '+n+' чел.':'');
   $('#blist').innerHTML=list.map(function(v){return '<div style="display:contents">'+vcard(v).replace('class="vcard"','class="vcard'+(v.beds<n?' dim':'')+'"')+'</div>'}).join('');
 }
+function sect(icon,title,body,cls){return '<section class="fs '+(cls||'')+'"><h2><span class="hicon">'+ic(icon)+'</span>'+esc(title)+'</h2>'+body+'</section>'}
 function rules(){
-  var R=D.rules;
-  return '<span class="kicker">Фестиваль</span><h1>Правила</h1>'+(R.draft?'<p><span class="draft">ЧЕРНОВИК · ждёт правок Мастера</span></p>':'')+'<p class="lead">'+esc(R.intro)+'</p>'+
-  R.sections.map(function(s){return '<div class="rule"><h3>'+esc(s.title)+'</h3>'+(s.text?'<p>'+esc(s.text)+'</p>':'')+(s.items?'<ul>'+s.items.map(function(i){return '<li>'+(i.tbd?'<span class="tbd">[решает Мастер]</span> ':'')+esc(i.t||i)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('');
+  var R=D.fest.rules;
+  var h='<span class="kicker">Фестиваль</span><h1>Правила и регламент турнира</h1><p class="lead">'+esc(R.intro)+'</p>';
+  /* general */
+  h+=sect('scale',R.general_title,'<p>'+esc(R.general_lead)+'</p><div class="ban-grid">'+R.general.map(function(g){return '<div class="ban"><span class="bicon">'+ic(g[0])+'<i>'+ic('ban')+'</i></span><p>'+esc(g[1])+'</p></div>'}).join('')+'</div>');
+  /* medical */
+  var ank='';for(var i=1;i<=10;i++)ank+='<i class="rez">'+i+'</i>';
+  h+=sect('sparkles',R.med_title,'<div class="med"><div class="ring"><b>10</b><span>бесплатных воскрешений</span></div><div><div class="rezrow">'+ank+'</div><p>'+esc(R.med1)+'</p><p class="warn">'+esc(R.med2)+'</p></div></div>');
+  /* round 1 */
+  var days='';for(var d=1;d<=7;d++)days+='<span class="day">'+d+'<small>дек</small></span>';
+  var shows='';for(var s=1;s<=4;s++)shows+='<div class="show small"><span>'+ic('music')+'</span><b>'+s+'</b><em>малая сцена</em></div>';
+  shows+='<div class="show big"><span>'+ic('star')+'</span><b>5</b><em>большая сцена</em></div>';
+  h+=sect('mic',R.r1_title,'<div class="days">'+days+'</div><div class="shows">'+shows+'</div><div class="chips"><span class="chip gold">5 обязательных выступлений</span><span class="chip gold">не менее 2 районов Лорисанны</span></div><p>'+esc(R.r1)+'</p>');
+  /* jury */
+  var seats='';for(var j=1;j<=9;j++)seats+='<span class="seat" title="Член жюри '+j+'">'+ic('user')+'<small>'+j+'</small></span>';
+  var sc=[[0,'неудовлетворительно'],[1,'удовлетворительно'],[2,'хорошо'],[3,'выдающееся выступление']];
+  var ex=[2,3,1,2,2], best=1, worst=2;
+  var exh=ex.map(function(v,k){return '<span class="exs'+(k===best?' best':'')+(k===worst?' worst':'')+'">'+v+(k===best?'<i>лучшая</i>':'')+(k===worst?'<i>худшая</i>':'')+'</span>'}).join('');
+  h+=sect('gavel',R.jury_title,'<div class="seats">'+seats+'<span class="seatcap">9 членов жюри</span></div><p>'+esc(R.jury1)+'</p><div class="scale">'+sc.map(function(x){return '<div class="sc s'+x[0]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div><p>'+esc(R.jury2)+'</p><div class="example"><span class="exl">Пример: оценки за 5 выступлений</span><div class="exrow">'+exh+'</div><span class="exr">В зачёт идут две оценки: лучшая и худшая.</span></div>');
+  /* audience */
+  var dn=['Арканум','Лазурные Террасы','Сердце','Меднодым','Торговое Кольцо','Застенье'];
+  h+=sect('heart',R.aud_title,'<div class="aud"><div class="podium"><div class="pl2"><b>2</b><span>2 балла</span></div><div class="pl1"><b>1</b><span>3 балла</span></div><div class="pl3"><b>3</b><span>1 балл</span></div></div><div><div class="chips">'+dn.map(function(n){return '<span class="chip">'+n+'</span>'}).join('')+'</div><p>'+esc(R.aud)+'</p></div></div>');
+  /* qualification */
+  h+=sect('door',R.q_title,'<div class="qual"><div class="ring gold"><b>6</b><span>зачётных баллов</span></div><div><p>'+esc(R.q)+'</p><p class="muted">'+esc(R.later)+'</p></div></div>');
+  /* reference */
+  h+=sect('scroll',R.ref_title,'<ul class="reflist">'+R.ref.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>','ref');
+  return h;
+}
+function prizes(){
+  var P=D.fest.prizes, all=P.round1.concat(P.special), mx=Math.max.apply(null,all.map(function(a){return a[1]}));
+  function rows(list){return '<div class="prz">'+list.map(function(a){return '<div class="pz"><span class="pzi">'+ic(a[2])+'</span><div class="pzt"><b>'+esc(a[0])+'</b><div class="bar"><i style="width:'+Math.round(a[1]/mx*100)+'%"></i></div></div><span class="pzv">'+fmt(a[1])+' GP</span></div>'}).join('')+'</div>'}
+  return '<span class="kicker">Награды</span><h1>Призовой фонд</h1>'+
+  '<div class="jackpot"><div class="coins">'+ic('coins')+ic('trophy')+ic('coins')+'</div><p class="jl">'+esc(P.intro)+'</p><div class="jn">'+P.total.replace(/ /g,'\u00a0')+'<small>GP</small></div></div>'+
+  '<p class="lead">'+esc(P.lead)+'</p>'+
+  sect('medal',P.round1_title,rows(P.round1))+sect('star',P.special_title,rows(P.special))+
+  '<p class="muted note">'+esc(P.note)+'</p>';
+}
+function odds(){
+  var O=D.fest.odds, rows=O.rows, top=1/rows[0][2];
+  var list=rows.map(function(r,i){
+    var b=D.bards.filter(function(x){return x.no===r[0]})[0]||{};
+    var w=Math.max(2,Math.round((1/r[2])/top*100));
+    return '<a class="od" href="#/bards/'+r[0]+'" style="--c:'+((b.colorHex||['#e6c36a'])[0])+'"><span class="rk">'+(i+1)+'</span><span class="oimg">'+(b.card?'<img src="'+esc(b.card)+'" alt="" loading="lazy">':'')+'</span><span class="on"><b>'+esc(r[1])+'</b><span class="bar"><i style="width:'+w+'%"></i></span></span><span class="oq"><small>котировка</small>1:'+r[2]+'</span></a>';
+  }).join('');
+  return '<span class="kicker">Тотализатор</span><h1>Фестивальные ставки</h1><h2 class="oh">'+esc(O.title)+'</h2><p class="lead">'+esc(O.intro)+'</p>'+
+  sect('dice',O.table_title,'<p class="muted" style="font-size:.85rem;margin-top:-.2rem">Полоса показывает относительный вес фаворита: чем длиннее, тем ниже котировка. Нажмите на участника, чтобы открыть его страницу.</p><div class="odds">'+list+'</div>')+
+  '<div class="rule notes-box">'+O.notes.map(function(n){return '<p>'+esc(n)+'</p>'}).join('')+'</div>';
+}
+var CATICON={'Кулинария':'utensils','Состязания':'medal','Магия и наука':'flask','Мода и торговля':'gem'};
+function evCards(cat){
+  var E=D.fest.events;
+  return E.items.filter(function(e){return !cat||e[1]===cat}).map(function(e){return '<div class="panel ev"><span class="evi">'+ic(e[0])+'</span><div><span class="where">'+esc(e[1])+'</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><span class="soon">'+ic('hourglass')+' '+esc(e[4])+'</span></div></div>'}).join('');
 }
 function activities(){
-  var A=D.acts;
-  return '<span class="kicker">Для всех в команде</span><h1>Активности</h1>'+(A.draft?'<p><span class="draft">ЧЕРНОВИК · идеи для выбора и правок</span></p>':'')+'<p class="lead">'+esc(A.intro)+'</p><div class="grid" style="margin-top:1.2rem">'+
-  A.items.map(function(a){return '<div class="panel act"><span class="where">'+esc(a.where)+'</span><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.what)+'</p><div class="row"><b>Подходит:</b> '+esc(a.who)+'</div><div class="row"><b>Награда:</b> '+esc(a.reward)+'</div></div>'}).join('')+'</div>';
+  var E=D.fest.events, A=D.acts;
+  var f='<button class="fbtn on" data-c="">Все</button>'+E.cats.map(function(c){return '<button class="fbtn" data-c="'+esc(c)+'">'+ic(CATICON[c])+' '+esc(c)+'</button>'}).join('');
+  var h='<span class="kicker">Целый месяц в Лорисанне</span><h1>Мероприятия и активности фестиваля</h1><p class="lead">'+esc(E.intro)+'</p>'+
+  '<a class="feature" href="#/rules"><span class="evi big">'+ic('lute')+'</span><div><span class="where">Главное событие · первый тур 1–7 декабря</span><h3>Музыкальный конкурс «Двенадцать Струн Лорисанны»</h3><p>Двенадцать участников, шесть районов, пять обязательных выступлений. Правила, призы и ставки — в соседних разделах.</p></div></a>'+
+  '<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
+  if(A&&A.items&&A.items.length){
+    h+='<h2 style="margin-top:2.4rem">'+esc(E.team_title)+'</h2>'+(A.draft?'<p><span class="draft">ЧЕРНОВИК · идеи для выбора и правок</span></p>':'')+'<p class="lead">'+esc(A.intro)+'</p><div class="grid" style="margin-top:1.2rem">'+
+    A.items.map(function(a){return '<div class="panel act"><span class="where">'+esc(a.where)+'</span><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.what)+'</p><div class="row"><b>Подходит:</b> '+esc(a.who)+'</div><div class="row"><b>Награда:</b> '+esc(a.reward)+'</div></div>'}).join('')+'</div>';
+  }
+  return h;
 }
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
@@ -172,7 +269,9 @@ function route(){
   else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); function setD(d){document.querySelectorAll('#vf .fbtn').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});document.querySelectorAll('.hot').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});renderVenueList(d); if(d){var t=$('#vf');t.scrollIntoView({behavior:'smooth',block:'start'})}} $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;setD(b.dataset.d)}); document.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(){setD(h.classList.contains('on')?'':h.dataset.d)})})} }
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
-  else if(r==='activities')view.innerHTML=activities();
+  else if(r==='prizes')view.innerHTML=prizes();
+  else if(r==='odds')view.innerHTML=odds();
+  else if(r==='activities'){view.innerHTML=activities(); $('#ef').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});$('#evlist').innerHTML=evCards(b.dataset.c)})}
   else view.innerHTML=notFound();
   document.querySelectorAll('#nav a').forEach(function(l){var on=l.dataset.r===section||(section==='home'&&l.dataset.r==='home');l.classList.toggle('on',on)});
   $('#nav').classList.remove('open'); window.scrollTo(0,0); markPlaying();
@@ -194,8 +293,8 @@ function enter(){
 }
 $('#continue').addEventListener('click',enter);
 $('#to-cover').addEventListener('click',function(e){e.preventDefault();$('#splash').classList.remove('hide');window.scrollTo(0,0)});
-Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json')]).then(function(r){
-  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3];
+Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json')]).then(function(r){
+  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4];
   var skip=/[?&]skip/.test(location.search)||sessionStorage.getItem('festival-entered')==='1';
   if(skip){$('#splash').classList.add('hide');$('#app').hidden=false;route()}
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:1rem;left:1rem;z-index:99;color:#ff7a8a">Не удалось загрузить данные: '+esc(e)+'</p>')});
