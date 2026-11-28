@@ -204,6 +204,8 @@ function rules(){
   var h='<span class="kicker">Фестиваль</span><h1>Правила и регламент турнира</h1><p class="lead">'+esc(R.intro)+'</p>';
   /* general */
   h+=sect('scale',R.general_title,'<p>'+esc(R.general_lead)+'</p><div class="ban-grid">'+R.general.map(function(g){return '<div class="ban"><span class="bicon">'+ic(g[0])+'<i>'+ic('ban')+'</i></span><p>'+esc(g[1])+'</p></div>'}).join('')+'</div>');
+  /* sponsors */
+  h+=sect('handshake',R.sp_title,'<p>'+esc(R.sp_lead)+'</p><div class="sptiers">'+R.sp_tiers.map(function(x,i){return '<div class="sptier t'+i+'"><span class="spn">'+x[1]+'</span><div><b>'+esc(x[0])+'</b><span>'+esc(x[2])+'</span></div></div>'}).join('')+'</div>');
   /* medical */
   var ank='';for(var i=1;i<=10;i++)ank+='<i class="rez">'+i+'</i>';
   h+=sect('sparkles',R.med_title,'<div class="med"><div class="ring"><b>10</b><span>бесплатных воскрешений</span></div><div><div class="rezrow">'+ank+'</div><p>'+esc(R.med1)+'</p><p class="warn">'+esc(R.med2)+'</p></div></div>');
