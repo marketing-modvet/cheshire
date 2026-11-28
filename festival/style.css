@@ -305,3 +305,7 @@ p{margin:.4em 0 1em}
 .jn:before{content:none}
 .stats{grid-template-columns:repeat(4,1fr)}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.vidbox{margin:1.2rem 0;border-radius:20px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.5);background:#000}
+.vidbox video{display:block;width:100%;max-height:70vh;background:#000}
+.vidcap{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;font-size:.85rem;color:var(--muted);background:rgba(15,11,31,.9)}

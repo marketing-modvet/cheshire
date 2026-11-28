@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+var HASVID=['01','03','04','05','06','07','08','09','10','11','12'];
 var D={bards:[],venues:[],districts:[],rules:null,acts:null,fest:null};
 var DIST_COL={'Арканум':['#5b2fb0','#1f1450'],'Лазурные Террасы':['#2a74c8','#10305f'],'Сердце':['#b8872a','#4a2f10'],'Меднодым':['#b35a2a','#3a1c10'],'Торговое Кольцо':['#2f8f6a','#0f3a2c'],'Застенье':['#6b6470','#26222b']};
 var IC={
@@ -36,6 +37,7 @@ hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4
 gem:'<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
 medal:'<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/>',
 ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>',
 cross:'<path d="M12 2v20M5 8h14"/>',
 };
 function ic(n,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
@@ -135,6 +137,7 @@ function bard(no){
   var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'"><span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span>'+oddsChip(b.no)+'</div></div>';
   h+='<div class="people n'+b.people.length+'">'+b.people.map(personCard).join('')+'</div>';
   if(b.notes&&b.notes.length)h+='<p class="notes">'+b.notes.map(esc).join(' · ')+'</p>';
+  if(HASVID.indexOf(b.no)>=0)h+='<div class="vidbox"><video controls preload="none" playsinline poster="video/'+b.no+'.jpg" src="video/'+b.no+'.mp4"></video><span class="vidcap">'+ic('play')+' Короткое видео · '+esc(b.name)+'</span></div>';
   h+='<div class="bio panel"><h2>Об исполнителе</h2><p>'+esc(b.bio)+'</p></div>';
   if(b.poster)h+='<div class="banner zoom" style="margin:1.2rem 0"><img src="'+esc(b.poster)+'" alt="Плакат: '+esc(b.name)+'" loading="lazy"></div>';
   h+='<div class="two"><div class="panel"><h2>Бюджет и спонсоры</h2><dl class="kv"><dt>Бюджет</dt><dd><b class="gold">'+money(b.budget)+'</b> <span class="muted">ориентировочно</span></dd><dt>Спонсоры</dt><dd>'+b.sponsors.map(function(s){return '<span class="chip gold">'+esc(s)+'</span>'}).join(' ')+'</dd></dl></div>';
