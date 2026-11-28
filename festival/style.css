@@ -192,3 +192,6 @@ p{margin:.4em 0 1em}
 @media(max-width:860px){.people,.people.n3{grid-template-columns:1fr}.two{grid-template-columns:1fr}.people.n1{grid-template-columns:1fr}.mapcap{display:none}}
 
 .rent{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-top:.7rem;padding-top:.6rem;border-top:1px solid rgba(230,195,106,.25)}.rent span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}.rent b{color:var(--gold);font:700 1.05rem Montserrat,sans-serif}
+
+.vgal{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.vgal .gimg{aspect-ratio:16/9}.vd .vimg{cursor:zoom-in}
+.vimg img+.ph-t{display:none}
