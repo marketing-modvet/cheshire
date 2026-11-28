@@ -63,40 +63,60 @@ function home(){
   var bases=D.venues.filter(function(v){return v.base}).length;
   var cap=D.venues.reduce(function(a,v){return a+v.capacity},0), beds=D.venues.reduce(function(a,v){return a+v.beds},0);
   return '<section class="hero"><div><span class="kicker">Фестиваль бардов</span><h1>Двенадцать Струн Лорисанны</h1><p class="lead">Двенадцать исполнителей. Шесть районов великого города. Двадцать площадок от подземного погреба до площади на четыре с половиной тысячи зрителей. Здесь собрано всё, что нужно участникам и их командам.</p></div>'+
-  '<div class="stats"><div class="stat"><b>'+D.bards.length+'+1</b><span>участников<br>(и вы — двенадцатый)</span></div><div class="stat"><b>'+D.venues.length+'</b><span>площадок</span></div><div class="stat"><b>'+bases+'</b><span>баз для команд</span></div><div class="stat"><b>'+fmt(cap)+'</b><span>мест для зрителей</span></div><div class="stat"><b>'+beds+'</b><span>спальных мест</span></div></div></section>'+
+  '<div class="stats"><div class="stat"><b>'+D.bards.length+'</b><span>конкурсных заявок</span></div><div class="stat"><b>'+D.bards.reduce(function(a,x){return a+x.people.length},0)+'</b><span>именных участника</span></div><div class="stat"><b>'+D.venues.length+'</b><span>площадок</span></div><div class="stat"><b>'+bases+'</b><span>баз для команд</span></div><div class="stat"><b>'+fmt(cap)+'</b><span>мест для зрителей</span></div><div class="stat"><b>'+beds+'</b><span>спальных мест</span></div></div></section>'+
   '<div class="tiles">'+
-  '<a class="tile" href="#/bards"><h3>Участники</h3><p>Одиннадцать бардов и коллективов: голос, стиль, регион и две песни у каждого.</p></a>'+
-  '<a class="tile" href="#/songs"><h3>Песни</h3><p>Все двадцать две песни в одном плейлисте.</p></a>'+
+  '<a class="tile" href="#/bards"><h3>Участники</h3><p>Двенадцать заявок: портреты, плакаты, история и бюджет каждого исполнителя.</p></a>'+
+  '<a class="tile" href="#/songs"><h3>Песни</h3><p>Все песни фестиваля в одном плейлисте.</p></a>'+
   '<a class="tile" href="#/venues"><h3>Площадки</h3><p>Двадцать мест выступлений в шести районах.</p></a>'+
   '<a class="tile" href="#/bases"><h3>Базы</h3><p>Где жить команде: спальные места и подсчёт под ваш состав.</p></a>'+
   '<a class="tile" href="#/rules"><h3>Правила</h3><p>Как проходит фестиваль.</p></a>'+
   '<a class="tile" href="#/activities"><h3>Активности</h3><p>Чем заняться остальным членам команды.</p></a></div>';
 }
+function money(n){return fmt(n)+'\u00a0GP'}
+function dots(b){return (b.colorHex||[]).map(function(c){return '<i class="dot" style="background:'+c+'"></i>'}).join('')}
 function bards(){
-  var h='<span class="kicker">Участники</span><h1>Бардовские коллективы</h1><p class="lead">Одиннадцать участников фестиваля. Двенадцатая струна — вы.</p><div class="grid" style="margin-top:1.4rem">';
+  var tot=D.bards.reduce(function(a,b){return a+b.budget},0);
+  var h='<span class="kicker">Участники</span><h1>Официальный каталог участников</h1><p class="lead">'+D.bards.length+' заявок и '+D.bards.reduce(function(a,b){return a+b.people.length},0)+' именных участника. Совокупный заявленный бюджет — '+money(tot)+'. Порядок по номерам, без ранжирования по бюджету.</p>'+
+   '<div class="banner zoom"><img src="img/cover.png" alt="Двенадцать Струн Лорисанны"></div><div class="grid" style="margin-top:1.4rem">';
   D.bards.forEach(function(b){
-    h+='<a class="card" href="#/bards/'+bardNo(b)+'"><div class="ph"><span class="no">'+bardNo(b)+'</span><img src="'+esc(b.portrait)+'" alt="'+esc(b.name)+'" loading="lazy"></div><div class="body"><h3>'+esc(b.name)+'</h3><span class="reg">'+esc(b.region)+'</span><p class="gen">'+esc(b.genre)+'</p></div></a>';
+    h+='<a class="card" href="#/bards/'+b.no+'" style="--c:'+((b.colorHex||['#e6c36a'])[0])+'"><div class="ph"><span class="no">'+b.no+'</span>'+(b.card?'<img src="'+esc(b.card)+'" alt="'+esc(b.name)+'" loading="lazy">':'')+'</div><div class="body"><h3>'+esc(b.name)+'</h3><span class="reg">'+esc(b.country)+'</span><p class="gen">'+esc(b.style)+'</p><div class="dots">'+dots(b)+'</div></div></a>';
   });
   return h+'</div>';
 }
+function personCard(p){
+  return '<figure class="person"><div class="pimg zoom">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="pnone">Портрет\u00a0скоро</div>')+(p.placeholder?'<span class="tmp">временный</span>':'')+'</div><figcaption><span class="plabel">'+esc(p.label)+'</span><b>'+esc(p.name)+'</b><span>'+esc(p.race)+'</span><span class="prole">'+esc(p.role)+'</span></figcaption></figure>';
+}
 function bard(no){
-  var b=D.bards.filter(function(x){return bardNo(x)===no})[0]; if(!b)return notFound();
+  var b=D.bards.filter(function(x){return x.no===no})[0]; if(!b)return notFound();
   var i=D.bards.indexOf(b), prev=D.bards[(i+D.bards.length-1)%D.bards.length], next=D.bards[(i+1)%D.bards.length];
-  var ch=function(a,c){return '<div class="chips">'+a.map(function(x){return '<span class="chip '+(c||'')+'">'+esc(x)+'</span>'}).join('')+'</div>'};
-  return '<a class="back" href="#/bards">← Все участники</a><div class="bd"><div><img class="big" src="'+esc(b.portrait)+'" alt="'+esc(b.name)+'"></div><div>'+
-   '<span class="kicker">Участник № '+bardNo(b)+' · '+esc(b.region)+'</span><h1>'+esc(b.name)+'</h1><p class="lead">'+esc(b.who)+'</p>'+
-   '<dl class="kv"><dt>Жанр</dt><dd>'+esc(b.genre)+'</dd><dt>Голос</dt><dd>'+esc(b.voice)+'</dd><dt>Темп</dt><dd>'+esc(b.tempo)+'</dd><dt>Инструменты</dt><dd>'+ch(b.instruments,'gold')+'</dd></dl>'+
-   '<h2>Песни</h2><div class="tracks" data-queue>'+b.songs.map(function(s,j){return trackHtml(s,b,j)}).join('')+'</div>'+
-   '<p style="margin-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><a href="#/bards/'+bardNo(prev)+'">← '+esc(prev.name)+'</a><a href="#/bards/'+bardNo(next)+'">'+esc(next.name)+' →</a></p></div></div>';
+  var c=(b.colorHex||['#e6c36a'])[0];
+  var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'"><span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span></div></div>';
+  h+='<div class="people n'+b.people.length+'">'+b.people.map(personCard).join('')+'</div>';
+  if(b.notes&&b.notes.length)h+='<p class="notes">'+b.notes.map(esc).join(' · ')+'</p>';
+  h+='<div class="bio panel"><h2>Об исполнителе</h2><p>'+esc(b.bio)+'</p></div>';
+  if(b.poster)h+='<div class="banner zoom" style="margin:1.2rem 0"><img src="'+esc(b.poster)+'" alt="Плакат: '+esc(b.name)+'" loading="lazy"></div>';
+  h+='<div class="two"><div class="panel"><h2>Бюджет и спонсоры</h2><dl class="kv"><dt>Бюджет</dt><dd><b class="gold">'+money(b.budget)+'</b> <span class="muted">ориентировочно</span></dd><dt>Спонсоры</dt><dd>'+b.sponsors.map(function(s){return '<span class="chip gold">'+esc(s)+'</span>'}).join(' ')+'</dd></dl></div>';
+  if(b.songs&&b.songs.length)h+='<div class="panel"><h2>Пример музыки</h2><div class="tracks" data-queue>'+b.songs.map(function(s,j){return trackHtml(s,{name:b.name},j)}).join('')+'</div></div>';
+  else h+='<div class="panel"><h2>Пример музыки</h2><p class="muted">Музыкальная программа пока не объявлена.</p></div>';
+  h+='</div>';
+  var gal=[]; if(b.vertical)gal.push(b.vertical); (b.scenes||[]).forEach(function(s){gal.push(s)});
+  if(gal.length)h+='<h2 style="margin-top:1.6rem">Галерея</h2><div class="gallery">'+gal.map(function(g){return '<div class="gimg zoom"><img src="'+esc(g)+'" alt="" loading="lazy"></div>'}).join('')+'</div>';
+  h+='<p style="margin-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><a href="#/bards/'+prev.no+'">← '+esc(prev.name)+'</a><a href="#/bards/'+next.no+'">'+esc(next.name)+' →</a></p>';
+  return h;
 }
 function songs(){
   var h='<span class="kicker">Плейлист</span><h1>Песни фестиваля</h1><p class="lead">Нажмите на песню, чтобы слушать. Плеер остаётся внизу, пока вы переходите по разделам.</p><div class="tracks" data-queue style="margin-top:1.2rem">';
   D.bards.forEach(function(b){ b.songs.forEach(function(s,j){h+=trackHtml(s,b,j)}) });
   return h+'</div>';
 }
+
+var HOT=[['Лазурные Террасы',52.3,13.6],['Торговое Кольцо',26.7,26.3],['Арканум',73.8,30.3],['Сердце',49.3,46.2],['Меднодым',57.3,71],['Застенье',9.3,88.8]];
+function mapHtml(){
+  return '<div class="citymap"><img class="zoom" src="img/city_map.jpg" alt="Карта Лорисанны с районами">'+HOT.map(function(h){return '<button type="button" class="hot" data-d="'+esc(h[0])+'" style="left:'+h[1]+'%;top:'+h[2]+'%" aria-label="'+esc(h[0])+'"></button>'}).join('')+'<span class="mapcap">Нажмите на название района — ниже откроются его площадки</span></div>';
+}
 function venues(distFilter,baseOnly){
   var dists=D.districts;
-  var h='<span class="kicker">Лорисанна</span><h1>Площадки фестиваля</h1><p class="lead">Вместимость — максимальное число зрителей. Спальные места — это люди, а не номера. Жанры — рекомендации, а не ограничения.</p><div class="filters" id="vf"><button class="fbtn on" data-d="">Все районы</button>'+dists.map(function(d){return '<button class="fbtn" data-d="'+esc(d.name)+'">'+esc(d.name)+'</button>'}).join('')+'</div><div id="vlist"></div>';
+  var h='<span class="kicker">Лорисанна</span><h1>Площадки фестиваля</h1><p class="lead">Вместимость — максимальное число зрителей. Спальные места — это люди, а не номера. Жанры — рекомендации, а не ограничения.</p>'+mapHtml()+'<div class="filters" id="vf"><button class="fbtn on" data-d="">Все районы</button>'+dists.map(function(d){return '<button class="fbtn" data-d="'+esc(d.name)+'">'+esc(d.name)+'</button>'}).join('')+'</div><div id="vlist"></div>';
   return h;
 }
 function renderVenueList(d){
@@ -148,7 +168,7 @@ function route(){
   if(r==='home')view.innerHTML=home();
   else if(r==='bards')view.innerHTML=a?bard(a):bards();
   else if(r==='songs')view.innerHTML=songs();
-  else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderVenueList(b.dataset.d)})} }
+  else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); function setD(d){document.querySelectorAll('#vf .fbtn').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});document.querySelectorAll('.hot').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});renderVenueList(d); if(d){var t=$('#vf');t.scrollIntoView({behavior:'smooth',block:'start'})}} $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;setD(b.dataset.d)}); document.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(){setD(h.classList.contains('on')?'':h.dataset.d)})})} }
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='activities')view.innerHTML=activities();
@@ -158,6 +178,13 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 $('#menu-btn').addEventListener('click',function(){$('#nav').classList.toggle('open')});
+
+
+/* ---------- lightbox ---------- */
+var LB=document.createElement('div');LB.id='lb';LB.hidden=true;LB.innerHTML='<img alt=""><button type="button" aria-label="Закрыть">✕</button>';document.body.appendChild(LB);
+LB.addEventListener('click',function(){LB.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')LB.hidden=true});
+document.addEventListener('click',function(e){var z=e.target.closest('.zoom'); if(!z)return; var im=z.tagName==='IMG'?z:z.querySelector('img'); if(!im||e.target.closest('.hot'))return; LB.querySelector('img').src=im.src; LB.hidden=false;});
 
 /* ---------- start ---------- */
 function enter(){
