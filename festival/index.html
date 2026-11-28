@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Двенадцать Струн Лорисанны</title>
+<meta name="description" content="Фестиваль бардов Лорисанны: участники, песни, площадки, базы, правила и активности.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="splash" aria-label="Обложка">
+  <img src="img/cover.png" alt="Двенадцать Струн Лорисанны" class="splash-img">
+  <div class="splash-shade"></div>
+  <button id="continue" class="btn-gold" type="button">Продолжить</button>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <a class="brand" href="#/">
+      <span class="brand-mark">♪</span>
+      <span class="brand-text"><b>Двенадцать Струн</b><i>Лорисанны</i></span>
+    </a>
+    <button id="menu-btn" class="menu-btn" aria-label="Меню" type="button">☰</button>
+    <nav id="nav" class="nav">
+      <a href="#/" data-r="home">Главная</a>
+      <a href="#/bards" data-r="bards">Участники</a>
+      <a href="#/songs" data-r="songs">Песни</a>
+      <a href="#/venues" data-r="venues">Площадки</a>
+      <a href="#/bases" data-r="bases">Базы</a>
+      <a href="#/rules" data-r="rules">Правила</a>
+      <a href="#/activities" data-r="activities">Активности</a>
+    </nav>
+  </header>
+  <main id="view" class="view"></main>
+  <footer class="foot">
+    <span>Двенадцать Струн Лорисанны · справочник для игроков</span>
+    <a href="#" id="to-cover">К обложке</a>
+  </footer>
+  <div class="player-spacer"></div>
+</div>
+
+<div id="player" class="player" hidden>
+  <button id="p-prev" class="pbtn" aria-label="Предыдущая" type="button">«</button>
+  <button id="p-play" class="pbtn big" aria-label="Играть/пауза" type="button">▶</button>
+  <button id="p-next" class="pbtn" aria-label="Следующая" type="button">»</button>
+  <div class="p-info"><b id="p-title">—</b><span id="p-bard"></span></div>
+  <span id="p-cur" class="p-time">0:00</span>
+  <input id="p-seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+  <span id="p-dur" class="p-time">0:00</span>
+  <button id="p-close" class="pbtn" aria-label="Закрыть плеер" type="button">✕</button>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
