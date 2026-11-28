@@ -246,7 +246,7 @@ function odds(){
 var CATICON={'Кулинария':'utensils','Состязания':'medal','Магия и наука':'flask','Мода и торговля':'gem'};
 function evCards(cat){
   var E=D.fest.events;
-  return E.items.filter(function(e){return !cat||e[1]===cat}).map(function(e){return '<div class="panel ev"><span class="evi">'+ic(e[0])+'</span><div><span class="where">'+esc(e[1])+'</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><span class="soon">'+ic('hourglass')+' '+esc(e[4])+'</span></div></div>'}).join('');
+  return E.items.filter(function(e){return !cat||e[1]===cat}).map(function(e){return '<div class="panel ev'+(e[5]?' hasimg':'')+'">'+(e[5]?'<div class="evimg zoom"><img src="'+esc(e[5])+'" alt="'+esc(e[2])+'" loading="lazy"><span class="evi">'+ic(e[0])+'</span></div>':'<span class="evi">'+ic(e[0])+'</span>')+'<div class="evbody"><span class="where">'+esc(e[1])+'</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><span class="soon">'+ic('hourglass')+' '+esc(e[4])+'</span></div></div>'}).join('');
 }
 function activities(){
   var E=D.fest.events, A=D.acts;
