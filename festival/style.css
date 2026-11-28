@@ -190,3 +190,5 @@ p{margin:.4em 0 1em}
 #lb img{max-width:96vw;max-height:94vh;border-radius:12px;box-shadow:0 20px 80px #000}
 #lb button{position:absolute;top:1rem;right:1.2rem;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.1rem;cursor:pointer}
 @media(max-width:860px){.people,.people.n3{grid-template-columns:1fr}.two{grid-template-columns:1fr}.people.n1{grid-template-columns:1fr}.mapcap{display:none}}
+
+.rent{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-top:.7rem;padding-top:.6rem;border-top:1px solid rgba(230,195,106,.25)}.rent span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}.rent b{color:var(--gold);font:700 1.05rem Montserrat,sans-serif}
