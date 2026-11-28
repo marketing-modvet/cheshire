@@ -38,6 +38,10 @@ gem:'<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path 
 medal:'<path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/>',
 ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
 play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>',
+team:'<circle cx="12" cy="8" r="3.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="19" cy="10" r="2.5"/><path d="M6 20v-1.5a6 6 0 0 1 12 0V20"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 3.5-3.5"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-3.5-3.5"/>',
+wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor"/>',
+handshake:'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.8 1.8 0 0 1-2.5 0L7 8"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
 cross:'<path d="M12 2v20M5 8h14"/>',
 };
 function ic(n,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
@@ -260,6 +264,8 @@ function activities(){
   }
   return h;
 }
+var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],expenses:['wallet','Расходы','Сметы, сборы и траты на участие в фестивале'],sponsors:['handshake','Спонсоры','Меценаты и покровители фестиваля'],services:['bell','Сервисы','Услуги города для участников и их команд']};
+function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -272,6 +278,7 @@ function route(){
   else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); function setD(d){document.querySelectorAll('#vf .fbtn').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});document.querySelectorAll('.hot').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});renderVenueList(d); if(d){var t=$('#vf');t.scrollIntoView({behavior:'smooth',block:'start'})}} $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;setD(b.dataset.d)}); document.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(){setD(h.classList.contains('on')?'':h.dataset.d)})})} }
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
+  else if(SOON[r])view.innerHTML=soon(r);
   else if(r==='prizes')view.innerHTML=prizes();
   else if(r==='odds')view.innerHTML=odds();
   else if(r==='activities'){view.innerHTML=activities(); $('#ef').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});$('#evlist').innerHTML=evCards(b.dataset.c)})}
