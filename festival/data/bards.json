@@ -15,8 +15,7 @@
     "name": "Амара Жемчужная Песня",
     "race": "эльфийка, 42",
     "role": "Вокал, лира",
-    "image": "img/bards/01/p0_placeholder.jpg",
-    "placeholder": true
+    "image": "img/bards/01/p1.jpg"
    },
    {
     "label": "Помощник",
@@ -32,10 +31,13 @@
   "sponsors": [
    "Государство Крэнрлон"
   ],
-  "card": "img/bards/01/p0_placeholder.jpg",
-  "poster": null,
-  "vertical": null,
-  "scenes": [],
+  "card": "img/bards/01/p1.jpg",
+  "poster": "img/bards/01/poster.jpg",
+  "vertical": "img/bards/01/vertical.jpg",
+  "scenes": [
+   "img/bards/01/scene1.jpg",
+   "img/bards/01/scene2.jpg"
+  ],
   "songs": [
    {
     "title": "Moonlit Garden",
