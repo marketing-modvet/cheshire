@@ -365,3 +365,6 @@ p{margin:.4em 0 1em}
 .stg-col li{padding:.28rem 0 .28rem 1rem;position:relative;break-inside:avoid;font-size:.93rem}
 .stg-col li:before{content:"♪";position:absolute;left:0;color:var(--gold);font-size:.8rem}
 @media(max-width:560px){.stg-col ul{columns:1}}
+/* event badge: keep fully inside the image (was clipped by overflow:hidden) */
+.evimg .evi{bottom:.8rem;left:.9rem;width:3rem;height:3rem;background:rgba(15,11,31,.82);border:1.5px solid var(--gold);color:var(--gold);backdrop-filter:blur(4px)}
+.ev.hasimg .evbody{padding:1.2rem 1.3rem 1.3rem}
