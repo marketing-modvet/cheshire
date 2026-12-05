@@ -5,6 +5,60 @@
    "name": "Ариокси",
    "note": "Солистка",
    "image": "img/bards/02/p1.jpg"
+  },
+  {
+   "id": "ayla",
+   "name": "Айла Риттердин",
+   "note": "",
+   "image": "img/team/ayla.jpg"
+  },
+  {
+   "id": "assa",
+   "name": "Асса Йонд",
+   "note": "",
+   "image": "img/team/assa.jpg"
+  },
+  {
+   "id": "beatrisa",
+   "name": "Беатриса Кастеллан",
+   "note": "",
+   "image": "img/team/beatrisa.jpg"
+  },
+  {
+   "id": "brugg",
+   "name": "Бругг",
+   "note": "",
+   "image": "img/team/brugg.jpg"
+  },
+  {
+   "id": "merissa",
+   "name": "Мерисса Вейн",
+   "note": "",
+   "image": "img/team/merissa.jpg"
+  },
+  {
+   "id": "oliviya",
+   "name": "Оливиа Крайзн",
+   "note": "",
+   "image": "img/team/oliviya.jpg"
+  },
+  {
+   "id": "pikka",
+   "name": "Пикка",
+   "note": "",
+   "image": "img/team/pikka.jpg"
+  },
+  {
+   "id": "fiesta",
+   "name": "Фиеста Эксав",
+   "note": "",
+   "image": "img/team/fiesta.jpg"
+  },
+  {
+   "id": "elira",
+   "name": "Элира Мунвейл",
+   "note": "",
+   "image": "img/team/elira.jpg"
   }
  ]
 }
