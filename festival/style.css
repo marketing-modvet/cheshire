@@ -488,3 +488,42 @@ p{margin:.4em 0 1em}
 .bdtot span{color:var(--muted);font-size:.85rem}.bdtot b{font:700 1.4rem Cormorant,serif;color:var(--gold)}
 .bdnote{margin:0;font-size:.78rem;color:var(--muted)}
 .bdform input[type=date]{color-scheme:dark}
+
+/* schedule */
+.shbar{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;padding:.9rem 1.2rem;margin:1.2rem 0 1rem;border-radius:var(--r);border:1px dashed rgba(230,195,106,.5);background:rgba(15,11,31,.5);position:sticky;top:64px;z-index:5;backdrop-filter:blur(6px)}
+.shbar label{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.9rem}
+.shbar select{padding:.45rem .7rem;border-radius:10px;border:1px solid var(--gold);background:#0b0818;color:var(--cream);font:600 .9rem Montserrat,sans-serif;max-width:320px}
+.seg{display:flex;gap:.4rem}
+.shprog{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;padding:.8rem 1.1rem;border-radius:var(--r);border:2px solid var(--c);background:rgba(15,11,31,.55);margin-bottom:1rem}
+.shprog .shflag{width:3rem;height:3rem}
+.shpn{display:flex;flex-direction:column;line-height:1.2}.shpn small{color:var(--muted);font-size:.75rem}
+.shpc{display:flex;flex-wrap:wrap;gap:.4rem;flex:1}
+.shchip{padding:.25rem .7rem;border-radius:999px;border:1px solid rgba(230,195,106,.35);font-size:.78rem;color:var(--muted);background:rgba(15,11,31,.6)}
+.shchip.ok{color:#0e2a22;background:var(--accent);border-color:var(--accent);font-weight:700}
+.shchip.warn{color:#2a0a10;background:var(--danger);border-color:var(--danger);font-weight:700}
+.shflag{width:2rem;height:2rem;border-radius:50%;flex:none}
+.shwrap{overflow-x:auto;border-radius:var(--r);border:1px solid rgba(230,195,106,.3);background:rgba(15,11,31,.4)}
+.sht{border-collapse:separate;border-spacing:3px;width:100%;min-width:900px}
+.sht th,.sht td{padding:0;font-weight:400}
+.sht thead th{font:700 1.1rem Cormorant,serif;color:var(--gold);text-align:center;padding:.4rem 0}.sht thead th small{display:block;font:400 .65rem Montserrat,sans-serif;color:var(--muted)}
+.sht .shv{text-align:left;position:sticky;left:0;z-index:2;background:#151030;min-width:230px;width:230px;border-radius:10px}
+.sht .shv a{display:flex;align-items:center;gap:.6rem;padding:.4rem .6rem;color:var(--cream)}
+.shn{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid rgba(230,195,106,.5);font-size:.7rem;color:var(--gold)}
+.shvt{display:flex;flex-direction:column;line-height:1.2;min-width:0}.shvt b{font-size:.8rem}.shvt small{font-size:.68rem;color:var(--muted)}
+.shd th{text-align:left;padding:.3rem .8rem;font:700 .8rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--dc),transparent);border-radius:8px;position:static}
+.sht td{height:3rem;border-radius:10px;text-align:center;vertical-align:middle}
+.sht td.em{border:1px dashed rgba(230,195,106,.25);cursor:pointer;color:transparent;transition:.15s}
+.sht td.em:hover{background:rgba(230,195,106,.14);border-color:var(--gold);color:var(--gold)}
+.sht td.em span{font-size:1.3rem}
+.sht td.bk,.sht td.blk{cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,#0f0b1f),color-mix(in srgb,var(--c) 18%,#0f0b1f));border:1px solid var(--c);position:relative;padding:0 .3rem}
+.sht td.blk{cursor:not-allowed;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 30%,#0f0b1f) 0 8px,color-mix(in srgb,var(--c) 14%,#0f0b1f) 8px 16px)}
+.sht td.bk.mine{box-shadow:0 0 0 2px var(--gold)}
+.sht td.bk:hover{filter:brightness(1.25)}
+.sht td.bk>*,.sht td.blk>*{vertical-align:middle}
+.sht td .shflag{width:1.5rem;height:1.5rem;margin-right:.3rem}
+.sht td span{font-size:.7rem;font-weight:600;color:var(--cream);display:inline-block;max-width:calc(100% - 3rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sht td i{font-style:normal;color:var(--gold);font-size:.85rem;margin-left:.2rem}
+.shleg{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.shl{display:flex;align-items:center;gap:.4rem;padding:.25rem .7rem .25rem .3rem;border-radius:999px;border:1px solid var(--c);background:rgba(15,11,31,.6);font-size:.78rem}
+.shl .shflag{width:1.5rem;height:1.5rem}.shl em{font-style:normal;color:var(--muted)}.shl.note{border-color:transparent;color:var(--muted)}
+.bkbox.locked{border-color:var(--c,var(--gold))}

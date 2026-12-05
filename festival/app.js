@@ -130,6 +130,7 @@ function home(){
   tile('#/bards','users','Участники','Двенадцать заявок: портреты, плакаты, история и бюджет каждого исполнителя.')+
   tile('#/songs','music','Песни','Все песни фестиваля в одном плейлисте.')+
   tile('#/venues','building','Площадки','Двадцать мест выступлений в шести районах.')+
+  tile('#/schedule','mic','Расписание','Сетка выступлений первого тура: кто и где выступает 1–7 декабря.')+
   tile('#/bases','bed','Базы','Где жить команде: спальные места и подсчёт под ваш состав.')+
   tile('#/rules','scroll','Правила','Регламент турнира, жюри, голосование и квалификация.')+
   tile('#/prizes','trophy','Призы','Призовой фонд более 1 000 000 GP и награды первого тура.')+
@@ -343,7 +344,7 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender()}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
     var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null)spRender(); return s;
@@ -360,7 +361,7 @@ function spAct(q){
 function stStart(){
   spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
 }
 function spBind(){
   stStart();
@@ -414,6 +415,8 @@ function bkFormHtml(v){
   return '<form class="bkform" data-v="'+v.id+'"><label>Заезд<input type="date" name="from" min="'+D_MIN+'" max="'+D_MAX+'" value="'+esc(bkForm.from)+'" required></label><label>Выезд<input type="date" name="to" min="'+D_MIN+'" max="'+D_MAX+'" value="'+esc(bkForm.to)+'" required></label><div class="bksum">'+bkSum(v,bkForm.from,bkForm.to)+'</div><div class="bkact"><button type="submit" class="fbtn on">Забронировать</button><button type="button" class="fbtn" data-act="bk_cancel">Отмена</button></div></form>';
 }
 function bkBox(v){
+  var lk=(D.sched.blocks||[]).filter(function(k){return k.v===v.id&&k.base})[0];
+  if(lk)return '<div class="bkbox locked"><div class="bkstay"><span class="bkd">'+shFlag(lk.b,32)+'<span>'+esc(lk.note)+'</span></span></div></div>';
   if(!v.rent)return '<div class="bkbox"><div class="bkprice">Цена по запросу</div></div>';
   var h='<div class="bkbox">';
   if(SPS){
@@ -511,6 +514,76 @@ function bdBind(){
   });
 }
 
+
+/* ---------- schedule ---------- */
+var FLAGK={'01':'krenerlon','02':'tvaansin','03':'atgate','04':'liga','05':'volnye_plemena','06':'sindreya','07':'meraantis','08':'erberdale','09':'frietril','10':'shalron','11':'liradiya','12':'dzartiya'};
+var SHORTN={'01':'Амара','02':'Ариокси','03':'Эдриан Вейл','04':'Три Ласточки','05':'Эсфия Бум','06':'Валесса','07':'Морвейн','08':'Раэль и Изабель','09':'Элиар','10':'Броггар','11':'Клыки Бури','12':'Рашид'};
+var SH={bard:'02',kind:'m'};
+try{ var _sb=localStorage.getItem('festival-sched-bard'); if(_sb&&FLAGK[_sb])SH.bard=_sb; var _sk=localStorage.getItem('festival-sched-kind'); if(_sk==='p'||_sk==='m')SH.kind=_sk }catch(e){}
+function shFlag(no,sz){return '<img class="shflag" src="img/flags/'+FLAGK[no]+'_'+(sz||64)+'.png" alt="" loading="lazy">'}
+function bardByNo(no){return D.bards.filter(function(b){return b.no===no})[0]}
+function bardCol(no){var b=bardByNo(no);return (b&&b.colorHex&&b.colorHex[0])||'#e6c36a'}
+function shBlock(v){return (D.sched.blocks||[]).filter(function(k){return k.v===v&&k.stage})[0]}
+function shDistricts(){var o=[],m={};D.venues.forEach(function(v){if(!m[v.district]){m[v.district]=[];o.push(v.district)}m[v.district].push(v)});return o.map(function(d){return {n:d,v:m[d]}})}
+function schedule(){
+  var opts=D.bards.map(function(b){return '<option value="'+b.no+'"'+(b.no===SH.bard?' selected':'')+'>'+b.no+' \u00b7 '+esc(SHORTN[b.no])+' ('+esc(b.country)+')</option>'}).join('');
+  return '<span class="kicker">Первый тур \u00b7 1\u20137 декабря 1662</span><h1>Расписание выступлений</h1><p class="lead">Общая сетка всех двадцати площадок. Выберите участника и тип выступления, затем нажмите на свободную клетку. По умолчанию вы бронируете за Ариокси; остальных участников отмечаем так же, переключив список. Занятая клетка снимается нажатием на неё. Данные общие и хранятся на сервере.</p>'+
+  '<div class="shbar"><label>Бронирую за<select id="shb">'+opts+'</select></label><div class="seg" id="shk"><button type="button" data-k="m" class="fbtn'+(SH.kind==='m'?' on':'')+'">\u2605 Обязательное</button><button type="button" data-k="p" class="fbtn'+(SH.kind==='p'?' on':'')+'">\u266a Частное</button></div></div>'+
+  '<div id="shw"><p class="spload">Загрузка\u2026</p></div>';
+}
+function shCount(no){var c={m:0,p:0,small:0,big:0,dist:{},days:{},dup:[]};(SPS.sched||[]).forEach(function(e){if(e.b!==no)return; var v=venueById(e.v); if(e.k==='m'){c.m++; if(v.stage==='big')c.big++; else c.small++; c.dist[v.district]=1} else c.p++; if(c.days[e.d])c.dup.push(e.d); c.days[e.d]=1}); c.nd=Object.keys(c.dist).length; return c}
+function shProg(){
+  var no=SH.bard, c=shCount(no), b=bardByNo(no);
+  function chip(ok,t,warn){return '<span class="shchip'+(ok?' ok':'')+(warn?' warn':'')+'">'+(ok?'\u2713 ':'')+t+'</span>'}
+  var h='<div class="shprog" style="--c:'+bardCol(no)+'">'+shFlag(no,128)+'<div class="shpn"><b>'+esc(SHORTN[no])+'</b><small>'+esc(b.country)+'</small></div><div class="shpc">';
+  h+=chip(c.m===5,'Обязательных: '+c.m+'\u00a0/\u00a05',c.m>5);
+  h+=chip(c.small===4,'малые сцены: '+c.small+'\u00a0/\u00a04',c.small>4);
+  h+=chip(c.big===1,'большая сцена: '+c.big+'\u00a0/\u00a01',c.big>1);
+  h+=chip(c.nd>=2,'районов: '+c.nd+' (нужно от 2)',false);
+  h+='<span class="shchip">Частных: '+c.p+'</span>';
+  if(c.dup.length)h+='<span class="shchip warn">Два выступления в один день: '+c.dup.map(function(d){return d+'\u00a0дек'}).join(', ')+'</span>';
+  if(no==='04')h+='<span class="shchip">Дом Семи Струн закреплён до 31.12.1662</span>';
+  return h+'</div></div>';
+}
+function shRender(){
+  var s=SPS, days=D.sched.days, h='';
+  h+=shProg();
+  h+='<div class="shwrap"><table class="sht"><thead><tr><th class="shv">Площадка</th>'+days.map(function(d){return '<th>'+d+'<small>дек</small></th>'}).join('')+'</tr></thead><tbody>';
+  var map={}; (s.sched||[]).forEach(function(e){map[e.v+'_'+e.d]=e});
+  shDistricts().forEach(function(g){
+    var col=(DIST_COL[g.n]||['#4a3a8a'])[0];
+    h+='<tr class="shd"><th colspan="'+(days.length+1)+'" style="--dc:'+col+'">'+esc(g.n)+'</th></tr>';
+    g.v.forEach(function(v){
+      var bl=shBlock(v.id);
+      h+='<tr><th class="shv"><a href="#/venues/'+v.id+'"><span class="shn">'+String(v.id).padStart(2,'0')+'</span><span class="shvt"><b>'+esc(v.name)+'</b><small>'+(v.stage==='big'?'большая сцена':'малая сцена')+' \u00b7 '+fmt(v.capacity)+' зрит.</small></span></a></th>';
+      days.forEach(function(d){
+        if(bl){h+='<td class="blk" style="--c:'+bardCol(bl.b)+'" title="'+esc(bl.note)+'">'+shFlag(bl.b,64)+'<span>'+esc(SHORTN[bl.b])+'</span></td>'; return}
+        var e=map[v.id+'_'+d];
+        if(e){h+='<td class="bk'+(e.b===SH.bard?' mine':'')+'" style="--c:'+bardCol(e.b)+'" data-id="'+esc(e.id)+'" title="'+esc(SHORTN[e.b]+' \u2014 '+(e.k==='m'?'обязательное':'частное')+'. Нажмите, чтобы снять')+'">'+shFlag(e.b,64)+'<span>'+esc(SHORTN[e.b])+'</span><i>'+(e.k==='m'?'\u2605':'\u266a')+'</i></td>'}
+        else h+='<td class="em" data-v="'+v.id+'" data-d="'+d+'"><span>+</span></td>';
+      });
+      h+='</tr>';
+    });
+  });
+  h+='</tbody></table></div>';
+  /* legend */
+  h+='<div class="shleg">'+D.bards.map(function(b){var c=shCount(b.no); return '<span class="shl" style="--c:'+bardCol(b.no)+'">'+shFlag(b.no,32)+'<b>'+esc(SHORTN[b.no])+'</b><em>'+c.m+'\u2605 '+c.p+'\u266a</em></span>'}).join('')+'<span class="shl note">\u2605 обязательное \u00b7 \u266a частное</span></div>';
+  $('#shw').innerHTML=h;
+}
+function shBind(){
+  stStart();
+  var w=$('#shw');
+  $('#shb').addEventListener('change',function(){SH.bard=this.value; try{localStorage.setItem('festival-sched-bard',SH.bard)}catch(e){} if(SPS)shRender()});
+  $('#shk').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; SH.kind=b.dataset.k; try{localStorage.setItem('festival-sched-kind',SH.kind)}catch(e2){} this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})});
+  w.addEventListener('click',function(e){
+    var em=e.target.closest('td.em'); 
+    if(em){spAct({a:'sched_add',v:+em.dataset.v,d:+em.dataset.d,b:SH.bard,k:SH.kind}); return}
+    var bk=e.target.closest('td.bk');
+    if(bk){var en=(SPS.sched||[]).filter(function(x){return x.id===bk.dataset.id})[0]; if(!en)return; var v=venueById(en.v);
+      if(window.confirm('Снять бронь: '+SHORTN[en.b]+', '+v.name+', '+en.d+' декабря?'))spAct({a:'sched_remove',id:en.id})}
+  });
+}
+
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -524,6 +597,7 @@ function route(){
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); bkBind(); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
+  else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
   else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
@@ -551,8 +625,8 @@ function enter(){
 }
 $('#continue').addEventListener('click',enter);
 $('#to-cover').addEventListener('click',function(e){e.preventDefault();$('#splash').classList.remove('hide');window.scrollTo(0,0)});
-Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json')]).then(function(r){
-  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5];
+Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json'),load('data/schedule.json')]).then(function(r){
+  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5]; D.sched=r[6];
   var skip=/[?&]skip/.test(location.search)||sessionStorage.getItem('festival-entered')==='1';
   if(skip){$('#splash').classList.add('hide');$('#app').hidden=false;route()}
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:1rem;left:1rem;z-index:99;color:#ff7a8a">Не удалось загрузить данные: '+esc(e)+'</p>')});
