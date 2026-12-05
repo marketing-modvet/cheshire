@@ -11,7 +11,7 @@
   },
   {
    "id": "legendy",
-   "tier": "big",
+   "tier": "small",
    "name": "Типография «Легенды Альраанира»",
    "amount": 0,
    "barter": true,
@@ -19,7 +19,7 @@
   },
   {
    "id": "morvin",
-   "tier": "big",
+   "tier": "small",
    "name": "Империя Зла Морвина",
    "amount": 10000,
    "image": "img/sponsors/imperiya_zla.png"

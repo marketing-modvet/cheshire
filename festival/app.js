@@ -205,17 +205,20 @@ function venue(id){
 function bases(){
   return '<span class="kicker">Где жить команде</span><h1>Базы</h1><p class="lead">Шестнадцать площадок могут служить базой. Укажите, сколько человек в вашей команде, и подсвеченные карточки покажут, где хватит спальных мест.</p>'+
   '<div class="calc"><label for="team"><b>Людей в команде:</b></label><input id="team" type="number" min="1" max="60" value="4"><span id="calc-res" class="lead" style="font-size:.95rem"></span></div>'+
-  '<div class="filters" id="bf"><button class="fbtn on" data-s="beds">По спальным местам</button><button class="fbtn" data-s="district">По районам</button><button class="fbtn" data-s="capacity">По вместимости зала</button></div><div class="grid" id="blist"></div>';
+  '<div class="filters" id="bf"><button class="fbtn on" data-s="beds">По спальным местам</button><button class="fbtn" data-s="district">По районам</button><button class="fbtn" data-s="capacity">По вместимости зала</button></div><div class="bkinfo" id="bkinfo"></div><div class="grid" id="blist"></div>';
 }
 function renderBases(sort,n){
+  BKS.sort=sort; BKS.n=n;
   var list=D.venues.filter(function(v){return v.base}).slice();
   if(sort==='beds')list.sort(function(a,b){return b.beds-a.beds});
   else if(sort==='capacity')list.sort(function(a,b){return b.capacity-a.capacity});
   else list.sort(function(a,b){return a.district.localeCompare(b.district,'ru')||a.id-b.id});
   var fit=list.filter(function(v){return v.beds>=n}).length;
   $('#calc-res').textContent='Подходит '+fit+' из '+list.length+' баз'+(n>0?' для команды из '+n+' чел.':'');
-  $('#blist').innerHTML=list.map(function(v){return '<div style="display:contents">'+vcard(v).replace('class="vcard"','class="vcard'+(v.beds<n?' dim':'')+'"')+'</div>'}).join('');
+  bkInfoSet();
+  $('#blist').innerHTML=list.map(function(v){return '<div class="bkitem'+((SPS&&SPS.stays.some(function(e){return e.v===v.id}))?' booked':'')+'">'+vcard(v).replace('class="vcard"','class="vcard'+(v.beds<n?' dim':'')+'"')+bkBox(v)+'</div>'}).join('');
 }
+function bkInfoSet(){var e=$('#bkinfo'); if(e)e.innerHTML=bkInfoHtml()}
 function sect(icon,title,body,cls){return '<section class="fs '+(cls||'')+'"><h2><span class="hicon">'+ic(icon)+'</span>'+esc(title)+'</h2>'+body+'</section>'}
 function rules(){
   var R=D.fest.rules;
@@ -285,7 +288,7 @@ function activities(){
   }
   return h;
 }
-var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],expenses:['wallet','Расходы','Сметы, сборы и траты на участие в фестивале'],services:['bell','Сервисы','Услуги города для участников и их команд']};
+var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],services:['bell','Сервисы','Услуги города для участников и их команд']};
 function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
 /* ---------- sponsors ---------- */
 var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
@@ -340,10 +343,10 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS||!$('#spl'))return; $('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend)spRender(); return s;
+    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null)spRender(); return s;
   }).catch(function(){ if(!quiet&&$('#spl')&&!SPS)$('#spl').innerHTML='<p class="spload">Нет связи с сервером. Попробуйте обновить страницу.</p>' });
 }
 function spAct(q){
@@ -354,10 +357,13 @@ function spAct(q){
     spBusy=false; spRender(); return x.ok;
   }).catch(function(){spBusy=false; spToast('Нет связи с сервером. Действие не сохранено.'); return false});
 }
-function spBind(){
-  spFormOpen=false; spPend=null; SPS=null; spBusy=false;
+function stStart(){
+  spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(location.hash.indexOf('#/sponsors')!==0){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+}
+function spBind(){
+  stStart();
   var w=$('#spw');
   w.addEventListener('click',function(e){
     var act=e.target.closest('[data-act]'); var s=SPS; if(!s)return;
@@ -392,6 +398,119 @@ function spBind(){
     spAct({a:'place',id:id,slot:+sl.dataset.i});
   });
 }
+
+/* ---------- budget & base bookings ---------- */
+var D_MIN='1662-11-09', D_MAX='1662-12-31', bdFormOpen=false, bkOpen=null, bkForm={from:'1662-12-01',to:'1662-12-08'}, BKS={sort:'beds',n:4};
+function dfmt(s){var a=String(s).split('-');return a[2]+'.'+a[1]+'.'+a[0]}
+function dshort(s){var a=String(s).split('-');return a[2]+'.'+a[1]}
+function dutc(s){var a=s.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])}
+function nightsBetween(a,b){return Math.round((dutc(b)-dutc(a))/864e5)}
+function plNights(n){var m=n%10,c=n%100;return n+'\u00a0'+((m===1&&c!==11)?'ночь':(m>=2&&m<=4&&(c<10||c>=20))?'ночи':'ночей')}
+function okDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&s>=D_MIN&&s<=D_MAX}
+function venueById(id){return D.venues.filter(function(v){return v.id===id})[0]}
+function stayStr(e){return dshort(e.from)+'\u2013'+dfmt(e.to)+' \u00b7 '+plNights(e.n)}
+function bkSum(v,f,t){var n=(okDate(f)&&okDate(t))?nightsBetween(f,t):0;return n>0?plNights(n)+' \u00d7 '+fmt(v.rent)+' = <b>'+money(n*v.rent)+'</b>':'Выезд должен быть позже заезда'}
+function bkFormHtml(v){
+  return '<form class="bkform" data-v="'+v.id+'"><label>Заезд<input type="date" name="from" min="'+D_MIN+'" max="'+D_MAX+'" value="'+esc(bkForm.from)+'" required></label><label>Выезд<input type="date" name="to" min="'+D_MIN+'" max="'+D_MAX+'" value="'+esc(bkForm.to)+'" required></label><div class="bksum">'+bkSum(v,bkForm.from,bkForm.to)+'</div><div class="bkact"><button type="submit" class="fbtn on">Забронировать</button><button type="button" class="fbtn" data-act="bk_cancel">Отмена</button></div></form>';
+}
+function bkBox(v){
+  if(!v.rent)return '<div class="bkbox"><div class="bkprice">Цена по запросу</div></div>';
+  var h='<div class="bkbox"><div class="bkprice"><b>'+fmt(v.rent)+'\u00a0GP</b> / сутки</div>';
+  if(SPS){
+    SPS.stays.filter(function(e){return e.v===v.id}).sort(function(a,b){return a.from<b.from?-1:1}).forEach(function(e){
+      h+='<div class="bkstay"><span class="bkd">'+ic('bed')+'<span>'+stayStr(e)+'</span></span><b>'+money(e.a)+'</b><button type="button" class="spdx" data-act="bk_rm" data-id="'+esc(e.id)+'" aria-label="Снять бронь">\u2715</button></div>';
+    });
+    h+=(bkOpen===v.id)?bkFormHtml(v):'<button type="button" class="bkbtn" data-act="bk_open" data-v="'+v.id+'">+ Забронировать</button>';
+  }
+  return h+'</div>';
+}
+function bkInfoHtml(){
+  if(!SPS)return 'Загрузка броней\u2026';
+  var st=SPS.stays,tot=0,nn=0; st.forEach(function(e){tot+=e.a;nn+=e.n});
+  if(!st.length)return 'Броней пока нет. Выберите базу и нажмите «Забронировать».';
+  return 'Броней: <b>'+st.length+'</b> \u00b7 ночей: <b>'+nn+'</b> \u00b7 итого <b>'+money(tot)+'</b> \u2014 учтено в разделе <a href="#/budget">Бюджет</a>';
+}
+function bkBind(){
+  stStart();
+  var L=$('#blist');
+  L.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return; var a=b.dataset.act;
+    if(a==='bk_open'){bkOpen=+b.dataset.v; renderBases(BKS.sort,BKS.n); return}
+    if(a==='bk_cancel'){bkOpen=null; renderBases(BKS.sort,BKS.n); return}
+    if(a==='bk_rm'){ if(window.confirm('Снять бронь?'))spAct({a:'stay_remove',id:b.dataset.id}); return}
+  });
+  L.addEventListener('input',function(e){
+    var f=e.target.closest('.bkform'); if(!f)return;
+    bkForm.from=f.elements.from.value; bkForm.to=f.elements.to.value;
+    f.querySelector('.bksum').innerHTML=bkSum(venueById(+f.dataset.v),bkForm.from,bkForm.to);
+  });
+  L.addEventListener('submit',function(e){
+    var f=e.target.closest('.bkform'); if(!f)return; e.preventDefault();
+    var id=+f.dataset.v;
+    if(!okDate(bkForm.from)||!okDate(bkForm.to)){spToast('Даты должны быть с 09.11.1662 по 31.12.1662.');return}
+    if(nightsBetween(bkForm.from,bkForm.to)<=0){spToast('Дата выезда должна быть позже даты заезда.');return}
+    bkOpen=null;
+    spAct({a:'stay_add',v:id,from:bkForm.from,to:bkForm.to}).then(function(ok){ if(ok)spToast('База забронирована.'); else{bkOpen=id; renderBases(BKS.sort,BKS.n)} });
+  });
+}
+function budget(){
+  return '<span class="kicker">Фестиваль</span><h1>Бюджет Ариокси</h1><p class="lead">Приход (дебет): деньги от спонсоров и частные пожертвования. Расход (кредит): всё, что вы тратите, включая аренду баз. Даты расходов принимаются с 09.11.1662 по 31.12.1662. Данные хранятся на сервере и видны всем.</p><div id="bdw"><p class="spload">Загрузка\u2026</p></div>';
+}
+function bdPlaced(s){var out=[];['title','big','small'].forEach(function(t){s[t].forEach(function(id){var x=id&&spFind(id);if(x)out.push({x:x,t:t,lk:!!s.locked[id]})})});return out}
+function bdRender(){
+  var s=SPS, sp=bdPlaced(s), spT=0, conf=0, dn=0, i;
+  sp.forEach(function(o){spT+=o.x.amount; if(o.lk)conf+=o.x.amount}); s.don.forEach(function(d){dn+=d.a});
+  var inc=spT+dn;
+  var ex=[]; s.stays.forEach(function(e){ex.push({k:'stay',e:e,d:e.from,a:e.a})}); s.exp.forEach(function(e){ex.push({k:'exp',e:e,d:e.d,a:e.a})});
+  ex.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+  var out=0; ex.forEach(function(r){out+=r.a});
+  var bal=inc-out;
+  var h='<div class="bdsum"><div class="bdbox in"><span>Приход (дебет)</span><b>'+money(inc)+'</b></div><div class="bdbox out"><span>Расход (кредит)</span><b>'+money(out)+'</b></div><div class="bdbox bal '+(bal<0?'neg':'pos')+'"><span>Баланс</span><b>'+(bal>0?'+':bal<0?'\u2212':'')+money(Math.abs(bal))+'</b></div></div>';
+  /* income */
+  var hi='<h2 class="sph">Приход <small>дебет: спонсоры и пожертвования</small></h2>';
+  hi+='<h3 class="bdh">'+ic('handshake')+' Спонсоры</h3>';
+  if(!sp.length)hi+='<p class="bdempty">Спонсоры ещё не выбраны.</p>';
+  sp.forEach(function(o){hi+='<div class="bdrow"><span class="bdimg">'+spEmb(o.x)+'</span><div class="bdt"><b>'+esc(o.x.name)+'</b><small>'+SPT[o.t].n+' \u00b7 '+(o.lk?'подтверждён':'ожидает подтверждения')+'</small></div><span class="bda in">'+(o.x.amount>0?'+'+money(o.x.amount):'Бартер')+'</span></div>'});
+  hi+='<h3 class="bdh">'+ic('heart')+' Пожертвования</h3>';
+  if(!s.don.length)hi+='<p class="bdempty">Пожертвований пока нет.</p>';
+  s.don.forEach(function(d){hi+='<div class="bdrow"><span class="bdimg ico">'+ic('coins')+'</span><div class="bdt"><b>'+(d.n?esc(d.n):'Аноним')+'</b><small>Частное пожертвование</small></div><span class="bda in">+'+money(d.a)+'</span></div>'});
+  hi+='<div class="bdtot"><span>Итого приход</span><b>'+money(inc)+'</b></div>';
+  if(spT>conf)hi+='<p class="bdnote">Из них не подтверждено: '+money(spT-conf)+'. Подтвердить спонсоров можно на <a href="#/sponsors">странице спонсоров</a>.</p>';
+  else hi+='<p class="bdnote">Изменить состав можно на <a href="#/sponsors">странице спонсоров</a>.</p>';
+  /* expense */
+  var ho='<h2 class="sph">Расход <small>кредит: статьи расходов и проживание на базах</small></h2>';
+  if(!ex.length)ho+='<p class="bdempty">Расходов пока нет. Нажмите «+», чтобы добавить статью.</p>';
+  ex.forEach(function(r){
+    if(r.k==='stay'){var v=venueById(r.e.v); ho+='<div class="bdrow"><span class="bdimg ico">'+ic('bed')+'</span><div class="bdt"><b>Проживание: <a href="#/bases">'+esc(v?v.name:'база')+'</a></b><small>'+stayStr(r.e)+'</small></div><span class="bda out">\u2212'+money(r.a)+'</span><button type="button" class="spdx" data-act="bd_stay_rm" data-id="'+esc(r.e.id)+'" aria-label="Снять бронь">\u2715</button></div>'}
+    else ho+='<div class="bdrow"><span class="bdimg ico">'+ic('coins')+'</span><div class="bdt"><b>'+esc(r.e.t)+'</b><small>'+dfmt(r.e.d)+'</small></div><span class="bda out">\u2212'+money(r.a)+'</span><button type="button" class="spdx" data-act="bd_rm" data-id="'+esc(r.e.id)+'" aria-label="Удалить">\u2715</button></div>';
+  });
+  if(bdFormOpen)ho+='<form class="spform bdform" id="bdform"><input type="text" id="bdt" maxlength="60" placeholder="Статья расходов" autocomplete="off" required><input type="date" id="bdd" min="'+D_MIN+'" max="'+D_MAX+'" value="1662-12-01" required><input type="number" id="bda" min="1" step="1" placeholder="Сумма, GP" required><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="bd_cancel">Отмена</button></form>';
+  else ho+='<button type="button" class="spplus" data-act="bd_add" aria-label="Добавить статью расходов"><span>+</span><small>Добавить статью расходов</small></button>';
+  ho+='<div class="bdtot"><span>Итого расход</span><b>'+money(out)+'</b></div><p class="bdnote">Проживание добавляется автоматически, когда вы бронируете базу на <a href="#/bases">странице баз</a>.</p>';
+  h+='<div class="bdgrid"><section class="bdcol in">'+hi+'</section><section class="bdcol out">'+ho+'</section></div>';
+  $('#bdw').innerHTML=h;
+}
+function bdBind(){
+  stStart();
+  var w=$('#bdw');
+  w.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return; var a=b.dataset.act;
+    if(a==='bd_add'){bdFormOpen=true; bdRender(); var f=$('#bdt'); if(f)f.focus(); return}
+    if(a==='bd_cancel'){bdFormOpen=false; bdRender(); return}
+    if(a==='bd_rm'){spAct({a:'exp_remove',id:b.dataset.id}); return}
+    if(a==='bd_stay_rm'){ if(window.confirm('Снять бронь?'))spAct({a:'stay_remove',id:b.dataset.id}); return}
+  });
+  w.addEventListener('submit',function(e){
+    if(e.target.id!=='bdform')return; e.preventDefault();
+    var t=($('#bdt').value||'').trim(), d=$('#bdd').value, a=Math.floor(+$('#bda').value);
+    if(!t){spToast('Укажите название статьи расходов.');return}
+    if(!okDate(d)){spToast('Дата должна быть с 09.11.1662 по 31.12.1662.');return}
+    if(!(a>=1)){spToast('Укажите сумму от 1 GP.');return}
+    bdFormOpen=false;
+    spAct({a:'exp_add',t:t,d:d,amt:a}).then(function(ok){ if(!ok){bdFormOpen=true; bdRender(); $('#bdt').value=t; $('#bdd').value=d; $('#bda').value=a} });
+  });
+}
+
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -402,9 +521,11 @@ function route(){
   else if(r==='bards')view.innerHTML=a?bard(a):bards();
   else if(r==='songs')view.innerHTML=songs();
   else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); function setD(d){document.querySelectorAll('#vf .fbtn').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});document.querySelectorAll('.hot').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});renderVenueList(d); if(d){var t=$('#vf');t.scrollIntoView({behavior:'smooth',block:'start'})}} $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;setD(b.dataset.d)}); document.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(){setD(h.classList.contains('on')?'':h.dataset.d)})})} }
-  else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
+  else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); bkBind(); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
+  else if(r==='budget'){view.innerHTML=budget(); bdBind()}
+  else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
   else if(r==='prizes')view.innerHTML=prizes();
   else if(r==='odds')view.innerHTML=odds();
