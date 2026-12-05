@@ -725,7 +725,7 @@ function pfRender(){
   h+='<h2 class="pfh"><span class="hicon">'+ic('mic')+'</span>Выступления</h2>';
   if(!S.mine.length)h+='<div class="soonbox" style="margin-top:.5rem"><h2>Выступлений пока нет</h2><p>Забронируйте площадки для Ариокси на странице расписания, и они появятся здесь.</p><a class="btn-soon" href="#/schedule">В расписание</a></div>';
   else h+='<div class="pflist">'+S.mine.map(function(e){return pfCard(s,e)}).join('')+'</div>';
-  h+='<h2 class="pfh"><span class="hicon">'+ic('heart')+'</span>Голосование районов</h2><p class="muted" style="margin:.2rem 0 1rem">Зрители каждого района голосуют за трёх конкурсантов: 3, 2 или 1 балл. Если Ариокси не вошёл в тройку района, ставьте 0. Нажмите на число, чтобы внести баллы; повторное нажатие стирает.</p><div class="pfdist">';
+  h+='<h2 class="pfh"><span class="hicon">'+ic('heart')+'</span>Голосование районов</h2><p class="muted" style="margin:.2rem 0 1rem">Зрители каждого района голосуют за трёх конкурсантов: 3, 2 или 1 балл. Если Ариокси не вошла в тройку района, ставьте 0. Нажмите на число, чтобы внести баллы; повторное нажатие стирает.</p><div class="pfdist">';
   PF_DISTS.forEach(function(d){
     var col=(DIST_COL[d]||['#4a3a8a'])[0], vt=pfVote(s,d);
     h+='<div class="pfdc" style="--dc:'+col+'"><div class="pfdn">'+esc(d)+'</div><div class="pfdv'+(vt?' set s'+vt.p:'')+'">'+(vt?vt.p:'\u2014')+'</div><small>'+(vt?(vt.p===1?'балл':(vt.p>=2&&vt.p<=3)?'балла':'баллов'):'нет данных')+'</small><div class="pfdb">'+[0,1,2,3].map(function(n){return '<button type="button" class="pfs s'+n+(vt&&vt.p===n?' on':'')+'" data-act="dv" data-d="'+esc(d)+'" data-n="'+n+'">'+n+'</button>'}).join('')+'</div></div>';
