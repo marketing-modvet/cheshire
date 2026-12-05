@@ -442,3 +442,5 @@ p{margin:.4em 0 1em}
 #p-volume::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);border:0}
 #p-volume::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:0}
 @media(max-width:600px){#p-volume{width:60px}}
+
+.spsq img{object-fit:contain;padding:3%}

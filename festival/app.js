@@ -290,6 +290,7 @@ function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</
 /* ---------- sponsors ---------- */
 var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
 var DON_MAX=5000, spFormOpen=false, spPend=null, SPS=null, spTimer=null, spBusy=false;
+function spMoney(x){return x.amount>0?money(x.amount):'Бартер'}
 function spFind(id){return (D.sp.items||[]).filter(function(x){return x.id===id})[0]}
 function spState(){return SPS}
 function spInit(x){return x.name.replace(/[«»"]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('')}
@@ -303,7 +304,7 @@ function spSlot(s,t,i,id){
   return '<div class="spslot'+(x?' full':'')+(lk?' locked':'')+'" data-t="'+t+'" data-i="'+i+'">'+
     '<div class="spsq">'+(x?spEmb(x)+(lk?'<span class="splock">'+ic('lock')+'</span>':'<button type="button" class="spx" data-act="rm" aria-label="Убрать">\u2715</button>'):'<div class="spempty">'+ic(SPT[t].icon)+'<span>Свободный слот</span></div>')+'</div>'+
     '<div class="spname">'+(x?esc(x.name):'\u00a0')+'</div>'+
-    '<div class="spamt">'+(x?money(x.amount):'\u2014')+'</div>'+
+    '<div class="spamt">'+(x?spMoney(x):'\u2014')+'</div>'+
     (x?(lk?'<div class="spok">\u2713 Подтверждён</div>':'<button type="button" class="spconf'+(spPend===id?' pend':'')+'" data-act="conf" data-id="'+id+'">'+(spPend===id?'Точно? Нажмите ещё раз':'Подтвердить')+'</button>'):'')+'</div>';
 }
 function spDonations(s){
@@ -329,7 +330,7 @@ function spRight(s){
     var list=(D.sp.items||[]).filter(function(x){return x.tier===t});
     h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>предложения: '+list.length+'</em></h3><div class="sppool">'+list.map(function(x){
       var lk=s.locked[x.id];
-      return '<button type="button" class="spcard'+(chosen[x.id]?' used':'')+'" data-id="'+x.id+'" draggable="'+(chosen[x.id]?'false':'true')+'" title="'+esc(x.name)+'"><span class="spsq">'+spEmb(x)+(chosen[x.id]?'<span class="spchk">'+(lk?ic('lock'):'\u2713')+'</span>':'')+'</span><span class="spname">'+esc(x.name)+'</span><span class="spamt">'+money(x.amount)+'</span></button>';
+      return '<button type="button" class="spcard'+(chosen[x.id]?' used':'')+'" data-id="'+x.id+'" draggable="'+(chosen[x.id]?'false':'true')+'" title="'+esc(x.name)+'"><span class="spsq">'+spEmb(x)+(chosen[x.id]?'<span class="spchk">'+(lk?ic('lock'):'\u2713')+'</span>':'')+'</span><span class="spname">'+esc(x.name)+'</span><span class="spamt">'+spMoney(x)+'</span></button>';
     }).join('')+'</div></div>';
   });
   return h;
