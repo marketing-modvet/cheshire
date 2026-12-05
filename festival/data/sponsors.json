@@ -23,6 +23,41 @@
    "name": "Империя Зла Морвина",
    "amount": 10000,
    "image": "img/sponsors/imperiya_zla.png"
+  },
+  {
+   "id": "meraantis",
+   "tier": "title",
+   "name": "Герцогство Мераантис",
+   "amount": 200000,
+   "image": "img/sponsors/meraantis.png"
+  },
+  {
+   "id": "goblin",
+   "tier": "big",
+   "name": "Гоблинский Укус",
+   "amount": 100000,
+   "image": "img/sponsors/goblin.jpg"
+  },
+  {
+   "id": "krivoy",
+   "tier": "small",
+   "name": "Таверна «Кривой Гвоздь»",
+   "amount": 15000,
+   "image": "img/sponsors/krivoy_gvozd.jpg"
+  },
+  {
+   "id": "podstenoy",
+   "tier": "small",
+   "name": "Постоялый двор «Под Стеной»",
+   "amount": 20000,
+   "image": "img/sponsors/pod_stenoy.jpg"
+  },
+  {
+   "id": "treskolokol",
+   "tier": "small",
+   "name": "Народный зал «Треснувший Колокол»",
+   "amount": 18000,
+   "image": "img/sponsors/treskolokol.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
