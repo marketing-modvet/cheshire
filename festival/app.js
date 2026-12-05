@@ -289,7 +289,7 @@ function activities(){
   }
   return h;
 }
-var SOON={services:['bell','Сервисы','Услуги города для участников и их команд']};
+var SOON={};
 function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
 /* ---------- sponsors ---------- */
 var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
@@ -344,10 +344,10 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender(); if($('#pfw'))pfRender()}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender(); if($('#pfw'))pfRender(); if($('#svw'))svRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm&&pfOpen===null)spRender(); return s;
+    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm&&pfOpen===null&&svOpen===null)spRender(); return s;
   }).catch(function(){ if(!quiet&&$('#spl')&&!SPS)$('#spl').innerHTML='<p class="spload">Нет связи с сервером. Попробуйте обновить страницу.</p>' });
 }
 function spAct(q){
@@ -361,7 +361,7 @@ function spAct(q){
 function stStart(){
   spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team|performances)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team|performances|services)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
 }
 function spBind(){
   stStart();
@@ -464,7 +464,7 @@ function bdRender(){
   var s=SPS, sp=bdPlaced(s), spT=0, conf=0, dn=0, i;
   sp.forEach(function(o){spT+=o.x.amount; if(o.lk)conf+=o.x.amount}); s.don.forEach(function(d){dn+=d.a});
   var inc=spT+dn;
-  var ex=[]; s.stays.forEach(function(e){ex.push({k:'stay',e:e,d:e.from,a:e.a})}); s.exp.forEach(function(e){ex.push({k:'exp',e:e,d:e.d,a:e.a})});
+  var ex=[]; s.stays.forEach(function(e){ex.push({k:'stay',e:e,d:e.from,a:e.a})}); s.exp.forEach(function(e){ex.push({k:'exp',e:e,d:e.d,a:e.a})}); (s.svc||[]).forEach(function(e){ex.push({k:'svc',e:e,d:e.d,a:e.a})});
   ex.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
   var out=0; ex.forEach(function(r){out+=r.a});
   var bal=inc-out;
@@ -485,11 +485,12 @@ function bdRender(){
   if(!ex.length)ho+='<p class="bdempty">Расходов пока нет. Нажмите «+», чтобы добавить статью.</p>';
   ex.forEach(function(r){
     if(r.k==='stay'){var v=venueById(r.e.v); ho+='<div class="bdrow"><span class="bdimg ico">'+ic('bed')+'</span><div class="bdt"><b>Проживание: <a href="#/bases">'+esc(v?v.name:'база')+'</a></b><small>'+stayStr(r.e)+'</small></div><span class="bda out">\u2212'+money(r.a)+'</span><button type="button" class="spdx" data-act="bd_stay_rm" data-id="'+esc(r.e.id)+'" aria-label="Снять бронь">\u2715</button></div>'}
+    else if(r.k==='svc'){var f=svFind(r.e.i); ho+='<div class="bdrow"><span class="bdimg ico">'+ic('bell')+'</span><div class="bdt"><b>Услуга: '+esc(f?f.i.name:r.e.i)+'</b><small><a href="#/services/'+esc(r.e.c)+'">'+esc(f?f.c.name:'')+'</a> \u00b7 '+dfmt(r.e.d)+(r.e.q>1?' \u00b7 '+r.e.q+' \u00d7 '+fmt(r.e.u)+' GP':'')+'</small></div><span class="bda out">\u2212'+money(r.a)+'</span><button type="button" class="spdx" data-act="bd_svc_rm" data-id="'+esc(r.e.id)+'" aria-label="Отменить заказ">\u2715</button></div>'}
     else ho+='<div class="bdrow"><span class="bdimg ico">'+ic('coins')+'</span><div class="bdt"><b>'+esc(r.e.t)+'</b><small>'+dfmt(r.e.d)+'</small></div><span class="bda out">\u2212'+money(r.a)+'</span><button type="button" class="spdx" data-act="bd_rm" data-id="'+esc(r.e.id)+'" aria-label="Удалить">\u2715</button></div>';
   });
   if(bdFormOpen)ho+='<form class="spform bdform" id="bdform"><input type="text" id="bdt" maxlength="60" placeholder="Статья расходов" autocomplete="off" required><input type="date" id="bdd" min="'+D_MIN+'" max="'+D_MAX+'" value="1662-12-01" required><input type="number" id="bda" min="1" step="1" placeholder="Сумма, GP" required><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="bd_cancel">Отмена</button></form>';
   else ho+='<button type="button" class="spplus" data-act="bd_add" aria-label="Добавить статью расходов"><span>+</span><small>Добавить статью расходов</small></button>';
-  ho+='<div class="bdtot"><span>Итого расход</span><b>'+money(out)+'</b></div><p class="bdnote">Проживание добавляется автоматически, когда вы бронируете базу на <a href="#/bases">странице баз</a>.</p>';
+  ho+='<div class="bdtot"><span>Итого расход</span><b>'+money(out)+'</b></div><p class="bdnote">Проживание добавляется автоматически при бронировании базы на <a href="#/bases">странице баз</a>, а услуги компаний при заказе на странице <a href="#/services">Сервисы</a>.</p>';
   h+='<div class="bdgrid"><section class="bdcol in">'+hi+'</section><section class="bdcol out">'+ho+'</section></div>';
   $('#bdw').innerHTML=h;
 }
@@ -501,6 +502,7 @@ function bdBind(){
     if(a==='bd_add'){bdFormOpen=true; bdRender(); var f=$('#bdt'); if(f)f.focus(); return}
     if(a==='bd_cancel'){bdFormOpen=false; bdRender(); return}
     if(a==='bd_rm'){spAct({a:'exp_remove',id:b.dataset.id}); return}
+    if(a==='bd_svc_rm'){ if(window.confirm('Отменить заказ услуги?'))spAct({a:'svc_remove',id:act.dataset.id}); return}
     if(a==='bd_stay_rm'){ if(window.confirm('Снять бронь?'))spAct({a:'stay_remove',id:b.dataset.id}); return}
   });
   w.addEventListener('submit',function(e){
@@ -752,6 +754,86 @@ function pfBind(){
   });
 }
 
+
+/* ---------- services ---------- */
+var svCur=null, svOpen=null, svForm={d:'1662-12-01',q:1,u:0};
+function svComp(id){return ((D.svc&&D.svc.companies)||[]).filter(function(c){return c.id===id})[0]}
+function svItems(c){var o=[];c.groups.forEach(function(g){g.items.forEach(function(i){o.push(i)})});return o}
+function svFind(id){var r=null;D.svc.companies.forEach(function(c){svItems(c).forEach(function(i){if(i.id===id)r={c:c,i:i}})});return r}
+function svPrice(i){return i.price===null?'по договорённости':(i.from?'от\u00a0':'')+money(i.price)}
+function svSum(i,q,u){q=Math.max(1,Math.min(99,Math.floor(q)||1)); var p=i.from?(+u||i.price):i.price; return q+' \u00d7 '+fmt(p)+' = <b>'+money(q*p)+'</b>'+(i.from?' <em>(цена «от», итог уточняется)</em>':'')}
+function services(a){
+  svCur=a&&svComp(a)?a:null;
+  return '<div id="svw"><p class="spload">Загрузка\u2026</p></div>';
+}
+function svOrders(s,cid){
+  var list=(s.svc||[]).filter(function(e){return !cid||e.c===cid}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+  var tot=0; list.forEach(function(e){tot+=e.a});
+  var h='<div class="svo"><h3>'+(cid?'Ваши заказы у этой компании':'Ваши заказы')+'<em>'+(list.length?list.length+' \u00b7 '+money(tot)+' \u00b7 в расходах\u00a0<a href="#/budget">Бюджета</a>':'пока пусто')+'</em></h3>';
+  list.forEach(function(e){
+    var f=svFind(e.i), c=svComp(e.c);
+    h+='<div class="svorow"><span class="svod">'+dshort(e.d)+'</span><div class="bdt"><b>'+esc(f?f.i.name:e.i)+'</b><small><a href="#/services/'+esc(e.c)+'">'+esc(c?c.name:'')+'</a> \u00b7 '+dfmt(e.d)+(e.q>1?' \u00b7 '+e.q+' \u00d7 '+fmt(e.u)+' GP':'')+'</small></div><span class="bda out">'+money(e.a)+'</span><button type="button" class="spdx" data-act="sv_rm" data-id="'+esc(e.id)+'" aria-label="Отменить заказ">\u2715</button></div>';
+  });
+  return h+'</div>';
+}
+function svForm_(i){
+  return '<tr class="svfr"><td colspan="3"><form class="svform" data-i="'+esc(i.id)+'"><label>Дата<input type="date" name="d" min="'+D_MIN+'" max="'+D_MAX+'" value="'+esc(svForm.d)+'" required></label><label>Количество<input type="number" name="q" min="1" max="99" step="1" value="'+svForm.q+'" required></label>'+(i.from?'<label>Цена за единицу, GP<input type="number" name="u" min="'+i.price+'" step="1" value="'+(svForm.u||i.price)+'" required></label>':'')+'<div class="svsum">'+svSum(i,svForm.q,svForm.u)+'</div><div class="bkact"><button type="submit" class="fbtn on">Заказать</button><button type="button" class="fbtn" data-act="sv_cancel">Отмена</button></div></form></td></tr>';
+}
+function svRender(){
+  if(!SPS||!$('#svw'))return;
+  var s=SPS, h='', Dd=D.svc;
+  if(!svCur){
+    h+='<span class="kicker">Фестиваль</span><h1>'+esc(Dd.title)+'</h1><p class="lead">'+esc(Dd.lead)+'</p>';
+    h+=svOrders(s,null);
+    Dd.cats.forEach(function(ct,ci){
+      var cs=Dd.companies.filter(function(c){return c.cat===ci}); if(!cs.length)return;
+      h+='<h2 class="svh">'+['I','II','III','IV','V','VI'][ci]+'. '+esc(ct)+'</h2><div class="svgrid">'+cs.map(function(c){
+        var ps=svItems(c).filter(function(i){return i.price!==null}).map(function(i){return i.price}), mn=ps.length?Math.min.apply(null,ps):null, n=svItems(c).length;
+        return '<a class="svcard" href="#/services/'+c.id+'"><span class="spsq"><img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="svb"><b>'+esc(c.name)+'</b><small>'+esc(c.tagline)+'</small><span class="svm">'+n+' услуг'+(mn!==null?' \u00b7 от\u00a0'+money(mn):'')+'</span></span></a>';
+      }).join('')+'</div>';
+    });
+    h+='<section class="fs svgen"><h2>Общие условия предоставления услуг</h2><ul class="reflist">'+Dd.general.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>';
+  } else {
+    var c=svComp(svCur);
+    h+='<a class="back" href="#/services">\u2190 Все сервисы</a><div class="svhead"><div class="spsq zoom"><img src="'+esc(c.image)+'" alt="'+esc(c.name)+'"></div><div><span class="kicker">'+['I','II','III','IV','V','VI'][c.cat]+'. '+esc(Dd.cats[c.cat])+'</span><h1>'+esc(c.name)+'</h1><p class="svtag">'+esc(c.tagline)+'</p>'+c.desc.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></div>';
+    c.groups.forEach(function(g){
+      h+='<h3 class="svgt">'+(g.title?esc(g.title):'Услуги и стоимость')+'</h3><table class="svt"><tbody>';
+      g.items.forEach(function(i){
+        h+='<tr><td class="svn">'+esc(i.name)+'</td><td class="svp">'+svPrice(i)+'</td><td class="svk">'+(i.price===null?'<span class="svdog">договорная</span>':(svOpen===i.id?'<button type="button" class="fbtn" data-act="sv_cancel">Отмена</button>':'<button type="button" class="bkbtn" data-act="sv_open" data-id="'+esc(i.id)+'">+ Заказать</button>'))+'</td></tr>';
+        if(svOpen===i.id)h+=svForm_(i);
+      });
+      h+='</tbody></table>';
+    });
+    if(c.notes.length)h+='<div class="svnotes">'+c.notes.map(function(n){return '<p>'+esc(n)+'</p>'}).join('')+'</div>';
+    h+=svOrders(s,c.id);
+  }
+  $('#svw').innerHTML=h;
+}
+function svBind(){
+  stStart(); svOpen=null;
+  var w=$('#svw');
+  w.addEventListener('click',function(e){
+    var act=e.target.closest('[data-act]'); if(!act||!SPS)return; var a=act.dataset.act;
+    if(a==='sv_open'){var f=svFind(act.dataset.id); svOpen=act.dataset.id; svForm.q=1; svForm.u=f.i.price||0; svRender(); return}
+    if(a==='sv_cancel'){svOpen=null; svRender(); return}
+    if(a==='sv_rm'){if(window.confirm('Отменить заказ?'))spAct({a:'svc_remove',id:act.dataset.id}); return}
+  });
+  w.addEventListener('input',function(e){
+    var f=e.target.closest('.svform'); if(!f)return;
+    svForm.d=f.elements.d.value; svForm.q=+f.elements.q.value; if(f.elements.u)svForm.u=+f.elements.u.value;
+    f.querySelector('.svsum').innerHTML=svSum(svFind(f.dataset.i).i,svForm.q,svForm.u);
+  });
+  w.addEventListener('submit',function(e){
+    var f=e.target.closest('.svform'); if(!f)return; e.preventDefault();
+    var id=f.dataset.i, it=svFind(id).i, q=Math.floor(+f.elements.q.value), d=f.elements.d.value, u=f.elements.u?Math.floor(+f.elements.u.value):it.price;
+    if(!okDate(d)){spToast('Дата должна быть с 09.11.1662 по 31.12.1662.');return}
+    if(!(q>=1&&q<=99)){spToast('Количество от 1 до 99.');return}
+    if(it.from&&!(u>=it.price)){spToast('Цена не может быть ниже '+fmt(it.price)+' GP.');return}
+    svOpen=null;
+    spAct({a:'svc_add',i:id,d:d,q:q,u:u}).then(function(ok){if(ok)spToast('Заказ добавлен в расходы.'); else{svOpen=id; svRender()}});
+  });
+}
+
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -767,6 +849,7 @@ function route(){
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
   else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
+  else if(r==='services'){view.innerHTML=services(a); svBind()}
   else if(r==='performances'){view.innerHTML=performances(); pfBind()}
   else if(r==='team'){view.innerHTML=team(); tmBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
@@ -796,8 +879,8 @@ function enter(){
 }
 $('#continue').addEventListener('click',enter);
 $('#to-cover').addEventListener('click',function(e){e.preventDefault();$('#splash').classList.remove('hide');window.scrollTo(0,0)});
-Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json'),load('data/schedule.json'),load('data/team.json')]).then(function(r){
-  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5]; D.sched=r[6]; D.team=r[7];
+Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json'),load('data/schedule.json'),load('data/team.json'),load('data/services.json')]).then(function(r){
+  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5]; D.sched=r[6]; D.team=r[7]; D.svc=r[8];
   var skip=/[?&]skip/.test(location.search)||sessionStorage.getItem('festival-entered')==='1';
   if(skip){$('#splash').classList.add('hide');$('#app').hidden=false;route()}
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:1rem;left:1rem;z-index:99;color:#ff7a8a">Не удалось загрузить данные: '+esc(e)+'</p>')});
