@@ -415,7 +415,7 @@ function bkFormHtml(v){
 }
 function bkBox(v){
   if(!v.rent)return '<div class="bkbox"><div class="bkprice">Цена по запросу</div></div>';
-  var h='<div class="bkbox"><div class="bkprice"><b>'+fmt(v.rent)+'\u00a0GP</b> / сутки</div>';
+  var h='<div class="bkbox">';
   if(SPS){
     SPS.stays.filter(function(e){return e.v===v.id}).sort(function(a,b){return a.from<b.from?-1:1}).forEach(function(e){
       h+='<div class="bkstay"><span class="bkd">'+ic('bed')+'<span>'+stayStr(e)+'</span></span><b>'+money(e.a)+'</b><button type="button" class="spdx" data-act="bk_rm" data-id="'+esc(e.id)+'" aria-label="Снять бронь">\u2715</button></div>';
