@@ -344,10 +344,10 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender()}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender(); if($('#pfw'))pfRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm)spRender(); return s;
+    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm&&pfOpen===null)spRender(); return s;
   }).catch(function(){ if(!quiet&&$('#spl')&&!SPS)$('#spl').innerHTML='<p class="spload">Нет связи с сервером. Попробуйте обновить страницу.</p>' });
 }
 function spAct(q){
@@ -361,7 +361,7 @@ function spAct(q){
 function stStart(){
   spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team|performances)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
 }
 function spBind(){
   stStart();
@@ -674,6 +674,75 @@ function tmBind(){
   w.addEventListener('drop',function(e){var sl=e.target.closest('.tmslot'); if(!sl)return; e.preventDefault(); sl.classList.remove('over'); var p=e.dataTransfer.getData('text/plain')||tmDrag; if(p)spAct({a:'tasg_set',p:p,s:sl.dataset.s})});
 }
 
+
+/* ---------- performances (Ariokse) ---------- */
+var PF_ME='02', pfOpen=null, pfForm={j:'',s:null}, PF_DISTS=['Арканум','Лазурные Террасы','Сердце','Меднодым','Торговое Кольцо','Застенье'];
+var PF_SC=['неудовлетворительно','удовлетворительно','хорошо','выдающееся выступление'];
+function pfMine(s){return (s.sched||[]).filter(function(e){return e.b===PF_ME}).sort(function(a,b){return a.d-b.d})}
+function pfScore(s,id){return (s.scores||[]).filter(function(x){return x.id===id})[0]}
+function pfVote(s,d){return (s.dvotes||[]).filter(function(x){return x.d===d})[0]}
+function performances(){
+  return '<span class="kicker">Первый тур \u00b7 Ариокси</span><h1>Выступления Ариокси</h1><p class="lead">Все выступления Ариокси из расписания: площадка, судья и его оценка за обязательные выступления, а ниже баллы от районов. Выступления добавляются на странице <a href="#/schedule">Расписание</a>. Оценки и баллы вносит организатор, данные общие и хранятся на сервере.</p><div id="pfw"><p class="spload">Загрузка\u2026</p></div>';
+}
+function pfSumm(s){
+  var mine=pfMine(s), man=mine.filter(function(e){return e.k==='m'}), pri=mine.length-man.length;
+  var sc=man.map(function(e){return pfScore(s,e.id)}).filter(Boolean).map(function(x){return x.s});
+  var best=sc.length?Math.max.apply(null,sc):null, worst=sc.length?Math.min.apply(null,sc):null;
+  var jt=sc.length>=2?best+worst:null, dv=0, dn=0; (s.dvotes||[]).forEach(function(x){dv+=x.p; dn++});
+  var total=(jt||0)+dv;
+  return {mine:mine,man:man,pri:pri,sc:sc,best:best,worst:worst,jt:jt,dv:dv,dn:dn,total:total,done:(sc.length>=5&&dn>=6)};
+}
+function pfCard(s,e){
+  var v=venueById(e.v), sc=pfScore(s,e.id), man=e.k==='m';
+  var h='<div class="pfc'+(man?'':' priv')+'"><div class="pfd"><b>'+e.d+'</b><small>декабря</small></div><div class="pfv"><a href="#/venues/'+v.id+'"><b>'+esc(v.name)+'</b></a><small>'+esc(v.district)+' \u00b7 '+(v.stage==='big'?'большая сцена':'малая сцена')+'</small><span class="pfk '+(man?'m':'p')+'">'+(man?'\u2605 Обязательное':'\u266a Частное')+'</span></div>';
+  if(!man)h+='<div class="pfj none"><small>Частное выступление: оценка жюри не выставляется</small></div>';
+  else if(pfOpen===e.id){
+    h+='<form class="pfform" data-id="'+esc(e.id)+'"><input type="text" name="j" list="pfjudges" maxlength="40" placeholder="Имя судьи" value="'+esc(pfForm.j)+'" autocomplete="off" required><div class="pfsc">'+[0,1,2,3].map(function(n){return '<button type="button" class="pfs s'+n+(pfForm.s===n?' on':'')+'" data-n="'+n+'" title="'+PF_SC[n]+'">'+n+'</button>'}).join('')+'</div><div class="pfact"><button type="submit" class="fbtn on">Сохранить</button><button type="button" class="fbtn" data-act="pf_cancel">Отмена</button></div></form>';
+  }
+  else if(sc)h+='<div class="pfj"><div class="pfjn"><small>Судья</small><b>'+esc(sc.j)+'</b><small>'+PF_SC[sc.s]+'</small></div><span class="pfb s'+sc.s+'">'+sc.s+'</span><div class="pfe"><button type="button" class="spdx" data-act="pf_edit" data-id="'+esc(e.id)+'" aria-label="Изменить оценку" title="Изменить">\u270e</button><button type="button" class="spdx" data-act="pf_clear" data-id="'+esc(e.id)+'" aria-label="Убрать оценку" title="Убрать">\u2715</button></div></div>';
+  else h+='<div class="pfj none"><small>Оценки пока нет</small><button type="button" class="bkbtn" data-act="pf_edit" data-id="'+esc(e.id)+'">+ Внести оценку судьи</button></div>';
+  return h+'</div>';
+}
+function pfRender(){
+  if(!SPS||!$('#pfw'))return;
+  var s=SPS, S=pfSumm(s), h='';
+  var names={}; (s.scores||[]).forEach(function(x){names[x.j]=1});
+  h+='<datalist id="pfjudges">'+Object.keys(names).map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>';
+  function box(l,v,c){return '<div class="bdbox '+(c||'')+'"><span>'+l+'</span><b>'+v+'</b></div>'}
+  h+='<div class="bdsum pf4">'+box('Выступлений',S.mine.length+'<small> обяз. '+S.man.length+' \u00b7 частн. '+S.pri+'</small>')+box('Оценки жюри',(S.jt===null?'\u2014':S.jt)+'<small> лучшая '+(S.best===null?'\u2014':S.best)+' + худшая '+(S.worst===null?'\u2014':S.worst)+'</small>','in')+box('Голоса районов',S.dv+'<small> районов: '+S.dn+'\u00a0/\u00a06</small>','in')+box('Всего баллов',S.total+'<small> нужно 6 для второго тура</small>',S.total>=6?'bal pos':'bal')+'</div>';
+  if(!S.done)h+='<p class="bdnote pfnote">Итог предварительный: учтены только внесённые оценки и баллы ('+S.sc.length+' из '+S.man.length+' оценок, районов '+S.dn+' из 6). По правилам в зачёт идут оценка за лучшее и за худшее обязательное выступление плюс баллы районов.</p>';
+  h+='<h2 class="pfh"><span class="hicon">'+ic('mic')+'</span>Выступления</h2>';
+  if(!S.mine.length)h+='<div class="soonbox" style="margin-top:.5rem"><h2>Выступлений пока нет</h2><p>Забронируйте площадки для Ариокси на странице расписания, и они появятся здесь.</p><a class="btn-soon" href="#/schedule">В расписание</a></div>';
+  else h+='<div class="pflist">'+S.mine.map(function(e){return pfCard(s,e)}).join('')+'</div>';
+  h+='<h2 class="pfh"><span class="hicon">'+ic('heart')+'</span>Голосование районов</h2><p class="muted" style="margin:.2rem 0 1rem">Зрители каждого района голосуют за трёх конкурсантов: 3, 2 или 1 балл. Если Ариокси не вошёл в тройку района, ставьте 0. Нажмите на число, чтобы внести баллы; повторное нажатие стирает.</p><div class="pfdist">';
+  PF_DISTS.forEach(function(d){
+    var col=(DIST_COL[d]||['#4a3a8a'])[0], vt=pfVote(s,d);
+    h+='<div class="pfdc" style="--dc:'+col+'"><div class="pfdn">'+esc(d)+'</div><div class="pfdv'+(vt?' set s'+vt.p:'')+'">'+(vt?vt.p:'\u2014')+'</div><small>'+(vt?(vt.p===1?'балл':(vt.p>=2&&vt.p<=3)?'балла':'баллов'):'нет данных')+'</small><div class="pfdb">'+[0,1,2,3].map(function(n){return '<button type="button" class="pfs s'+n+(vt&&vt.p===n?' on':'')+'" data-act="dv" data-d="'+esc(d)+'" data-n="'+n+'">'+n+'</button>'}).join('')+'</div></div>';
+  });
+  h+='</div><div class="bdtot"><span>Баллы районов, итого</span><b>'+S.dv+'</b></div>';
+  $('#pfw').innerHTML=h;
+}
+function pfBind(){
+  stStart(); pfOpen=null; var w=$('#pfw');
+  w.addEventListener('click',function(e){
+    var act=e.target.closest('[data-act]'); var s=SPS;
+    var sb=e.target.closest('.pfform .pfs'); if(sb){pfForm.s=+sb.dataset.n; sb.parentNode.querySelectorAll('.pfs').forEach(function(x){x.classList.toggle('on',x===sb)}); return}
+    if(!act||!s)return; var a=act.dataset.act;
+    if(a==='pf_edit'){var id=act.dataset.id, ex=pfScore(s,id); pfOpen=id; pfForm={j:ex?ex.j:'',s:ex?ex.s:null}; pfRender(); var f=w.querySelector('.pfform input'); if(f)f.focus(); return}
+    if(a==='pf_cancel'){pfOpen=null; pfRender(); return}
+    if(a==='pf_clear'){if(window.confirm('Убрать оценку судьи?'))spAct({a:'score_clear',id:act.dataset.id}); return}
+    if(a==='dv'){var d=act.dataset.d, n=+act.dataset.n, vt=pfVote(s,d); spAct({a:'dvote_set',d:d,p:(vt&&vt.p===n)?null:n}); return}
+  });
+  w.addEventListener('input',function(e){if(e.target.name==='j')pfForm.j=e.target.value});
+  w.addEventListener('submit',function(e){
+    var f=e.target.closest('.pfform'); if(!f)return; e.preventDefault();
+    var j=(f.elements.j.value||'').trim(); if(!j){spToast('Укажите имя судьи.');return}
+    if(pfForm.s===null){spToast('Выберите оценку от 0 до 3.');return}
+    var id=f.dataset.id, sc=pfForm.s; pfOpen=null;
+    spAct({a:'score_set',id:id,j:j,s:sc}).then(function(ok){if(!ok){pfOpen=id; pfForm={j:j,s:sc}; pfRender()}});
+  });
+}
+
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -689,6 +758,7 @@ function route(){
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
   else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
+  else if(r==='performances'){view.innerHTML=performances(); pfBind()}
   else if(r==='team'){view.innerHTML=team(); tmBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
   else if(r==='expenses'){location.hash='#/budget'; return}
