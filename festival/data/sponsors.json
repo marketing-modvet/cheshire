@@ -58,6 +58,13 @@
    "name": "Народный зал «Треснувший Колокол»",
    "amount": 18000,
    "image": "img/sponsors/treskolokol.jpg"
+  },
+  {
+   "id": "lunnaya",
+   "tier": "big",
+   "name": "Концертный зал «Лунная Ария»",
+   "amount": 55000,
+   "image": "img/sponsors/lunnaya_ariya.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
