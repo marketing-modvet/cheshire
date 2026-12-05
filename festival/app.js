@@ -152,18 +152,19 @@ function bards(){
   var h='<span class="kicker">Участники</span><h1>Официальный каталог участников</h1><p class="lead">'+D.bards.length+' заявок и '+D.bards.reduce(function(a,b){return a+b.people.length},0)+' именных участника. Совокупный заявленный бюджет — '+money(tot)+'. Порядок по номерам, без ранжирования по бюджету.</p>'+
    '<div class="banner zoom"><img src="img/cover.png" alt="Двенадцать Струн Лорисанны"></div><div class="grid" style="margin-top:1.4rem">';
   D.bards.forEach(function(b){
-    h+='<a class="card" href="#/bards/'+b.no+'" style="--c:'+((b.colorHex||['#e6c36a'])[0])+'"><div class="ph"><span class="no">'+b.no+'</span>'+(b.card?'<img src="'+esc(b.card)+'" alt="'+esc(b.name)+'" loading="lazy">':'')+'</div><div class="body"><h3>'+esc(b.name)+'</h3><span class="reg">'+esc(b.country)+'</span><p class="gen">'+esc(b.style)+'</p><div class="dots">'+dots(b)+'</div></div></a>';
+    h+='<a class="card" href="#/bards/'+b.no+'" style="--c:'+((b.colorHex||['#e6c36a'])[0])+'"><div class="ph"><span class="no">'+b.no+'</span>'+(b.card?'<img src="'+esc(b.card)+'" alt="'+esc(b.name)+'" loading="lazy">':'')+'</div><div class="body"><h3>'+esc(b.name)+'</h3><span class="reg">'+esc(b.country)+'</span><p class="gen">'+esc(b.style)+'</p><div class="dots">'+dots(b)+'</div>'+bFlag(b.no,'cflag')+'</div></a>';
   });
   return h+'</div>';
 }
 function personCard(p){
   return '<figure class="person"><div class="pimg zoom">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="pnone">Портрет\u00a0скоро</div>')+(p.placeholder?'<span class="tmp">временный</span>':'')+'</div><figcaption><span class="plabel">'+esc(p.label)+'</span><b>'+esc(p.name)+'</b><span>'+esc(p.race)+'</span><span class="prole">'+esc(p.role)+'</span></figcaption></figure>';
 }
+function bFlag(no,cls){var k=FLAGK[no]; if(!k)return ''; var b=D.bards.filter(function(x){return x.no===no})[0]; return '<img class="'+cls+'" src="img/flags/'+k+'_256.png" alt="Герб: '+esc(b?b.country:'')+'" title="'+esc(b?b.country:'')+'" loading="lazy">'}
 function bard(no){
   var b=D.bards.filter(function(x){return x.no===no})[0]; if(!b)return notFound();
   var i=D.bards.indexOf(b), prev=D.bards[(i+D.bards.length-1)%D.bards.length], next=D.bards[(i+1)%D.bards.length];
   var c=(b.colorHex||['#e6c36a'])[0];
-  var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'"><span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span>'+oddsChip(b.no)+'</div></div>';
+  var h='<a class="back" href="#/bards">← Все участники</a><div class="bhead" style="--c:'+c+'">'+bFlag(b.no,'bflag')+'<span class="kicker">Участник № '+b.no+'</span><h1>'+esc(b.name)+'</h1><div class="chips"><span class="chip gold">'+esc(b.country)+'</span><span class="chip">'+esc(b.style)+'</span><span class="chip cols">'+dots(b)+'<em>'+esc(b.colors)+'</em></span>'+oddsChip(b.no)+'</div></div>';
   h+='<div class="people n'+b.people.length+'">'+b.people.map(personCard).join('')+'</div>';
   if(b.notes&&b.notes.length)h+='<p class="notes">'+b.notes.map(esc).join(' · ')+'</p>';
   if(HASVID.indexOf(b.no)>=0)h+='<div class="vidbox"><video controls preload="none" playsinline poster="video/'+b.no+'.jpg" src="video/'+b.no+'.mp4"></video><span class="vidcap">'+ic('play')+' Короткое видео · '+esc(b.name)+'</span></div>';
