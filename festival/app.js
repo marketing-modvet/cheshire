@@ -75,6 +75,24 @@ P.audio.addEventListener('timeupdate',function(){
   if(P.audio.duration){$('#p-seek').value=Math.round(P.audio.currentTime/P.audio.duration*1000)}
   $('#p-cur').textContent=dur(P.audio.currentTime);
 });
+/* volume */
+var VK='festival-volume', VOL={v:0.8,m:false};
+try{var sv=JSON.parse(localStorage.getItem(VK)||'null'); if(sv&&typeof sv.v==='number'){VOL.v=Math.min(1,Math.max(0,sv.v)); VOL.m=!!sv.m}}catch(e){}
+function volIcon(){
+  var lvl=(VOL.m||VOL.v===0)?0:(VOL.v<0.4?1:2);
+  var w='<path d="M11 5 6 9H2v6h4l5 4V5z"/>';
+  var x=lvl===0?'<line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/>':(lvl===1?'<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>':'<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>');
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w+x+'</svg>';
+}
+function applyVol(save){
+  P.audio.volume=VOL.v; P.audio.muted=VOL.m;
+  var s=$('#p-volume'); s.value=Math.round(VOL.v*100); s.style.setProperty('--vp',(VOL.m?0:VOL.v*100)+'%');
+  var b=$('#p-mute'); b.innerHTML=volIcon(); b.setAttribute('aria-label',VOL.m?'Включить звук':'Выключить звук');
+  if(save){try{localStorage.setItem(VK,JSON.stringify(VOL))}catch(e){}}
+}
+$('#p-volume').addEventListener('input',function(e){VOL.v=e.target.value/100; VOL.m=VOL.v===0; applyVol(true)});
+$('#p-mute').addEventListener('click',function(){ if(VOL.m||VOL.v===0){VOL.m=false; if(VOL.v===0)VOL.v=0.5}else VOL.m=true; applyVol(true)});
+applyVol(false);
 $('#p-seek').addEventListener('input',function(e){ if(P.audio.duration)P.audio.currentTime=P.audio.duration*e.target.value/1000 });
 $('#p-play').addEventListener('click',function(){ if(P.audio.paused)P.audio.play(); else P.audio.pause() });
 $('#p-next').addEventListener('click',function(){ if(P.i<P.list.length-1)play(P.i+1) });
