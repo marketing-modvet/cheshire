@@ -59,8 +59,8 @@
     "colorHex": [
       "#4fbf7f"
     ],
-    "style": "Пока не определён",
-    "styleEn": "",
+    "style": "Фолк-рок и степной фолк",
+    "styleEn": "Folk Rock & Steppe Folk",
     "people": [
       {
         "label": "Солистка",
@@ -85,7 +85,23 @@
       "img/bards/02/scene1.jpg",
       "img/bards/02/scene2.jpg"
     ],
-    "songs": []
+    "songs": [
+      {
+        "title": "Every Sky Is Home",
+        "file": "audio/02_ariokse_1.mp3",
+        "duration": 197
+      },
+      {
+        "title": "The Long Way Home",
+        "file": "audio/02_ariokse_2.mp3",
+        "duration": 208
+      },
+      {
+        "title": "The Bard Doesn't Sleep",
+        "file": "audio/02_ariokse_3.mp3",
+        "duration": 150
+      }
+    ]
   },
   {
     "no": "03",
