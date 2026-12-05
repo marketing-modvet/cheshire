@@ -63,7 +63,7 @@
    "id": "lunnaya",
    "tier": "big",
    "name": "Концертный зал «Лунная Ария»",
-   "amount": 55000,
+   "amount": 100000,
    "image": "img/sponsors/lunnaya_ariya.jpg"
   },
   {
@@ -79,6 +79,13 @@
    "name": "Постоялый двор «Семь Дорог»",
    "amount": 35000,
    "image": "img/sponsors/sem_dorog.jpg"
+  },
+  {
+   "id": "zara",
+   "tier": "big",
+   "name": "Кабаре Мадам Зары",
+   "amount": 75000,
+   "image": "img/sponsors/madam_zara.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
