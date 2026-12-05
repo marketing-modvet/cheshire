@@ -432,3 +432,5 @@ p{margin:.4em 0 1em}
 .spform{display:flex;flex-wrap:wrap;gap:.6rem;padding:.8rem;border-radius:12px;border:1px solid var(--gold);background:rgba(15,11,31,.6)}
 .spform input{flex:1 1 180px;min-width:0;padding:.55rem .8rem;border-radius:10px;border:1px solid rgba(230,195,106,.4);background:#0b0818;color:#f3e9d2;font:inherit;font-size:.9rem}
 .spform input:focus{outline:none;border-color:var(--gold)}
+
+.spload{color:var(--muted);padding:1rem 0}
