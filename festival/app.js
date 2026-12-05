@@ -275,14 +275,53 @@ function odds(){
 var CATICON={'Кулинария':'utensils','Состязания':'medal','Магия и наука':'flask','Мода и торговля':'gem'};
 function evCards(cat){
   var E=D.fest.events;
-  return E.items.filter(function(e){return !cat||e[1]===cat}).map(function(e){return '<div class="panel ev'+(e[5]?' hasimg':'')+'">'+(e[5]?'<div class="evimg zoom"><img src="'+esc(e[5])+'" alt="'+esc(e[2])+'" loading="lazy"><span class="evi">'+ic(e[0])+'</span></div>':'<span class="evi">'+ic(e[0])+'</span>')+'<div class="evbody"><span class="where">'+esc(e[1])+'</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><span class="soon">'+ic('hourglass')+' '+esc(e[4])+'</span></div></div>'}).join('');
+  return E.items.filter(function(e){return !cat||e[1]===cat}).map(function(e){return '<div class="panel ev'+(e[5]?' hasimg':'')+'">'+(e[5]?'<div class="evimg zoom"><img src="'+esc(e[5])+'" alt="'+esc(e[2])+'" loading="lazy"><span class="evi">'+ic(e[0])+'</span></div>':'<span class="evi">'+ic(e[0])+'</span>')+'<div class="evbody"><span class="where">'+esc(e[1])+'</span><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p>'+evDetails(e)+(e[4]?'<span class="soon">'+ic('hourglass')+' '+esc(e[4])+'</span>':'')+'</div></div>'}).join('');
 }
+
+/* ---------- event details & december calendar ---------- */
+function evDay(d){return d+'\u00a0дек'}
+function evMoney(a){return typeof a==='number'?(a>0?money(a):'Бесплатно'):esc(a)}
+function evDetails(e){
+  var d=e[6]; if(!d)return '';
+  var h='<div class="evd">';
+  var when='';
+  if(d.stages)when=d.stages.map(function(s){return '<i class="dchip st"><em>'+esc(s[0])+'</em>'+evDay(s[1])+'</i>'}).join('');
+  else if(d.range&&d.days)when='<i class="dchip rg">'+(d.rangeText?esc(d.rangeText):'с\u00a0'+evDay(d.range[0])+' по\u00a0'+evDay(d.range[1]))+'</i>';
+  else if(d.range)when='<i class="dchip rg">'+(d.rangeText?esc(d.rangeText):'с\u00a0'+evDay(d.range[0])+' по\u00a0'+evDay(d.range[1]))+'</i>';
+  else if(d.days)when=d.days.map(function(x){return '<i class="dchip">'+evDay(x)+'</i>'}).join('');
+  if(d.days&&d.range&&d.rangeText===undefined){}
+  if(when)h+='<div class="evr"><span class="evl">Когда</span><span class="evv">'+when+'</span></div>';
+  if(d.place)h+='<div class="evr"><span class="evl">Где</span><span class="evv">'+esc(d.place)+'</span></div>';
+  if(d.fees&&d.fees.length)h+='<div class="evr"><span class="evl">Стоимость</span><span class="evv"><ul class="fees">'+d.fees.map(function(f){return '<li><span>'+esc(f[0])+'</span><b'+((typeof f[1]==='number'&&f[1]===0)||f[1]==='Бесплатно'?' class="free"':'')+'>'+evMoney(f[1])+'</b></li>'}).join('')+'</ul></span></div>';
+  if(d.prize)h+='<div class="evprize"><span>'+ic('medal')+' Призовой фонд</span><b>'+money(d.prize)+'</b></div>';
+  if(d.note)h+='<p class="evn">'+esc(d.note)+'</p>';
+  return h+'</div>';
+}
+var EVCOL=['#f2b84b','#e8845a','#d96b8a','#7fe0d0','#8fb6ff','#b48cf2','#6fcf7f','#ff7a8a','#e6c36a','#9fd0e8'];
+function decCalendar(){
+  var E=D.fest.events, days=31, cells='';
+  var pt={}, bars={};
+  E.items.forEach(function(e,i){
+    var d=e[6]; if(!d)return; var col=EVCOL[i%EVCOL.length];
+    var list=[]; if(d.stages)d.stages.forEach(function(s){list.push(s[1])}); else if(d.days)list=d.days.slice();
+    list.forEach(function(x){(pt[x]=pt[x]||[]).push({c:col,t:e[2]})});
+    if(d.range&&!d.stages&&!d.days){for(var x=d.range[0];x<=d.range[1];x++)(bars[x]=bars[x]||[]).push({c:col,t:e[2]})}
+    if(d.range&&d.days){for(var y=d.range[0];y<=d.range[1];y++)(bars[y]=bars[y]||[]).push({c:col,t:e[2]})}
+  });
+  for(var x=1;x<=days;x++){
+    var p=pt[x]||[], b=bars[x]||[], tip=p.concat(b).map(function(q){return q.t}).join('; ');
+    cells+='<div class="cd'+(x<=7?' r1':'')+(p.length||b.length?' has':'')+'"'+(tip?' title="'+esc(evDay(x)+': '+tip)+'"':'')+'><b>'+x+'</b><span class="cdd">'+p.map(function(q){return '<i style="background:'+q.c+'"></i>'}).join('')+'</span><span class="cdb">'+b.map(function(q){return '<i style="background:'+q.c+'"></i>'}).join('')+'</span></div>';
+  }
+  var leg=E.items.map(function(e,i){return e[6]?'<span class="cl"><i style="background:'+EVCOL[i%EVCOL.length]+'"></i>'+esc(e[2].replace(/[«»]/g,'').split(' — ')[0])+'</span>':''}).join('');
+  return '<section class="deccal"><h2>Календарь декабря 1662</h2><p class="muted" style="margin:.2rem 0 1rem">Точки отмечают дни проведения, тонкие полоски внизу клетки показывают многодневные события. Золотая рамка: первый тур музыкального конкурса, 1–7 декабря.</p><div class="calgrid">'+cells+'</div><div class="callg">'+leg+'</div></section>';
+}
+
 function activities(){
   var E=D.fest.events, A=D.acts;
   var f='<button class="fbtn on" data-c="">Все</button>'+E.cats.map(function(c){return '<button class="fbtn" data-c="'+esc(c)+'">'+ic(CATICON[c])+' '+esc(c)+'</button>'}).join('');
   var h='<span class="kicker">Целый месяц в Лорисанне</span><h1>Мероприятия и активности фестиваля</h1><p class="lead">'+esc(E.intro)+'</p>'+
   '<a class="feature" href="#/rules"><span class="evi big">'+ic('lute')+'</span><div><span class="where">Главное событие · первый тур 1–7 декабря</span><h3>Музыкальный конкурс «Двенадцать Струн Лорисанны»</h3><p>Двенадцать участников, шесть районов, пять обязательных выступлений. Правила, призы и ставки — в соседних разделах.</p></div></a>'+
-  '<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
+  decCalendar()+'<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
   if(A&&A.items&&A.items.length&&!A.hidden){
     h+='<h2 style="margin-top:2.4rem">'+esc(E.team_title)+'</h2>'+(A.draft?'<p><span class="draft">ЧЕРНОВИК · идеи для выбора и правок</span></p>':'')+'<p class="lead">'+esc(A.intro)+'</p><div class="grid" style="margin-top:1.2rem">'+
     A.items.map(function(a){return '<div class="panel act"><span class="where">'+esc(a.where)+'</span><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.what)+'</p><div class="row"><b>Подходит:</b> '+esc(a.who)+'</div><div class="row"><b>Награда:</b> '+esc(a.reward)+'</div></div>'}).join('')+'</div>';
