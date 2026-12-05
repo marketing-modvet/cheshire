@@ -59,6 +59,48 @@
    "name": "Элира Мунвейл",
    "note": "",
    "image": "img/team/elira.jpg"
+  },
+  {
+   "id": "krashik",
+   "name": "Крашик Голдхад",
+   "note": "",
+   "image": "img/team/krashik.jpg"
+  },
+  {
+   "id": "kristof",
+   "name": "Кристоф д'Ирэ",
+   "note": "",
+   "image": "img/team/kristof.jpg"
+  },
+  {
+   "id": "lilot",
+   "name": "Лилот",
+   "note": "",
+   "image": "img/team/lilot.jpg"
+  },
+  {
+   "id": "melodiya",
+   "name": "Мелодия Голденвинг",
+   "note": "",
+   "image": "img/team/melodiya.jpg"
+  },
+  {
+   "id": "elris",
+   "name": "Элрис Олеандр",
+   "note": "",
+   "image": "img/team/elris.jpg"
+  },
+  {
+   "id": "eovin",
+   "name": "Эовин Даркшадоу",
+   "note": "",
+   "image": "img/team/eovin.jpg"
+  },
+  {
+   "id": "poniokse",
+   "name": "Пониокси",
+   "note": "",
+   "image": "img/team/poniokse.jpg"
   }
  ]
 }
