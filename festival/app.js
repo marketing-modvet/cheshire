@@ -527,8 +527,8 @@ function shBlock(v){return (D.sched.blocks||[]).filter(function(k){return k.v===
 function shDistricts(){var o=[],m={};D.venues.forEach(function(v){if(!m[v.district]){m[v.district]=[];o.push(v.district)}m[v.district].push(v)});return o.map(function(d){return {n:d,v:m[d]}})}
 function schedule(){
   var opts=D.bards.map(function(b){return '<option value="'+b.no+'"'+(b.no===SH.bard?' selected':'')+'>'+b.no+' \u00b7 '+esc(SHORTN[b.no])+' ('+esc(b.country)+')</option>'}).join('');
-  return '<span class="kicker">Первый тур \u00b7 1\u20137 декабря 1662</span><h1>Расписание выступлений</h1><p class="lead">Общая сетка всех двадцати площадок. Выберите участника и тип выступления, затем нажмите на свободную клетку. По умолчанию вы бронируете за Ариокси; остальных участников отмечаем так же, переключив список. Занятая клетка снимается нажатием на неё. Данные общие и хранятся на сервере.</p>'+
-  '<div class="shbar"><label>Бронирую за<select id="shb">'+opts+'</select></label><div class="seg" id="shk"><button type="button" data-k="m" class="fbtn'+(SH.kind==='m'?' on':'')+'">\u2605 Обязательное</button><button type="button" data-k="p" class="fbtn'+(SH.kind==='p'?' on':'')+'">\u266a Частное</button></div></div>'+
+  return '<span class="kicker">Первый тур \u00b7 1\u20137 декабря 1662</span><h1>Расписание выступлений</h1><p class="lead">Общая сетка всех двадцати площадок. Нажмите на свободную клетку и выберите в меню тип выступления: обязательное или частное. По умолчанию вы бронируете за Ариокси; остальных участников отмечаем так же, переключив список. Занятая клетка снимается нажатием на неё. Данные общие и хранятся на сервере.</p>'+
+  '<div class="shbar"><label>Бронирую за<select id="shb">'+opts+'</select></label></div>'+
   '<div id="shw"><p class="spload">Загрузка\u2026</p></div>';
 }
 function shCount(no){var c={m:0,p:0,small:0,big:0,dist:{},days:{},dup:[]};(SPS.sched||[]).forEach(function(e){if(e.b!==no)return; var v=venueById(e.v); if(e.k==='m'){c.m++; if(v.stage==='big')c.big++; else c.small++; c.dist[v.district]=1} else c.p++; if(c.days[e.d])c.dup.push(e.d); c.days[e.d]=1}); c.nd=Object.keys(c.dist).length; return c}
@@ -546,6 +546,7 @@ function shProg(){
   return h+'</div></div>';
 }
 function shRender(){
+  var _m=document.querySelector('.shmenu'); if(_m)_m.hidden=true;
   var s=SPS, days=D.sched.days, h='';
   h+=shProg();
   h+='<div class="shwrap"><table class="sht"><thead><tr><th class="shv">Площадка</th>'+days.map(function(d){return '<th>'+d+'<small>дек</small></th>'}).join('')+'</tr></thead><tbody>';
@@ -574,10 +575,21 @@ function shBind(){
   stStart();
   var w=$('#shw');
   $('#shb').addEventListener('change',function(){SH.bard=this.value; try{localStorage.setItem('festival-sched-bard',SH.bard)}catch(e){} if(SPS)shRender()});
-  $('#shk').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; SH.kind=b.dataset.k; try{localStorage.setItem('festival-sched-kind',SH.kind)}catch(e2){} this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})});
+  var menu=document.createElement('div'); menu.className='shmenu'; menu.hidden=true; menu.innerHTML='<div class="shmt"></div><button type="button" data-k="m">\u2605 Обязательное</button><button type="button" data-k="p">\u266a Частное</button><button type="button" class="x" data-k="">Отмена</button>'; document.body.appendChild(menu);
+  var mv=null; function mclose(){menu.hidden=true; mv=null; var o=document.querySelector('td.em.sel'); if(o)o.classList.remove('sel')}
+  menu.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b||!mv)return; var q=mv; mclose(); if(b.dataset.k)spAct({a:'sched_add',v:q.v,d:q.d,b:SH.bard,k:b.dataset.k})});
+  document.addEventListener('click',function(e){if(menu.hidden)return; if(e.target.closest('.shmenu')||e.target.closest('td.em'))return; mclose()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mclose()});
+  w._mclose=mclose;
   w.addEventListener('click',function(e){
     var em=e.target.closest('td.em'); 
-    if(em){spAct({a:'sched_add',v:+em.dataset.v,d:+em.dataset.d,b:SH.bard,k:SH.kind}); return}
+    if(em){
+      var vv=venueById(+em.dataset.v); mclose(); mv={v:+em.dataset.v,d:+em.dataset.d}; em.classList.add('sel');
+      menu.querySelector('.shmt').innerHTML='<b>'+esc(SHORTN[SH.bard])+'</b><small>'+esc(vv.name)+', '+mv.d+' декабря</small>';
+      var r=em.getBoundingClientRect(); menu.hidden=false;
+      var mw=menu.offsetWidth, mh=menu.offsetHeight;
+      var left=Math.max(8,Math.min(window.innerWidth-mw-8,r.left+r.width/2-mw/2)), top=r.bottom+6; if(top+mh>window.innerHeight-8)top=Math.max(8,r.top-mh-6);
+      menu.style.left=left+'px'; menu.style.top=top+'px'; return}
     var bk=e.target.closest('td.bk');
     if(bk){var en=(SPS.sched||[]).filter(function(x){return x.id===bk.dataset.id})[0]; if(!en)return; var v=venueById(en.v);
       if(window.confirm('Снять бронь: '+SHORTN[en.b]+', '+v.name+', '+en.d+' декабря?'))spAct({a:'sched_remove',id:en.id})}
@@ -597,7 +609,8 @@ function route(){
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); bkBind(); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
-  else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
+  var _om=document.querySelector('.shmenu'); if(_om)_om.remove();
+  if(r==='schedule'){view.innerHTML=schedule(); shBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
   else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
