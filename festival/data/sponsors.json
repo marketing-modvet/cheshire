@@ -65,6 +65,13 @@
    "name": "Концертный зал «Лунная Ария»",
    "amount": 55000,
    "image": "img/sponsors/lunnaya_ariya.jpg"
+  },
+  {
+   "id": "zvon",
+   "tier": "big",
+   "name": "Таверна «Ласточкин Звон»",
+   "amount": 25000,
+   "image": "img/sponsors/lastochkin_zvon.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
