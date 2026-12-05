@@ -271,30 +271,45 @@ var SOON={team:['team','Команда','Состав организаторов
 function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
 /* ---------- sponsors ---------- */
 var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
-var SPK='festival-sponsors-v1';
-function spState(){var s={};try{s=JSON.parse(localStorage.getItem(SPK)||'{}')||{}}catch(e){s={}} ['title','big','small'].forEach(function(t){var a=Array.isArray(s[t])?s[t].slice(0,SPT[t].cnt):[]; a=a.map(function(id){return spFind(id)?id:null}); while(a.length<SPT[t].cnt)a.push(null); s[t]=a}); return s}
-function spSave(s){try{localStorage.setItem(SPK,JSON.stringify(s))}catch(e){}}
+var SPK='festival-sponsors-v2', DON_MAX=5000, spFormOpen=false, spPend=null;
 function spFind(id){return (D.sp.items||[]).filter(function(x){return x.id===id})[0]}
+function spState(){
+  var s={};try{s=JSON.parse(localStorage.getItem(SPK)||'{}')||{}}catch(e){s={}}
+  ['title','big','small'].forEach(function(t){var a=Array.isArray(s[t])?s[t].slice(0,SPT[t].cnt):[]; a=a.map(function(id){return spFind(id)?id:null}); while(a.length<SPT[t].cnt)a.push(null); s[t]=a});
+  var L={}; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id&&s.locked&&s.locked[id])L[id]=1})}); s.locked=L;
+  s.don=Array.isArray(s.don)?s.don.filter(function(d){return d&&d.a>0&&d.a<=DON_MAX}):[];
+  return s;
+}
+function spSave(s){try{localStorage.setItem(SPK,JSON.stringify(s))}catch(e){}}
 function spInit(x){return x.name.replace(/[«»"]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('')}
 function spEmb(x){
   if(x.image)return '<img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy">';
   var c=x.color||['#5b2fb0','#1f1450'];
   return '<div class="spemb" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')">'+ic(x.icon||'gem')+'<b>'+esc(spInit(x))+'</b></div>';
 }
-function spSlot(t,i,id){
-  var x=id?spFind(id):null;
-  return '<div class="spslot'+(x?' full':'')+'" data-t="'+t+'" data-i="'+i+'">'+
-    '<div class="spsq">'+(x?spEmb(x)+'<button type="button" class="spx" data-act="rm" aria-label="Убрать">\u2715</button>':'<div class="spempty">'+ic(SPT[t].icon)+'<span>Свободный слот</span></div>')+'</div>'+
+function spSlot(s,t,i,id){
+  var x=id?spFind(id):null, lk=!!(id&&s.locked[id]);
+  return '<div class="spslot'+(x?' full':'')+(lk?' locked':'')+'" data-t="'+t+'" data-i="'+i+'">'+
+    '<div class="spsq">'+(x?spEmb(x)+(lk?'<span class="splock">'+ic('lock')+'</span>':'<button type="button" class="spx" data-act="rm" aria-label="Убрать">\u2715</button>'):'<div class="spempty">'+ic(SPT[t].icon)+'<span>Свободный слот</span></div>')+'</div>'+
     '<div class="spname">'+(x?esc(x.name):'\u00a0')+'</div>'+
-    '<div class="spamt">'+(x?money(x.amount):'\u2014')+'</div></div>';
+    '<div class="spamt">'+(x?money(x.amount):'\u2014')+'</div>'+
+    (x?(lk?'<div class="spok">\u2713 Подтверждён</div>':'<button type="button" class="spconf'+(spPend===id?' pend':'')+'" data-act="conf" data-id="'+id+'">'+(spPend===id?'Точно? Нажмите ещё раз':'Подтвердить')+'</button>'):'')+'</div>';
+}
+function spDonations(s){
+  var h='<div class="spgrp"><h3><span class="hicon">'+ic('heart')+'</span>Частные пожертвования<em>до '+fmt(DON_MAX)+'\u00a0GP каждое, без ограничений по количеству</em></h3><div class="spdons">';
+  s.don.forEach(function(d,k){h+='<div class="spdon"><span class="spdi">'+ic('coins')+'</span><span class="spdn">'+(d.n?esc(d.n):'Аноним')+'</span><b>'+money(d.a)+'</b><button type="button" class="spdx" data-act="drm" data-k="'+k+'" aria-label="Убрать">\u2715</button></div>'});
+  if(spFormOpen)h+='<form class="spform" id="spform"><input type="text" id="spdname" maxlength="40" placeholder="Имя (необязательно)" autocomplete="off"><input type="number" id="spdamt" min="1" max="'+DON_MAX+'" step="1" placeholder="Сумма, GP" required><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="dcancel">Отмена</button></form>';
+  else h+='<button type="button" class="spplus" data-act="dadd" aria-label="Добавить пожертвование"><span>+</span><small>Добавить пожертвование</small></button>';
+  return h+'</div></div>';
 }
 function spLeft(s){
-  var tot=0,n=0; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id){tot+=spFind(id).amount;n++}})});
+  var tot=0,n=0,dt=0; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id){tot+=spFind(id).amount;n++}})}); s.don.forEach(function(d){dt+=d.a});
   var h='';
   ['title','big','small'].forEach(function(t){
-    h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>'+SPT[t].cap+'</em></h3><div class="spgrid g'+t+'">'+s[t].map(function(id,i){return spSlot(t,i,id)}).join('')+'</div></div>';
+    h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>'+SPT[t].cap+'</em></h3><div class="spgrid g'+t+'">'+s[t].map(function(id,i){return spSlot(s,t,i,id)}).join('')+'</div></div>';
   });
-  return h+'<div class="sptotal"><span>Выбрано спонсоров: <b>'+n+'\u00a0/\u00a07</b></span><span>Всего: <b>'+money(tot)+'</b></span><button type="button" class="fbtn" data-act="reset">Сбросить</button></div>';
+  h+=spDonations(s);
+  return h+'<div class="sptotal"><span>Спонсоров: <b>'+n+'\u00a0/\u00a07</b></span><span>Пожертвований: <b>'+s.don.length+'</b> ('+money(dt)+')</span><span>Всего: <b>'+money(tot+dt)+'</b></span><button type="button" class="fbtn" data-act="reset">Сбросить неподтверждённое</button></div>';
 }
 function spRight(s){
   var chosen={}; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id)chosen[id]=1})});
@@ -302,36 +317,53 @@ function spRight(s){
   ['title','big','small'].forEach(function(t){
     var list=(D.sp.items||[]).filter(function(x){return x.tier===t});
     h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>предложения: '+list.length+'</em></h3><div class="sppool">'+list.map(function(x){
-      return '<button type="button" class="spcard'+(chosen[x.id]?' used':'')+'" data-id="'+x.id+'" draggable="'+(chosen[x.id]?'false':'true')+'" title="'+esc(x.name)+'"><span class="spsq">'+spEmb(x)+(chosen[x.id]?'<span class="spchk">\u2713</span>':'')+'</span><span class="spname">'+esc(x.name)+'</span><span class="spamt">'+money(x.amount)+'</span></button>';
+      var lk=s.locked[x.id];
+      return '<button type="button" class="spcard'+(chosen[x.id]?' used':'')+'" data-id="'+x.id+'" draggable="'+(chosen[x.id]?'false':'true')+'" title="'+esc(x.name)+'"><span class="spsq">'+spEmb(x)+(chosen[x.id]?'<span class="spchk">'+(lk?ic('lock'):'\u2713')+'</span>':'')+'</span><span class="spname">'+esc(x.name)+'</span><span class="spamt">'+money(x.amount)+'</span></button>';
     }).join('')+'</div></div>';
   });
   return h;
 }
 function sponsors(){
   return '<span class="kicker">Фестиваль</span><h1>'+esc(D.sp.title)+'</h1><p class="lead">'+esc(D.sp.lead)+'</p>'+
-   '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры</h2><div id="spl"></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
+   '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
-function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},1800);setTimeout(function(){t.remove()},2300)}
+function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2200);setTimeout(function(){t.remove()},2700)}
 function spPlace(s,id,slotIdx){
-  var x=spFind(id); if(!x)return;
-  for(var t in s){var k=s[t].indexOf(id); if(k>=0)s[t][k]=null}
+  var x=spFind(id); if(!x)return false;
+  if(s.locked[id]){spToast('Этот спонсор уже подтверждён и не может быть перемещён.');return false}
+  for(var t in {title:1,big:1,small:1}){var k=s[t].indexOf(id); if(k>=0)s[t][k]=null}
   var arr=s[x.tier];
-  if(slotIdx!=null&&slotIdx>=0&&arr[slotIdx]==null)arr[slotIdx]=id;
-  else{var f=arr.indexOf(null); if(f<0){spToast('Все слоты «'+SPT[x.tier].n+'» заняты. Уберите одного спонсора.');return false} arr[f]=id}
+  if(slotIdx!=null&&slotIdx>=0){ if(arr[slotIdx]!=null){spToast('Слот занят.');return false} arr[slotIdx]=id}
+  else{var f=arr.indexOf(null); if(f<0){spToast('Все слоты «'+SPT[x.tier].n+'» заняты. Уберите неподтверждённого спонсора.');return false} arr[f]=id}
   return true;
 }
 function spRender(){var s=spState(); $('#spl').innerHTML=spLeft(s); $('#spr').innerHTML=spRight(s)}
 function spBind(){
-  spRender();
+  spFormOpen=false; spPend=null; spRender();
   var w=$('#spw');
   w.addEventListener('click',function(e){
     var act=e.target.closest('[data-act]'); var s=spState();
-    if(act&&act.dataset.act==='reset'){spSave({}); spRender(); return}
-    if(act&&act.dataset.act==='rm'){var sl=act.closest('.spslot'); s[sl.dataset.t][+sl.dataset.i]=null; spSave(s); spRender(); return}
+    if(act){
+      var a=act.dataset.act;
+      if(a==='reset'){['title','big','small'].forEach(function(t){s[t]=s[t].map(function(id){return id&&s.locked[id]?id:null})}); s.don=s.don; spSave(s); spPend=null; spRender(); return}
+      if(a==='rm'){var sl=act.closest('.spslot'); var id0=s[sl.dataset.t][+sl.dataset.i]; if(id0&&s.locked[id0]){spToast('Подтверждённого спонсора убрать нельзя.');return} s[sl.dataset.t][+sl.dataset.i]=null; spSave(s); spRender(); return}
+      if(a==='conf'){var id=act.dataset.id; if(spPend===id){s.locked[id]=1; spPend=null; spSave(s); spRender(); spToast('Спонсор подтверждён: '+spFind(id).name)} else{spPend=id; spRender(); setTimeout(function(){if(spPend===id){spPend=null; spRender()}},4000)} return}
+      if(a==='dadd'){spFormOpen=true; spRender(); var f=$('#spdamt'); if(f)f.focus(); return}
+      if(a==='dcancel'){spFormOpen=false; spRender(); return}
+      if(a==='drm'){s.don.splice(+act.dataset.k,1); spSave(s); spRender(); return}
+    }
     var c=e.target.closest('.spcard'); if(!c)return;
     var id=c.dataset.id, x=spFind(id);
-    if(s[x.tier].indexOf(id)>=0){s[x.tier][s[x.tier].indexOf(id)]=null; spSave(s); spRender(); return}
+    var k=s[x.tier].indexOf(id);
+    if(k>=0){ if(s.locked[id]){spToast('Подтверждённого спонсора убрать нельзя.');return} s[x.tier][k]=null; spSave(s); spRender(); return}
     if(spPlace(s,id)!==false){spSave(s); spRender()}
+  });
+  w.addEventListener('submit',function(e){
+    if(e.target.id!=='spform')return; e.preventDefault();
+    var a=Math.floor(+$('#spdamt').value), n=($('#spdname').value||'').trim().slice(0,40);
+    if(!(a>=1)){spToast('Укажите сумму от 1 GP.');return}
+    if(a>DON_MAX){spToast('Максимальная сумма одного пожертвования: '+fmt(DON_MAX)+' GP.');return}
+    var s=spState(); s.don.push({n:n,a:a}); spSave(s); spFormOpen=false; spRender();
   });
   w.addEventListener('dragstart',function(e){var c=e.target.closest('.spcard'); if(!c||c.classList.contains('used')){e.preventDefault();return} e.dataTransfer.setData('text/plain',c.dataset.id); e.dataTransfer.effectAllowed='copy'});
   w.addEventListener('dragover',function(e){var sl=e.target.closest('.spslot'); if(sl){e.preventDefault(); sl.classList.add('over')}});
@@ -340,7 +372,9 @@ function spBind(){
     var sl=e.target.closest('.spslot'); if(!sl)return; e.preventDefault();
     var id=e.dataTransfer.getData('text/plain'), x=spFind(id); if(!x)return;
     if(x.tier!==sl.dataset.t){spToast('Этот спонсор относится к категории «'+SPT[x.tier].n+'»'); spRender(); return}
-    var s=spState(); var i=+sl.dataset.i; if(s[x.tier][i]!=null)s[x.tier][i]=null;
+    var s=spState(); var i=+sl.dataset.i; var cur=s[x.tier][i];
+    if(cur&&s.locked[cur]){spToast('В этом слоте подтверждённый спонсор.'); spRender(); return}
+    if(cur)s[x.tier][i]=null;
     if(spPlace(s,id,i)!==false){spSave(s)} spRender();
   });
 }
