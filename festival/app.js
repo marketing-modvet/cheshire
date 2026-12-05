@@ -601,33 +601,42 @@ function shBind(){
 var tmPosForm=false, tmPplForm=false, tmDrag=null;
 function tmHue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function tmAv(p){return '<span class="tmav" style="--h:'+tmHue(p.id+p.n)+'">'+esc((p.n||'?').charAt(0).toUpperCase())+'</span>'}
+function tmAll(s){
+  var out=[],ids={};
+  ((D.team&&D.team.people)||[]).forEach(function(p){ids[p.id]=1; out.push({id:p.id,name:p.name,note:p.note||'',image:p.image||'',fixed:true})});
+  (s.tppl||[]).forEach(function(p){ if(!ids[p.id])out.push({id:p.id,name:p.n,note:p.r||'',image:'',fixed:false})});
+  return out;
+}
+function tmPerson(s,id){return tmAll(s).filter(function(x){return x.id===id})[0]}
 function tmPosOf(s,pid){return s.tasg.filter(function(a){return a.p===pid}).map(function(a){return s.tpos.filter(function(x){return x.id===a.s})[0]}).filter(Boolean)}
-function tmPeopleOf(s,sid){return s.tasg.filter(function(a){return a.s===sid}).map(function(a){return s.tppl.filter(function(x){return x.id===a.p})[0]}).filter(Boolean)}
+function tmPeopleOf(s,sid){return s.tasg.filter(function(a){return a.s===sid}).map(function(a){return tmPerson(s,a.p)}).filter(Boolean)}
 function tmLeft(s){
   var h='<div class="tmpos">';
   s.tpos.forEach(function(pos){
     var pl=tmPeopleOf(s,pos.id);
-    h+='<div class="tmslot'+(pl.length?' full':'')+'" data-s="'+esc(pos.id)+'"><div class="tmsh"><span class="tmsn">'+esc(pos.n)+'</span><span class="tmsc">'+pl.length+'</span><button type="button" class="spdx" data-act="tpos_rm" data-id="'+esc(pos.id)+'" aria-label="Удалить должность">\u2715</button></div><div class="tmppl">';
-    if(!pl.length)h+='<span class="tmempty">Не назначен \u00b7 нажмите на человека справа или перетащите сюда</span>';
-    pl.forEach(function(p){h+='<span class="tmchip">'+tmAv(p)+'<b>'+esc(p.n)+'</b><button type="button" data-act="tunset" data-p="'+esc(p.id)+'" data-s="'+esc(pos.id)+'" aria-label="Снять с должности">\u2715</button></span>'});
-    h+='</div></div>';
+    h+='<div class="tmslot'+(pl.length?' full':'')+'" data-s="'+esc(pos.id)+'"><div class="tmsh"><span class="tmsn">'+esc(pos.n)+'</span><span class="tmsc">'+pl.length+'</span><button type="button" class="tmrm" data-act="tpos_rm" data-id="'+esc(pos.id)+'" aria-label="Удалить должность">\u2715</button></div>';
+    if(!pl.length)h+='<div class="tmempty">Не назначен \u00b7 нажмите на человека справа или перетащите сюда</div>';
+    else h+='<div class="tmgrid">'+pl.map(function(p){return '<div class="tmt tmpic"><span class="spsq">'+spEmb(p)+'<button type="button" class="spx" data-act="tunset" data-p="'+esc(p.id)+'" data-s="'+esc(pos.id)+'" aria-label="Снять с должности">\u2715</button></span><span class="spname">'+esc(p.name)+'</span></div>'}).join('')+'</div>';
+    h+='</div>';
   });
   if(tmPosForm)h+='<form class="spform" id="tmposform"><input type="text" id="tmpn" maxlength="40" placeholder="Название должности" autocomplete="off" required><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="tpos_cancel">Отмена</button></form>';
   else h+='<button type="button" class="spplus" data-act="tpos_add" aria-label="Добавить должность"><span>+</span><small>Добавить должность</small></button>';
   return h+'</div>';
 }
 function tmRight(s){
-  var h='<div class="tmpool">';
-  s.tppl.forEach(function(p){
+  var h='<div class="sppool tmpic">';
+  tmAll(s).forEach(function(p){
     var ps=tmPosOf(s,p.id);
-    h+='<div class="tmcard" data-p="'+esc(p.id)+'" draggable="true" tabindex="0" title="Нажмите, чтобы выбрать должность">'+tmAv(p)+'<div class="tmin"><b>'+esc(p.n)+'</b><small>'+(p.r?esc(p.r):'')+'</small><div class="tmtags">'+(ps.length?ps.map(function(x){return '<i>'+esc(x.n)+'</i>'}).join(''):'<em>без должности</em>')+'</div></div><button type="button" class="spdx" data-act="tppl_rm" data-id="'+esc(p.id)+'" aria-label="Убрать человека">\u2715</button></div>';
+    h+='<div class="spcard tmcard" role="button" data-p="'+esc(p.id)+'" draggable="true" tabindex="0" title="'+esc(p.name)+' \u2014 нажмите, чтобы выбрать должность"><span class="spsq">'+spEmb(p)+(ps.length?'<span class="tmbadge">'+ps.length+'</span>':'')+(p.fixed?'':'<button type="button" class="spx" data-act="tppl_rm" data-id="'+esc(p.id)+'" aria-label="Убрать человека">\u2715</button>')+'</span><span class="spname">'+esc(p.name)+'</span><span class="tmrole">'+(ps.length?ps.map(function(x){return esc(x.n)}).join(', '):(p.note?esc(p.note):'без должности'))+'</span></div>';
   });
+  h+='</div>';
   if(tmPplForm)h+='<form class="spform" id="tmpplform"><input type="text" id="tmhn" maxlength="40" placeholder="Имя" autocomplete="off" required><input type="text" id="tmhr" maxlength="60" placeholder="Заметка (необязательно)" autocomplete="off"><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="tppl_cancel">Отмена</button></form>';
-  else h+='<button type="button" class="spplus" data-act="tppl_add" aria-label="Добавить человека"><span>+</span><small>Добавить человека</small></button>';
-  return h+'</div>';
+  else h+='<button type="button" class="spplus" style="margin-top:1rem" data-act="tppl_add" aria-label="Добавить человека"><span>+</span><small>Добавить человека</small></button>';
+  return h;
 }
+
 function team(){
-  return '<span class="kicker">Фестиваль</span><h1>Команда Ариокси</h1><p class="lead">Слева должности, справа люди. Нажмите на человека и выберите должность или перетащите его на нужную. Один человек может занимать несколько должностей. Кнопка «+» добавляет новую должность или нового человека. Данные общие и хранятся на сервере.</p>'+
+  return '<span class="kicker">Фестиваль</span><h1>Команда Ариокси</h1><p class="lead">Слева должности, справа люди. Нажмите на человека (или его фото) и выберите должность либо перетащите его на нужную. Один человек может занимать несколько должностей. Кнопка «+» добавляет новую должность или нового человека. Данные общие и хранятся на сервере.</p>'+
   '<div class="spwrap" id="tmw"><div class="spcol"><h2 class="sph">Должности <small>кто за что отвечает</small></h2><div id="tml"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Люди <small>нажмите на человека, чтобы выбрать должность</small></h2><div id="tmr"></div></div></div>';
 }
 function tmRender(){ if(!SPS||!$('#tml'))return; $('#tml').innerHTML=tmLeft(SPS); $('#tmr').innerHTML=tmRight(SPS)}
@@ -638,9 +647,9 @@ function tmBind(){
   var mp=null;
   function mclose(){menu.hidden=true; mp=null}
   function mopen(card){
-    var s=SPS; if(!s)return; var p=s.tppl.filter(function(x){return x.id===card.dataset.p})[0]; if(!p)return; mp=p.id;
+    var s=SPS; if(!s)return; var p=tmPerson(s,card.dataset.p); if(!p)return; mp=p.id;
     var has={}; s.tasg.forEach(function(a){if(a.p===p.id)has[a.s]=1});
-    menu.innerHTML='<div class="shmt"><b>'+esc(p.n)+'</b><small>Выберите должность</small></div>'+s.tpos.map(function(x){return '<button type="button" data-s="'+esc(x.id)+'">'+(has[x.id]?'\u2713 ':'')+esc(x.n)+'</button>'}).join('')+'<button type="button" class="x" data-s="">Закрыть</button>';
+    menu.innerHTML='<div class="shmt"><b>'+esc(p.name)+'</b><small>Выберите должность</small></div>'+s.tpos.map(function(x){return '<button type="button" data-s="'+esc(x.id)+'">'+(has[x.id]?'\u2713 ':'')+esc(x.n)+'</button>'}).join('')+'<button type="button" class="x" data-s="">Закрыть</button>';
     menu.hidden=false; var r=card.getBoundingClientRect(), mw=menu.offsetWidth, mh=menu.offsetHeight;
     var left=Math.max(8,Math.min(window.innerWidth-mw-8,r.left+r.width/2-mw/2)), top=r.bottom+6; if(top+mh>window.innerHeight-8)top=Math.max(8,window.innerHeight-mh-8);
     menu.style.left=left+'px'; menu.style.top=top+'px';
@@ -657,7 +666,7 @@ function tmBind(){
       if(a==='tppl_add'){tmPplForm=true; tmRender(); var f2=$('#tmhn'); if(f2)f2.focus(); return}
       if(a==='tppl_cancel'){tmPplForm=false; tmRender(); return}
       if(a==='tpos_rm'){var ps=s.tpos.filter(function(x){return x.id===act.dataset.id})[0]; var n=tmPeopleOf(s,act.dataset.id).length; if(window.confirm('Удалить должность «'+(ps?ps.n:'')+'»'+(n?' (назначено людей: '+n+')':'')+'?'))spAct({a:'tpos_remove',id:act.dataset.id}); return}
-      if(a==='tppl_rm'){var pp=s.tppl.filter(function(x){return x.id===act.dataset.id})[0]; if(window.confirm('Убрать из списка: '+(pp?pp.n:'')+'?'))spAct({a:'tppl_remove',id:act.dataset.id}); return}
+      if(a==='tppl_rm'){var pp=tmPerson(s,act.dataset.id); if(window.confirm('Убрать из списка: '+(pp?pp.name:'')+'?'))spAct({a:'tppl_remove',id:act.dataset.id}); return}
       if(a==='tunset'){spAct({a:'tasg_unset',p:act.dataset.p,s:act.dataset.s}); return}
     }
     var c=e.target.closest('.tmcard'); if(c){ if(!menu.hidden&&mp===c.dataset.p){mclose(); return} mopen(c) }
@@ -787,8 +796,8 @@ function enter(){
 }
 $('#continue').addEventListener('click',enter);
 $('#to-cover').addEventListener('click',function(e){e.preventDefault();$('#splash').classList.remove('hide');window.scrollTo(0,0)});
-Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json'),load('data/schedule.json')]).then(function(r){
-  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5]; D.sched=r[6];
+Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json'),load('data/schedule.json'),load('data/team.json')]).then(function(r){
+  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5]; D.sched=r[6]; D.team=r[7];
   var skip=/[?&]skip/.test(location.search)||sessionStorage.getItem('festival-entered')==='1';
   if(skip){$('#splash').classList.add('hide');$('#app').hidden=false;route()}
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:1rem;left:1rem;z-index:99;color:#ff7a8a">Не удалось загрузить данные: '+esc(e)+'</p>')});
