@@ -289,7 +289,7 @@ function activities(){
   }
   return h;
 }
-var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],services:['bell','Сервисы','Услуги города для участников и их команд']};
+var SOON={services:['bell','Сервисы','Услуги города для участников и их команд']};
 function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
 /* ---------- sponsors ---------- */
 var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
@@ -344,10 +344,10 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender()}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null)spRender(); return s;
+    var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm)spRender(); return s;
   }).catch(function(){ if(!quiet&&$('#spl')&&!SPS)$('#spl').innerHTML='<p class="spload">Нет связи с сервером. Попробуйте обновить страницу.</p>' });
 }
 function spAct(q){
@@ -361,7 +361,7 @@ function spAct(q){
 function stStart(){
   spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
 }
 function spBind(){
   stStart();
@@ -596,13 +596,91 @@ function shBind(){
   });
 }
 
+
+/* ---------- team ---------- */
+var tmPosForm=false, tmPplForm=false, tmDrag=null;
+function tmHue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function tmAv(p){return '<span class="tmav" style="--h:'+tmHue(p.id+p.n)+'">'+esc((p.n||'?').charAt(0).toUpperCase())+'</span>'}
+function tmPosOf(s,pid){return s.tasg.filter(function(a){return a.p===pid}).map(function(a){return s.tpos.filter(function(x){return x.id===a.s})[0]}).filter(Boolean)}
+function tmPeopleOf(s,sid){return s.tasg.filter(function(a){return a.s===sid}).map(function(a){return s.tppl.filter(function(x){return x.id===a.p})[0]}).filter(Boolean)}
+function tmLeft(s){
+  var h='<div class="tmpos">';
+  s.tpos.forEach(function(pos){
+    var pl=tmPeopleOf(s,pos.id);
+    h+='<div class="tmslot'+(pl.length?' full':'')+'" data-s="'+esc(pos.id)+'"><div class="tmsh"><span class="tmsn">'+esc(pos.n)+'</span><span class="tmsc">'+pl.length+'</span><button type="button" class="spdx" data-act="tpos_rm" data-id="'+esc(pos.id)+'" aria-label="Удалить должность">\u2715</button></div><div class="tmppl">';
+    if(!pl.length)h+='<span class="tmempty">Не назначен \u00b7 нажмите на человека справа или перетащите сюда</span>';
+    pl.forEach(function(p){h+='<span class="tmchip">'+tmAv(p)+'<b>'+esc(p.n)+'</b><button type="button" data-act="tunset" data-p="'+esc(p.id)+'" data-s="'+esc(pos.id)+'" aria-label="Снять с должности">\u2715</button></span>'});
+    h+='</div></div>';
+  });
+  if(tmPosForm)h+='<form class="spform" id="tmposform"><input type="text" id="tmpn" maxlength="40" placeholder="Название должности" autocomplete="off" required><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="tpos_cancel">Отмена</button></form>';
+  else h+='<button type="button" class="spplus" data-act="tpos_add" aria-label="Добавить должность"><span>+</span><small>Добавить должность</small></button>';
+  return h+'</div>';
+}
+function tmRight(s){
+  var h='<div class="tmpool">';
+  s.tppl.forEach(function(p){
+    var ps=tmPosOf(s,p.id);
+    h+='<div class="tmcard" data-p="'+esc(p.id)+'" draggable="true" tabindex="0" title="Нажмите, чтобы выбрать должность">'+tmAv(p)+'<div class="tmin"><b>'+esc(p.n)+'</b><small>'+(p.r?esc(p.r):'')+'</small><div class="tmtags">'+(ps.length?ps.map(function(x){return '<i>'+esc(x.n)+'</i>'}).join(''):'<em>без должности</em>')+'</div></div><button type="button" class="spdx" data-act="tppl_rm" data-id="'+esc(p.id)+'" aria-label="Убрать человека">\u2715</button></div>';
+  });
+  if(tmPplForm)h+='<form class="spform" id="tmpplform"><input type="text" id="tmhn" maxlength="40" placeholder="Имя" autocomplete="off" required><input type="text" id="tmhr" maxlength="60" placeholder="Заметка (необязательно)" autocomplete="off"><button type="submit" class="fbtn on">Добавить</button><button type="button" class="fbtn" data-act="tppl_cancel">Отмена</button></form>';
+  else h+='<button type="button" class="spplus" data-act="tppl_add" aria-label="Добавить человека"><span>+</span><small>Добавить человека</small></button>';
+  return h+'</div>';
+}
+function team(){
+  return '<span class="kicker">Фестиваль</span><h1>Команда Ариокси</h1><p class="lead">Слева должности, справа люди. Нажмите на человека и выберите должность или перетащите его на нужную. Один человек может занимать несколько должностей. Кнопка «+» добавляет новую должность или нового человека. Данные общие и хранятся на сервере.</p>'+
+  '<div class="spwrap" id="tmw"><div class="spcol"><h2 class="sph">Должности <small>кто за что отвечает</small></h2><div id="tml"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Люди <small>нажмите на человека, чтобы выбрать должность</small></h2><div id="tmr"></div></div></div>';
+}
+function tmRender(){ if(!SPS||!$('#tml'))return; $('#tml').innerHTML=tmLeft(SPS); $('#tmr').innerHTML=tmRight(SPS)}
+function tmBind(){
+  stStart(); tmPosForm=false; tmPplForm=false;
+  var w=$('#tmw');
+  var menu=document.createElement('div'); menu.className='shmenu tmmenu'; menu.hidden=true; document.body.appendChild(menu);
+  var mp=null;
+  function mclose(){menu.hidden=true; mp=null}
+  function mopen(card){
+    var s=SPS; if(!s)return; var p=s.tppl.filter(function(x){return x.id===card.dataset.p})[0]; if(!p)return; mp=p.id;
+    var has={}; s.tasg.forEach(function(a){if(a.p===p.id)has[a.s]=1});
+    menu.innerHTML='<div class="shmt"><b>'+esc(p.n)+'</b><small>Выберите должность</small></div>'+s.tpos.map(function(x){return '<button type="button" data-s="'+esc(x.id)+'">'+(has[x.id]?'\u2713 ':'')+esc(x.n)+'</button>'}).join('')+'<button type="button" class="x" data-s="">Закрыть</button>';
+    menu.hidden=false; var r=card.getBoundingClientRect(), mw=menu.offsetWidth, mh=menu.offsetHeight;
+    var left=Math.max(8,Math.min(window.innerWidth-mw-8,r.left+r.width/2-mw/2)), top=r.bottom+6; if(top+mh>window.innerHeight-8)top=Math.max(8,window.innerHeight-mh-8);
+    menu.style.left=left+'px'; menu.style.top=top+'px';
+  }
+  menu.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b||!mp)return; var p=mp, sid=b.dataset.s; mclose(); if(sid)spAct({a:'tasg_toggle',p:p,s:sid})});
+  document.addEventListener('click',function(e){if(menu.hidden)return; if(e.target.closest('.tmmenu')||e.target.closest('.tmcard'))return; mclose()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mclose()});
+  w.addEventListener('click',function(e){
+    var act=e.target.closest('[data-act]'); var s=SPS; if(!s)return;
+    if(act){
+      var a=act.dataset.act;
+      if(a==='tpos_add'){tmPosForm=true; tmRender(); var f=$('#tmpn'); if(f)f.focus(); return}
+      if(a==='tpos_cancel'){tmPosForm=false; tmRender(); return}
+      if(a==='tppl_add'){tmPplForm=true; tmRender(); var f2=$('#tmhn'); if(f2)f2.focus(); return}
+      if(a==='tppl_cancel'){tmPplForm=false; tmRender(); return}
+      if(a==='tpos_rm'){var ps=s.tpos.filter(function(x){return x.id===act.dataset.id})[0]; var n=tmPeopleOf(s,act.dataset.id).length; if(window.confirm('Удалить должность «'+(ps?ps.n:'')+'»'+(n?' (назначено людей: '+n+')':'')+'?'))spAct({a:'tpos_remove',id:act.dataset.id}); return}
+      if(a==='tppl_rm'){var pp=s.tppl.filter(function(x){return x.id===act.dataset.id})[0]; if(window.confirm('Убрать из списка: '+(pp?pp.n:'')+'?'))spAct({a:'tppl_remove',id:act.dataset.id}); return}
+      if(a==='tunset'){spAct({a:'tasg_unset',p:act.dataset.p,s:act.dataset.s}); return}
+    }
+    var c=e.target.closest('.tmcard'); if(c){ if(!menu.hidden&&mp===c.dataset.p){mclose(); return} mopen(c) }
+  });
+  w.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tmcard')){e.preventDefault(); mopen(e.target)}});
+  w.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(e.target.id==='tmposform'){var n=($('#tmpn').value||'').trim(); if(!n)return; tmPosForm=false; spAct({a:'tpos_add',n:n}).then(function(ok){if(!ok){tmPosForm=true; tmRender(); $('#tmpn').value=n}})}
+    else if(e.target.id==='tmpplform'){var n2=($('#tmhn').value||'').trim(), r2=($('#tmhr').value||'').trim(); if(!n2)return; tmPplForm=false; spAct({a:'tppl_add',n:n2,r:r2}).then(function(ok){if(!ok){tmPplForm=true; tmRender(); $('#tmhn').value=n2; $('#tmhr').value=r2}})}
+  });
+  w.addEventListener('dragstart',function(e){var c=e.target.closest('.tmcard'); if(!c){e.preventDefault();return} mclose(); tmDrag=c.dataset.p; e.dataTransfer.setData('text/plain',tmDrag); e.dataTransfer.effectAllowed='copy'});
+  w.addEventListener('dragover',function(e){var sl=e.target.closest('.tmslot'); if(sl){e.preventDefault(); sl.classList.add('over')}});
+  w.addEventListener('dragleave',function(e){var sl=e.target.closest('.tmslot'); if(sl)sl.classList.remove('over')});
+  w.addEventListener('drop',function(e){var sl=e.target.closest('.tmslot'); if(!sl)return; e.preventDefault(); sl.classList.remove('over'); var p=e.dataTransfer.getData('text/plain')||tmDrag; if(p)spAct({a:'tasg_set',p:p,s:sl.dataset.s})});
+}
+
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'); var r=h[0]||'home', a=h[1];
   var el=null, section=r;
-  var _om=document.querySelector('.shmenu'); if(_om)_om.remove();
+  document.querySelectorAll('.shmenu').forEach(function(m){m.remove()});
   if(r==='home')view.innerHTML=home();
   else if(r==='bards')view.innerHTML=a?bard(a):bards();
   else if(r==='songs')view.innerHTML=songs();
@@ -611,6 +689,7 @@ function route(){
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
   else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
+  else if(r==='team'){view.innerHTML=team(); tmBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
   else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
