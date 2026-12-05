@@ -602,6 +602,7 @@ function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На г�
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'); var r=h[0]||'home', a=h[1];
   var el=null, section=r;
+  var _om=document.querySelector('.shmenu'); if(_om)_om.remove();
   if(r==='home')view.innerHTML=home();
   else if(r==='bards')view.innerHTML=a?bard(a):bards();
   else if(r==='songs')view.innerHTML=songs();
@@ -609,8 +610,7 @@ function route(){
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); bkBind(); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
   else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
-  var _om=document.querySelector('.shmenu'); if(_om)_om.remove();
-  if(r==='schedule'){view.innerHTML=schedule(); shBind()}
+  else if(r==='schedule'){view.innerHTML=schedule(); shBind()}
   else if(r==='budget'){view.innerHTML=budget(); bdBind()}
   else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
