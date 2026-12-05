@@ -669,3 +669,5 @@ p{margin:.4em 0 1em}
 .callg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1rem}
 .cl{display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted)}.cl i{width:.7rem;height:.7rem;border-radius:50%}
 @media(max-width:560px){.evr{grid-template-columns:1fr}.cd{min-height:3rem}}
+
+.homeh{margin:2rem 0 .9rem;font:600 1.5rem Cormorant,serif;color:var(--gold)}

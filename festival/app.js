@@ -126,16 +126,22 @@ function home(){
   var cap=D.venues.reduce(function(a,v){return a+v.capacity},0), beds=D.venues.reduce(function(a,v){return a+v.beds},0);
   return '<section class="hero"><div><span class="kicker">Фестиваль бардов</span><h1>Двенадцать Струн Лорисанны</h1><p class="lead">Двенадцать исполнителей. Шесть районов великого города. Двадцать площадок от подземного погреба до площади на четыре с половиной тысячи зрителей. Здесь собрано всё, что нужно участникам и их командам.</p></div>'+
   '<div class="stats"><div class="stat"><b>'+D.bards.length+'</b><span>конкурсных заявок</span></div><div class="stat"><b>'+D.bards.reduce(function(a,x){return a+x.people.length},0)+'</b><span>именных участника</span></div><div class="stat"><b>'+D.venues.length+'</b><span>площадок</span></div><div class="stat"><b>'+bases+'</b><span>баз для команд</span></div><div class="stat"><b>'+fmt(cap)+'</b><span>мест для зрителей</span></div><div class="stat"><b>'+beds+'</b><span>спальных мест</span></div><div class="stat"><b>1 000 000+</b><span>GP призовой фонд</span></div><div class="stat"><b>1–7</b><span>декабря · первый тур</span></div></div></section>'+
-  '<div class="tiles">'+
+  '<h2 class="homeh">Фестиваль</h2><div class="tiles">'+
   tile('#/bards','users','Участники','Двенадцать заявок: портреты, плакаты, история и бюджет каждого исполнителя.')+
   tile('#/songs','music','Песни','Все песни фестиваля в одном плейлисте.')+
   tile('#/venues','building','Площадки','Двадцать мест выступлений в шести районах.')+
   tile('#/schedule','mic','Расписание','Сетка выступлений первого тура: кто и где выступает 1–7 декабря.')+
-  tile('#/bases','bed','Базы','Где жить команде: спальные места и подсчёт под ваш состав.')+
   tile('#/rules','scroll','Правила','Регламент турнира, жюри, голосование и квалификация.')+
   tile('#/prizes','trophy','Призы','Призовой фонд более 1 000 000 GP и награды первого тура.')+
   tile('#/odds','dice','Ставки','Стартовые котировки на победителя «Двенадцати Струн».')+
-  tile('#/activities','tent','Активности','Кулинария, ярмарки, турниры, аукцион и многое другое.')+'</div>';
+  tile('#/activities','tent','Активности','Фестиваль деликатесов, турниры, ярмарки, аукцион и календарь декабря.')+'</div>'+
+  '<h2 class="homeh">Для команды Ариокси</h2><div class="tiles">'+
+  tile('#/performances','star','Выступления','Площадки Ариокси, оценки судей и баллы районов.')+
+  tile('#/team','heart','Команда','Должности и люди команды: фото, назначения, перетаскивание.')+
+  tile('#/budget','coins','Бюджет','Приход от спонсоров, расходы, проживание и баланс.')+
+  tile('#/sponsors','handshake','Спонсоры','Титульный, большие и малые спонсоры, подтверждение и пожертвования.')+
+  tile('#/services','bell','Сервисы','Костюмы, реклама, транспорт, зелья: заказ услуг с выбором даты.')+
+  tile('#/bases','bed','Базы','Где жить команде: спальные места, бронь по датам и подсчёт под ваш состав.')+'</div>';
 }
 function tile(h,i,t,p){return '<a class="tile" href="'+h+'"><span class="ticon">'+ic(i)+'</span><h3>'+t+'</h3><p>'+p+'</p></a>'}
 function money(n){return fmt(n)+'\u00a0GP'}
@@ -803,7 +809,7 @@ function svPrice(i){return i.price===null?'по договорённости':(i
 function svSum(i,q,u){q=Math.max(1,Math.min(99,Math.floor(q)||1)); var p=i.from?(+u||i.price):i.price; return q+' \u00d7 '+fmt(p)+' = <b>'+money(q*p)+'</b>'+(i.from?' <em>(цена «от», итог уточняется)</em>':'')}
 function services(a){
   svCur=a&&svComp(a)?a:null;
-  return '<div id="svw"><p class="spload">Загрузка\u2026</p></div>';
+  return '<div id="svw">'+(svCur?'':'<span class="kicker">Фестиваль</span><h1>'+esc(D.svc.title)+'</h1>')+'<p class="spload">Загрузка\u2026</p></div>';
 }
 function svOrders(s,cid){
   var list=(s.svc||[]).filter(function(e){return !cid||e.c===cid}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
