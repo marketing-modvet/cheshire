@@ -267,8 +267,83 @@ function activities(){
   }
   return h;
 }
-var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],expenses:['wallet','Расходы','Сметы, сборы и траты на участие в фестивале'],sponsors:['handshake','Спонсоры','Меценаты и покровители фестиваля'],services:['bell','Сервисы','Услуги города для участников и их команд']};
+var SOON={team:['team','Команда','Состав организаторов и помощников фестиваля'],expenses:['wallet','Расходы','Сметы, сборы и траты на участие в фестивале'],services:['bell','Сервисы','Услуги города для участников и их команд']};
 function soon(k){var s=SOON[k];return '<span class="kicker">Фестиваль</span><h1>'+s[1]+'</h1><div class="soonbox"><span class="soonicon">'+ic(s[0])+'</span><h2>Будет доступно ближе к фестивалю</h2><p>'+esc(s[2])+'. Раздел откроется, когда подойдёт время.</p><a class="btn-soon" href="#/">На главную</a></div>'}
+/* ---------- sponsors ---------- */
+var SPT={title:{n:'Титульный спонсор',cnt:1,cap:'без ограничений на сумму',icon:'star'},big:{n:'Большие спонсоры',cnt:2,cap:'до 100\u00a0000 GP каждый',icon:'medal'},small:{n:'Малые спонсоры',cnt:4,cap:'до 20\u00a0000 GP каждый',icon:'coins'}};
+var SPK='festival-sponsors-v1';
+function spState(){var s={};try{s=JSON.parse(localStorage.getItem(SPK)||'{}')||{}}catch(e){s={}} ['title','big','small'].forEach(function(t){var a=Array.isArray(s[t])?s[t].slice(0,SPT[t].cnt):[]; a=a.map(function(id){return spFind(id)?id:null}); while(a.length<SPT[t].cnt)a.push(null); s[t]=a}); return s}
+function spSave(s){try{localStorage.setItem(SPK,JSON.stringify(s))}catch(e){}}
+function spFind(id){return (D.sp.items||[]).filter(function(x){return x.id===id})[0]}
+function spInit(x){return x.name.replace(/[«»"]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('')}
+function spEmb(x){
+  if(x.image)return '<img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy">';
+  var c=x.color||['#5b2fb0','#1f1450'];
+  return '<div class="spemb" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+')">'+ic(x.icon||'gem')+'<b>'+esc(spInit(x))+'</b></div>';
+}
+function spSlot(t,i,id){
+  var x=id?spFind(id):null;
+  return '<div class="spslot'+(x?' full':'')+'" data-t="'+t+'" data-i="'+i+'">'+
+    '<div class="spsq">'+(x?spEmb(x)+'<button type="button" class="spx" data-act="rm" aria-label="Убрать">\u2715</button>':'<div class="spempty">'+ic(SPT[t].icon)+'<span>Свободный слот</span></div>')+'</div>'+
+    '<div class="spname">'+(x?esc(x.name):'\u00a0')+'</div>'+
+    '<div class="spamt">'+(x?money(x.amount):'\u2014')+'</div></div>';
+}
+function spLeft(s){
+  var tot=0,n=0; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id){tot+=spFind(id).amount;n++}})});
+  var h='';
+  ['title','big','small'].forEach(function(t){
+    h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>'+SPT[t].cap+'</em></h3><div class="spgrid g'+t+'">'+s[t].map(function(id,i){return spSlot(t,i,id)}).join('')+'</div></div>';
+  });
+  return h+'<div class="sptotal"><span>Выбрано спонсоров: <b>'+n+'\u00a0/\u00a07</b></span><span>Всего: <b>'+money(tot)+'</b></span><button type="button" class="fbtn" data-act="reset">Сбросить</button></div>';
+}
+function spRight(s){
+  var chosen={}; ['title','big','small'].forEach(function(t){s[t].forEach(function(id){if(id)chosen[id]=1})});
+  var h='';
+  ['title','big','small'].forEach(function(t){
+    var list=(D.sp.items||[]).filter(function(x){return x.tier===t});
+    h+='<div class="spgrp"><h3><span class="hicon">'+ic(SPT[t].icon)+'</span>'+SPT[t].n+'<em>предложения: '+list.length+'</em></h3><div class="sppool">'+list.map(function(x){
+      return '<button type="button" class="spcard'+(chosen[x.id]?' used':'')+'" data-id="'+x.id+'" draggable="'+(chosen[x.id]?'false':'true')+'" title="'+esc(x.name)+'"><span class="spsq">'+spEmb(x)+(chosen[x.id]?'<span class="spchk">\u2713</span>':'')+'</span><span class="spname">'+esc(x.name)+'</span><span class="spamt">'+money(x.amount)+'</span></button>';
+    }).join('')+'</div></div>';
+  });
+  return h;
+}
+function sponsors(){
+  return '<span class="kicker">Фестиваль</span><h1>'+esc(D.sp.title)+'</h1><p class="lead">'+esc(D.sp.lead)+'</p>'+
+   '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры</h2><div id="spl"></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
+}
+function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},1800);setTimeout(function(){t.remove()},2300)}
+function spPlace(s,id,slotIdx){
+  var x=spFind(id); if(!x)return;
+  for(var t in s){var k=s[t].indexOf(id); if(k>=0)s[t][k]=null}
+  var arr=s[x.tier];
+  if(slotIdx!=null&&slotIdx>=0&&arr[slotIdx]==null)arr[slotIdx]=id;
+  else{var f=arr.indexOf(null); if(f<0){spToast('Все слоты «'+SPT[x.tier].n+'» заняты. Уберите одного спонсора.');return false} arr[f]=id}
+  return true;
+}
+function spRender(){var s=spState(); $('#spl').innerHTML=spLeft(s); $('#spr').innerHTML=spRight(s)}
+function spBind(){
+  spRender();
+  var w=$('#spw');
+  w.addEventListener('click',function(e){
+    var act=e.target.closest('[data-act]'); var s=spState();
+    if(act&&act.dataset.act==='reset'){spSave({}); spRender(); return}
+    if(act&&act.dataset.act==='rm'){var sl=act.closest('.spslot'); s[sl.dataset.t][+sl.dataset.i]=null; spSave(s); spRender(); return}
+    var c=e.target.closest('.spcard'); if(!c)return;
+    var id=c.dataset.id, x=spFind(id);
+    if(s[x.tier].indexOf(id)>=0){s[x.tier][s[x.tier].indexOf(id)]=null; spSave(s); spRender(); return}
+    if(spPlace(s,id)!==false){spSave(s); spRender()}
+  });
+  w.addEventListener('dragstart',function(e){var c=e.target.closest('.spcard'); if(!c||c.classList.contains('used')){e.preventDefault();return} e.dataTransfer.setData('text/plain',c.dataset.id); e.dataTransfer.effectAllowed='copy'});
+  w.addEventListener('dragover',function(e){var sl=e.target.closest('.spslot'); if(sl){e.preventDefault(); sl.classList.add('over')}});
+  w.addEventListener('dragleave',function(e){var sl=e.target.closest('.spslot'); if(sl)sl.classList.remove('over')});
+  w.addEventListener('drop',function(e){
+    var sl=e.target.closest('.spslot'); if(!sl)return; e.preventDefault();
+    var id=e.dataTransfer.getData('text/plain'), x=spFind(id); if(!x)return;
+    if(x.tier!==sl.dataset.t){spToast('Этот спонсор относится к категории «'+SPT[x.tier].n+'»'); spRender(); return}
+    var s=spState(); var i=+sl.dataset.i; if(s[x.tier][i]!=null)s[x.tier][i]=null;
+    if(spPlace(s,id,i)!==false){spSave(s)} spRender();
+  });
+}
 function notFound(){return '<h1>Не найдено</h1><p><a href="#/">На главную</a></p>'}
 
 /* ---------- router ---------- */
@@ -281,6 +356,7 @@ function route(){
   else if(r==='venues'){ if(a)view.innerHTML=venue(a); else{view.innerHTML=venues(); renderVenueList(''); function setD(d){document.querySelectorAll('#vf .fbtn').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});document.querySelectorAll('.hot').forEach(function(x){x.classList.toggle('on',x.dataset.d===d)});renderVenueList(d); if(d){var t=$('#vf');t.scrollIntoView({behavior:'smooth',block:'start'})}} $('#vf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;setD(b.dataset.d)}); document.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(){setD(h.classList.contains('on')?'':h.dataset.d)})})} }
   else if(r==='bases'){ view.innerHTML=bases(); var sort='beds'; var inp=$('#team'); renderBases(sort,+inp.value); inp.addEventListener('input',function(){renderBases(sort,+inp.value||0)}); $('#bf').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;sort=b.dataset.s;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderBases(sort,+inp.value||0)}); }
   else if(r==='rules')view.innerHTML=rules();
+  else if(r==='sponsors'){view.innerHTML=sponsors(); spBind()}
   else if(SOON[r])view.innerHTML=soon(r);
   else if(r==='prizes')view.innerHTML=prizes();
   else if(r==='odds')view.innerHTML=odds();
@@ -306,8 +382,8 @@ function enter(){
 }
 $('#continue').addEventListener('click',enter);
 $('#to-cover').addEventListener('click',function(e){e.preventDefault();$('#splash').classList.remove('hide');window.scrollTo(0,0)});
-Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json')]).then(function(r){
-  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4];
+Promise.all([load('data/bards.json'),load('data/venues.json'),load('data/rules.json'),load('data/activities.json'),load('data/festival.json'),load('data/sponsors.json')]).then(function(r){
+  D.bards=r[0]; D.venues=r[1].venues; D.districts=r[1].districts; D.rules=r[2]; D.acts=r[3]; D.fest=r[4]; D.sp=r[5];
   var skip=/[?&]skip/.test(location.search)||sessionStorage.getItem('festival-entered')==='1';
   if(skip){$('#splash').classList.add('hide');$('#app').hidden=false;route()}
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:1rem;left:1rem;z-index:99;color:#ff7a8a">Не удалось загрузить данные: '+esc(e)+'</p>')});
