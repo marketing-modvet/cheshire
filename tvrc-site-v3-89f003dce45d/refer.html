@@ -29,11 +29,20 @@
 <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
-</defs></svg><div class="draft">DESIGN PROTOTYPE v3 · form is a demo, nothing is submitted</div><header>
-  <a class="logo" href="index.html"><img src="assets/logo_white.png" alt="TVRC – Veterinary Referral Centre"></a>
-  <nav class="nav"><a href="index.html#who">About</a><a href="index.html#services">Services</a><a href="index.html#schedule">Specialists</a><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M17 7h.01"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.500c0-.3.2-.5.5-.5z"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><rect x="4" y="9" width="3.500" height="11"/><circle cx="5.800" cy="5.500" r="1.800"/><path d="M11 9h3.400v1.600c.6-1 1.800-1.900 3.500-1.900 3 0 3.600 2 3.600 4.600V20H18v-5.600c0-1.300-.1-2.500-1.700-2.500S14.500 13 14.500 14.400V20H11z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-3.500 3.200-5.500 6.500-5.500s6 2 6.500 5.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14.800c2 .6 3.200 2.300 3.500 5.200"/></symbol>
+</defs></svg>
+<div class="draft">DESIGN PROTOTYPE v3 · brand colours + logo · not live · sample data where marked</div>
+<header>
+  <a class="logo" href="index.html"><img src="assets/logo_white.png" alt="TVRC – The Veterinary Referral Centre"></a>
+  <nav class="nav"><a href="about.html">About</a><a href="services.html">Services</a><a href="team.html">Specialists</a><a href="reference-laboratory.html">Laboratory</a><a href="contact.html">Contact</a></nav>
   <a class="btn pri dsk" href="refer.html">Refer a case</a>
-  <div class="hbtn"><svg class="i"><use href="#menu"/></svg></div>
+  <button class="hbtn" id="mb" aria-label="Menu"><svg class="i "><use href="#menu"/></svg></button>
+  <div class="mnav" id="mnav"><a href="about.html">About</a><a href="services.html">Services</a><a href="team.html">Specialists</a><a href="reference-laboratory.html">Laboratory</a><a href="contact.html">Contact</a><a class="mref" href="refer.html"><svg class="i "><use href="#paw"/></svg> Refer a case</a><a href="tel:043705598"><svg class="i "><use href="#phone"/></svg> Call 04 370 5598</a></div>
 </header>
 <main class="fm">
 <div class="eyebrow">Refer a case</div>
@@ -64,9 +73,12 @@ let s=0;const st=[...document.querySelectorAll('.step')],pg=[...document.querySe
 function go(n){s=n;st.forEach((e,i)=>e.classList.toggle('on',i===s));pg.forEach((e,i)=>e.classList.toggle('on',i<=Math.min(s,3)));bk.style.visibility=s>0&&s<4?'visible':'hidden';nx.textContent=s===3?'Submit referral':'Next';document.getElementById('nav2').style.display=s===4?'none':'flex';scrollTo(0,0)}
 nx.onclick=()=>go(s+1);bk.onclick=()=>go(s-1);
 </script>
+<div class="cta2"><div><h2>Have a case to discuss?</h2><p>Our referral team replies to referring vets fast. Open daily 8:00 AM – 8:00 PM.</p></div><div class="cta2b"><a class="btn blue" href="refer.html"><svg class="i "><use href="#paw"/></svg> Refer a case</a><a class="btn ghost" href="tel:043705598"><svg class="i "><use href="#phone"/></svg> 04 370 5598</a><a class="btn wa" href="https://wa.me/971566703236?text=Hello%20TVRC%2C%20may%20you%20provide%20me%20with%20some%20information%20about"><svg class="i "><use href="#chat"/></svg> WhatsApp</a></div></div>
+<footer class="ft"><div class="fg"><div class="fb"><img src="assets/logo_white.png" alt="TVRC"><p>Referral-only, multidisciplinary veterinary centre in Dubai, supporting primary-care vets across the UAE.</p><div class="soc"><a href="https://www.instagram.com/tvrcae/" aria-label="Instagram"><svg class="i "><use href="#ig"/></svg></a><a href="https://www.facebook.com/tvrcae" aria-label="Facebook"><svg class="i "><use href="#fb"/></svg></a><a href="https://www.linkedin.com/company/theveterinaryreferralcentre" aria-label="LinkedIn"><svg class="i "><use href="#li"/></svg></a><a href="https://wa.me/971566703236?text=Hello%20TVRC%2C%20may%20you%20provide%20me%20with%20some%20information%20about" aria-label="WhatsApp"><svg class="i "><use href="#chat"/></svg></a></div></div><div class="fc"><h4>Services</h4><div class="two-c"><a href="dermatology.html">Dermatology</a><a href="oncology.html">Oncology</a><a href="ophthalmology.html">Ophthalmology</a><a href="computed-tomography.html">Computed Tomography</a><a href="cardiology.html">Cardiology</a><a href="neurology.html">Neurology</a><a href="orthopaedics.html">Orthopaedics</a><a href="laboratory.html">Laboratory</a></div></div><div class="fc"><h4>Quick links</h4><a href="about.html">About TVRC</a><a href="team.html">Our team</a><a href="team.html#calendar">Specialist availability</a><a href="reference-laboratory.html">Reference laboratory</a><a href="refer.html">Refer a case</a><a href="contact.html">Contact</a></div><div class="fc"><h4>Contact</h4><a href="tel:043705598"><svg class="i "><use href="#phone"/></svg>04 370 5598</a><a href="mailto:info@tvrc.ae"><svg class="i "><use href="#mail"/></svg>info@tvrc.ae</a><a href="https://www.google.com/maps/search/?api=1&query=Al+Murooj+Complex+Dubai"><svg class="i "><use href="#pin"/></svg><span>Al Murooj Complex – Al Omlaat St – Trade Center Second – Trade Centre – Dubai</span></a><span class="hrs"><svg class="i "><use href="#clock"/></svg>Daily, 8:00 AM – 8:00 PM</span></div></div><div class="fbot"><span>© 2026 The Veterinary Referral Centre · Dubai, UAE</span><span>Design prototype · not the live site</span></div></footer>
 <div class="bar">
-  <a class="btn blue" href="refer.html"><svg class="i"><use href="#paw"/></svg> Refer a case</a>
-  <a class="btn sq" href="tel:043705598"><svg class="i"><use href="#phone"/></svg></a>
-  <a class="btn sq wa" href="#"><svg class="i"><use href="#chat"/></svg></a>
+  <a class="btn blue" href="refer.html"><svg class="i "><use href="#paw"/></svg> Refer a case</a>
+  <a class="btn sq" href="tel:043705598" aria-label="Call"><svg class="i "><use href="#phone"/></svg></a>
+  <a class="btn sq wa" href="https://wa.me/971566703236?text=Hello%20TVRC%2C%20may%20you%20provide%20me%20with%20some%20information%20about" aria-label="WhatsApp"><svg class="i "><use href="#chat"/></svg></a>
 </div>
+<script>document.getElementById("mb").onclick=function(){document.body.classList.toggle("mo")};document.querySelectorAll(".mnav a").forEach(function(a){a.onclick=function(){document.body.classList.remove("mo")}});</script>
 </body></html>
