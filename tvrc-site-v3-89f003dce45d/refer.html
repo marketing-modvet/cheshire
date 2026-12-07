@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">
+<title>Refer a case – TVRC (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="paw" viewBox="0 0 24 24"><circle cx="5.5" cy="11" r="2"/><circle cx="9.5" cy="6" r="2"/><circle cx="14.5" cy="6" r="2"/><circle cx="18.5" cy="11" r="2"/><path d="M12 12c-3 0-6 3-6 5.5 0 1.7 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.8 3-2.5C18 15 15 12 12 12z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-.8.8a4 4 0 0 1-1.800-1.800l.8-.8-1-2z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-9-9.200C1.800 7.400 4 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3 0 5.200 2.900 4 6.300C19 15.600 12 20 12 20z"/></symbol>
+<symbol id="brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 2.800A3 3 0 0 0 5 14a3 3 0 0 0 4 5 2.500 2.500 0 0 0 3-1V5a2.500 2.500 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 2.800A3 3 0 0 1 19 14a3 3 0 0 1-4 5 2.500 2.500 0 0 1-3-1"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9.500 15a2.500 2.500 0 0 0 2.500 2.500"/></symbol>
+<symbol id="ribbon" viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4c0 3 2 5 4 8 2-3 4-5 4-8a4 4 0 0 0-4-4z"/><path d="M9.500 13.500L6 21M14.500 13.500L18 21"/></symbol>
+<symbol id="bone" viewBox="0 0 24 24"><path d="M7 6a2.500 2.500 0 1 0-3 3 2.500 2.500 0 0 0 2 3l6 6a2.500 2.500 0 0 0 3 2 2.500 2.500 0 1 0 3-3 2.500 2.500 0 0 0-2-3l-6-6A2.500 2.500 0 0 0 7 6z"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.500 19a2 2 0 0 0 1.800 3h11.400a2 2 0 0 0 1.800-3L14 9V3M7.500 15h9"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="steth" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+</defs></svg><div class="draft">DESIGN PROTOTYPE v3 · form is a demo, nothing is submitted</div><header>
+  <a class="logo" href="index.html"><img src="assets/logo_white.png" alt="TVRC – Veterinary Referral Centre"></a>
+  <nav class="nav"><a href="index.html#who">About</a><a href="index.html#services">Services</a><a href="index.html#schedule">Specialists</a><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav>
+  <a class="btn pri dsk" href="refer.html">Refer a case</a>
+  <div class="hbtn"><svg class="i"><use href="#menu"/></svg></div>
+</header>
+<main class="fm">
+<div class="eyebrow">Refer a case</div>
+<h2>Refer a patient to TVRC</h2>
+<p class="sub">Four short steps. Urgent? Call <a href="tel:043705598" style="color:var(--navy);font-weight:800">04 370 5598</a>.</p>
+<div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+<form id="f" onsubmit="return false">
+<div class="step on"><h3 style="margin-bottom:12px">1 · Your clinic</h3>
+<div class="fld"><label>Clinic name</label><input placeholder="e.g. Dubai Pet Clinic"></div>
+<div class="two"><div class="fld"><label>Referring vet</label><input></div><div class="fld"><label>Phone / WhatsApp</label><input type="tel"></div></div>
+<div class="fld"><label>Email</label><input type="email"></div></div>
+<div class="step"><h3 style="margin-bottom:12px">2 · Patient</h3>
+<div class="two"><div class="fld"><label>Patient name</label><input></div><div class="fld"><label>Species</label><select><option>Dog</option><option>Cat</option><option>Other</option></select></div></div>
+<div class="two"><div class="fld"><label>Breed</label><input></div><div class="fld"><label>Age</label><input></div></div>
+<div class="fld"><label>Owner name</label><input></div></div>
+<div class="step"><h3 style="margin-bottom:12px">3 · The case</h3>
+<div class="fld"><label>Specialty requested</label><select><option>Not sure – let TVRC advise</option><option>Cardiology</option><option>Dermatology</option><option>Neurology</option><option>Oncology</option><option>Ophthalmology</option><option>Orthopaedics</option><option>Computed Tomography</option><option>Diagnostic Laboratory</option></select></div>
+<label class="urg"><input type="checkbox" style="width:20px;height:20px;accent-color:#ef827f"> This is an urgent case – the team will call you</label>
+<div class="fld"><label>Reason for referral &amp; history</label><textarea rows="5"></textarea></div></div>
+<div class="step"><h3 style="margin-bottom:12px">4 · Files</h3>
+<div class="drop"><svg class="i" style="font-size:30px;color:var(--blue)"><use href="#dl"/></svg><br><b style="color:var(--navy)">Add lab results, imaging or notes</b><br>Tap to choose files</div>
+<p class="sub" style="margin-top:12px">You will receive a confirmation and the team will contact you to coordinate next steps.</p></div>
+<div class="done step"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h3>Referral received</h3><p class="sub">Prototype only – in the live site this sends to the referral team.</p><a class="btn blue" href="index.html">Back to home</a></div>
+<div class="nav2" id="nav2"><button type="button" class="btn line" id="bk" style="visibility:hidden">Back</button><button type="button" class="btn blue" id="nx">Next</button></div>
+</form></main>
+<script>
+let s=0;const st=[...document.querySelectorAll('.step')],pg=[...document.querySelectorAll('#prog i')],bk=document.getElementById('bk'),nx=document.getElementById('nx');
+function go(n){s=n;st.forEach((e,i)=>e.classList.toggle('on',i===s));pg.forEach((e,i)=>e.classList.toggle('on',i<=Math.min(s,3)));bk.style.visibility=s>0&&s<4?'visible':'hidden';nx.textContent=s===3?'Submit referral':'Next';document.getElementById('nav2').style.display=s===4?'none':'flex';scrollTo(0,0)}
+nx.onclick=()=>go(s+1);bk.onclick=()=>go(s-1);
+</script>
+<div class="bar">
+  <a class="btn blue" href="refer.html"><svg class="i"><use href="#paw"/></svg> Refer a case</a>
+  <a class="btn sq" href="tel:043705598"><svg class="i"><use href="#phone"/></svg></a>
+  <a class="btn sq wa" href="#"><svg class="i"><use href="#chat"/></svg></a>
+</div>
+</body></html>
