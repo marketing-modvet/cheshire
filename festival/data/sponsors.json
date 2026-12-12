@@ -128,6 +128,13 @@
    "name": "Гильдия Убийц Мераантиса",
    "amount": 50000,
    "image": "img/sponsors/gildiya_ubiyts.jpg"
+  },
+  {
+   "id": "mosta",
+   "tier": "big",
+   "name": "Таверна «Три Моста»",
+   "amount": 60000,
+   "image": "img/sponsors/tri_mosta.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
