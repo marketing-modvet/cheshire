@@ -70,7 +70,7 @@
    "id": "zvon",
    "tier": "big",
    "name": "Таверна «Ласточкин Звон»",
-   "amount": 25000,
+   "amount": 45000,
    "image": "img/sponsors/lastochkin_zvon.jpg"
   },
   {
@@ -86,6 +86,48 @@
    "name": "Кабаре Мадам Зары",
    "amount": 75000,
    "image": "img/sponsors/madam_zara.jpg"
+  },
+  {
+   "id": "sady",
+   "tier": "small",
+   "name": "Сады Фонтанов",
+   "amount": 20000,
+   "image": "img/sponsors/sady_fontanov.jpg"
+  },
+  {
+   "id": "teatr",
+   "tier": "big",
+   "name": "Театр Звёздной Вуали",
+   "amount": 80000,
+   "image": "img/sponsors/teatr_veli.jpg"
+  },
+  {
+   "id": "vizzi",
+   "tier": "small",
+   "name": "Алхимическая лаборатория Виззи",
+   "amount": 15000,
+   "image": "img/sponsors/vizzi.jpg"
+  },
+  {
+   "id": "velikolepie",
+   "tier": "small",
+   "name": "Ателье «Великолепие»",
+   "amount": 5000,
+   "image": "img/sponsors/velikolepie.jpg"
+  },
+  {
+   "id": "koleso",
+   "tier": "small",
+   "name": "«Серебряное Колесо»",
+   "amount": 10000,
+   "image": "img/sponsors/serebryanoe_koleso.jpg"
+  },
+  {
+   "id": "gildiya",
+   "tier": "big",
+   "name": "Гильдия Убийц Мераантиса",
+   "amount": 50000,
+   "image": "img/sponsors/gildiya_ubiyts.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
