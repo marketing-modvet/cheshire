@@ -135,6 +135,20 @@
    "name": "Таверна «Три Моста»",
    "amount": 60000,
    "image": "img/sponsors/tri_mosta.jpg"
+  },
+  {
+   "id": "liga",
+   "tier": "title",
+   "name": "Лига Торговых Городов",
+   "amount": 250000,
+   "image": "img/sponsors/liga.png"
+  },
+  {
+   "id": "garri",
+   "tier": "title",
+   "name": "Корпорация Гарри Короля",
+   "amount": 600000,
+   "image": "img/sponsors/garri_korol.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
