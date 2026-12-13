@@ -149,6 +149,13 @@
    "name": "Корпорация Гарри Короля",
    "amount": 600000,
    "image": "img/sponsors/garri_korol.jpg"
+  },
+  {
+   "id": "pogreb",
+   "tier": "small",
+   "name": "Подземная таверна «Погреб»",
+   "amount": 20000,
+   "image": "img/sponsors/pogreb.jpg"
   }
  ],
  "api": "https://festival-api.cheshire.website"
