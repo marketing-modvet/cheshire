@@ -12,6 +12,9 @@ var html='<dialog class="refer" id="rd"><form method="dialog" class="rf"><button
 '<button class="rb" type="submit" value="send">Send referral</button><p class="rt" hidden>Demo only. On the live site this goes to the referral team.</p></form></dialog>';
 document.body.insertAdjacentHTML('beforeend',html);
 var d=document.getElementById('rd');
+(function(){var h=document.querySelector('header.nav');if(!h)return;var host=h.querySelector('.w')||h;var b=document.createElement('button');b.className='mb';b.id='mbtn';b.setAttribute('aria-label','Menu');b.innerHTML='<i></i>';
+var rb=host.querySelector('[data-refer]');b.style.marginLeft='auto';host.appendChild(b);b.onclick=function(){document.body.classList.toggle('mo')};
+h.addEventListener('click',function(e){if(e.target.closest('nav a'))document.body.classList.remove('mo')})})();
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-refer]');
   if(a){e.preventDefault();var v=a.getAttribute('data-refer');if(v){var s=document.getElementById('rsp');for(var i=0;i<s.options.length;i++)if(s.options[i].text===v)s.selectedIndex=i}d.showModal();return}

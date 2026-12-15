@@ -27,3 +27,13 @@ dialog.refer::backdrop{background:rgba(6,30,52,.55);backdrop-filter:blur(8px);tr
 
 .btn,.pill,.dock a,.dock button,.rb{white-space:nowrap}
 @media(max-width:520px){.nav .pill,.nav .btn.nv{padding:11px 16px;font-size:14px}.logo img{height:26px!important}}
+
+.mb{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;margin-left:auto;align-items:center;justify-content:center;border-radius:12px}
+.mb i,.mb i:before,.mb i:after{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s}
+.mb i:before,.mb i:after{content:"";position:absolute;left:0}.mb i:before{top:-7px}.mb i:after{top:7px}
+body.mo .mb i{background:transparent}body.mo .mb i:before{top:0;transform:rotate(45deg)}body.mo .mb i:after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){.nav .mb{display:inline-flex}.nav nav:not(.dock){display:none!important}
+ body.mo .nav nav:not(.dock){display:flex!important;position:absolute;top:calc(100% + 8px);left:12px;right:12px;flex-direction:column;gap:0;margin:0;background:#fff;color:#0f3d64;padding:6px 22px;border-radius:20px;box-shadow:0 24px 60px rgba(6,30,52,.3);z-index:60}
+ body.mo .nav nav:not(.dock) a{padding:15px 0;border-bottom:1px solid rgba(15,61,100,.1);opacity:1;font-size:17px;color:#0f3d64;border-top:0}
+ body.mo .nav nav:not(.dock) a:last-child{border:0}
+ .nav .tel{display:none}}
