@@ -1,0 +1,165 @@
+
+/* inner-page themes: one per option, layered over inner/style.css (v5 structure) */
+html{overflow-x:clip}
+option{color:#0f3d64}
+header .logo img{height:30px}
+.sp,.art{min-width:0}
+/* ================= A  BENTO ================= */
+body.oa{background:#d7edfc;padding-top:92px}
+.oa header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100vw - 28px));background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 10px 40px rgba(15,61,100,.12)}
+.oa header .w{height:62px;padding:0 10px 0 24px}
+.oa .nav a:hover,.oa .nav a.on{border-bottom-color:var(--t)}
+.oa .btn{border-radius:999px}.oa .btn.line{border-color:rgba(15,61,100,.3)}
+.oa .ph{margin:0 14px 14px;border-radius:32px;overflow:hidden}
+.oa .ph h1{letter-spacing:-.035em}
+.oa .ph .pic{border-radius:24px}
+.oa .sc.pa,.oa .sec.pa{background:rgba(255,255,255,.4);margin:0 14px 14px;border-radius:32px}
+.oa .cc,.oa .svc,.oa .tcard,.oa .tile,.oa .ib,.oa aside .side,.oa aside .box,.oa .aida,.oa .cal5,.oa .mcal{border-radius:26px;overflow:hidden;border:0}
+.oa .cc,.oa .svc,.oa .tcard,.oa .ib,.oa aside .side,.oa .cal5,.oa .mcal{background:#fff}
+.oa .tcard{padding:10px}.oa .tcard img,.oa .tcard .init.big{border-radius:20px}.oa .tcard .tbd{padding:16px 10px}
+.oa .tcard .pill{border-radius:999px;padding:4px 12px}
+.oa .cell,.oa .ch,.oa .filters button,.oa .wk button{border-radius:999px}
+.oa .cell{border-radius:14px}.oa .cd .ch{border-radius:8px}
+.oa .art h2{border-top:0;padding-top:0}
+.oa .two-col .pic{border-radius:28px}
+.oa input,.oa select,.oa textarea{border-radius:14px}
+.oa footer{margin:14px;border-radius:32px}
+.oa .thx{border-radius:14px}
+@media(max-width:960px){.oa header{border-radius:28px}.oa header .w{height:58px}.oa .mnav{background:transparent;padding:0 22px 18px;border-top:1px solid rgba(15,61,100,.1)}.oa .hbtn{color:var(--n)}.oa .mnav a{border-bottom-color:rgba(15,61,100,.1)}}
+
+/* ================= B  NIGHT ================= */
+body.ob{background-color:#06233d;background-image:radial-gradient(900px 600px at 85% -5%,rgba(20,174,203,.22),transparent 60%),radial-gradient(800px 700px at -10% 45%,rgba(70,146,207,.18),transparent 60%);background-attachment:fixed;color:#fff;padding-top:76px}
+.ob header{position:fixed;top:0;left:0;right:0;background:rgba(6,35,61,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.ob header .w{color:#fff}.ob .nav a{color:#fff;opacity:.85}.ob .nav a:hover,.ob .nav a.on{opacity:1;border-bottom-color:var(--t)}
+.ob .btn{background:var(--t);border-color:var(--t);color:var(--n);border-radius:999px}.ob .btn:hover{background:#3cc5df;border-color:#3cc5df}
+.ob .btn.wh{background:#fff;border-color:#fff}.ob .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.ob .btn.line:hover{background:rgba(255,255,255,.12)}
+.ob header .btn{background:var(--t)}
+.ob .ph{background:transparent;color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.ob .ph h1{font-weight:800}.ob .ph p,.ob .bc,.ob .bc a{color:#bcd6ea}.ob .bc b{color:#fff}
+.ob .ph .pic{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ob .sc p,.ob .art p,.ob .ck li,.ob .faq details p{color:#bcd3e6}.ob .sc p.lead,.ob .art p.lead,.ob .sc h2,.ob .art h2,.ob .sc h3,.ob .art h3,.ob .sub{color:#fff}.ob .sub{color:#9fbdd4}
+.ob .sc.pa,.ob .sec.pa{background:rgba(255,255,255,.035)}
+.ob .cc,.ob .svc,.ob .tcard,.ob .ib,.ob aside .side,.ob .cal5,.ob .mcal{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:22px;color:#fff;overflow:hidden}
+.ob .cc{border-top:1px solid rgba(255,255,255,.13);border-top:3px solid var(--t)}
+.ob .cc h4,.ob .svc h3{color:#fff}.ob .cc p,.ob .svc p{color:#bcd3e6}
+.ob a.cc:hover,.ob .svc:hover{background:rgba(255,255,255,.11)}
+.ob .tcard{padding:10px}.ob .tcard img,.ob .tcard .init.big{border-radius:16px}.ob .tcard .tbd{padding:14px 8px}.ob .tcard h3{color:#fff}.ob .tcard small,.ob .tcard p{color:#9fbdd4}.ob .tcard .pill{border-radius:999px}
+.ob .tile{border-radius:20px}
+.ob .art h2{border-top-color:rgba(255,255,255,.2)}
+.ob .faq details{border-color:rgba(255,255,255,.15)}
+.ob .toc a{border-color:rgba(255,255,255,.12);color:#fff}.ob aside h4{color:var(--t)}
+.ob .dc b{color:#fff}.ob .dc small{color:#9fbdd4}.ob .init{background:rgba(255,255,255,.1);color:#fff}
+.ob .lnk{color:#fff}
+.ob .tb th{color:#9fbdd4}.ob .tb th b{color:#fff}.ob .tb td{border-color:rgba(255,255,255,.12)}.ob .rw span,.ob .note,.ob .also span{color:#9fbdd4}.ob .rw b{color:#fff}.ob .also{border-color:rgba(255,255,255,.12);color:#fff}
+.ob .cell{border-radius:10px}.ob .cell.e{background:transparent}
+.ob .wk button,.ob .filters button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);border-radius:999px}.ob .wk button.on,.ob .filters button.on{background:var(--t);color:var(--n);border-color:var(--t)}
+.ob .cgrid{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}.ob .cd{background:#0a3152}.ob .cd.x{background:#06233d}.ob .cd .dn{color:#fff}.ob .cd:not(.has) .dn{color:#5d7f9c}.ob .mcal .wd{color:#9fbdd4}
+.ob .ci2 small{color:#9fbdd4}
+.ob input,.ob select,.ob textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff;border-radius:14px}.ob input:focus,.ob select:focus,.ob textarea:focus{outline-color:rgba(20,174,203,.4)}
+.ob .fm h1{color:#fff}.ob .fs{border-color:rgba(255,255,255,.25)}.ob .fs h3{color:var(--t)}
+.ob .thx{background:rgba(20,174,203,.2);border-color:var(--t)}
+.ob .two-col .pic{border-radius:24px}
+.ob footer{background:#041a2e}
+@media(max-width:960px){.ob .mnav{background:#06233d;border-top-color:rgba(255,255,255,.1)}.ob .hbtn{color:#fff}.ob .mnav a{color:#fff;border-bottom-color:rgba(255,255,255,.12)}}
+
+/* ================= C  EDITORIAL ================= */
+body.oc{background:#eaf5fc}
+.oc header{background:var(--t)}.oc header .btn{background:var(--n);border-radius:6px}
+.oc .btn{border-radius:6px;border-width:2px;transition:transform .2s,box-shadow .2s}.oc .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--n)}
+.oc header .btn:hover{transform:none;box-shadow:none}
+.oc .btn.tq,.oc .art .btn,.oc .sc .btn:not(.line){background:#ef827f;border-color:var(--n);color:var(--n)}
+.oc .ph h1{font-weight:900;font-size:clamp(40px,5vw,72px);overflow-wrap:break-word;letter-spacing:-.045em;line-height:.95}
+.oc .ph .pic{border-radius:240px 240px 0 0;margin-bottom:0;min-height:300px}
+.oc .ph .in{min-height:380px}
+.oc .cc,.oc .svc,.oc .tcard,.oc .ib,.oc aside .side,.oc .cal5,.oc .mcal{background:#fff;border:2px solid var(--n);border-radius:8px;box-shadow:5px 5px 0 var(--n);overflow:hidden}
+.oc .cc{border-top:2px solid var(--n)}.oc .tcard{padding:0}.oc .tcard .tbd{padding:14px 16px 18px}.oc .tcard img,.oc .tcard .init.big{border-bottom:2px solid var(--n)}
+.oc .tile{border:2px solid var(--n);border-radius:8px}
+.oc .cell{border:2px solid var(--n);border-radius:6px}.oc .cell.e{border-color:transparent}
+.oc .wk button,.oc .filters button{border-radius:6px;font-weight:800}
+.oc .sc.pa,.oc .sec.pa{background:var(--p)}
+.oc .art h2{border-top:3px solid var(--n)}
+.oc input,.oc select,.oc textarea{border:2px solid var(--n);border-radius:6px}
+.oc .two-col .pic{border-radius:200px 200px 8px 8px}
+.oc .tcard .pill{border:2px solid var(--n);border-radius:999px}
+.oc footer{background:var(--n)}
+
+/* ================= D  CLINICAL ================= */
+body.od{background:#fff}
+.od header{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(15,61,100,.12)}
+.od .nav a{font-weight:600;opacity:.8}.od .nav a:hover,.od .nav a.on{opacity:1;border-bottom-color:var(--t)}
+.od .btn{border-radius:999px;border-width:1.5px}.od .btn.line{border-color:var(--n)}
+.od h1,.od h2,.od .ph h1,.od .fm h1{font-weight:300;letter-spacing:-.04em}.od .art h2,.od .sc h2{font-weight:400;letter-spacing:-.03em}
+.od .ph{background:var(--pp);color:var(--n);border-bottom:1px solid rgba(15,61,100,.12)}
+.od .ph .pic{border-radius:22px}
+.od .ph p{font-weight:500;color:#34566f}
+.od .cc,.od .svc,.od .tcard,.od .ib,.od aside .side,.od .cal5,.od .mcal{background:#fff;border:1px solid rgba(15,61,100,.14);border-radius:18px;overflow:hidden}
+.od .cc{border-top:1px solid rgba(15,61,100,.14)}.od a.cc:hover,.od .svc:hover{border-color:var(--t);background:#fff;box-shadow:0 20px 50px -24px rgba(15,61,100,.35)}
+.od .tcard{padding:10px}.od .tcard img,.od .tcard .init.big{border-radius:14px}.od .tcard .tbd{padding:14px 8px}.od .tcard .pill{border-radius:999px}
+.od .cal5,.od .mcal{border-top:1px solid rgba(15,61,100,.14)}
+.od .cell{border-radius:8px}.od .wk button,.od .filters button{border-radius:999px;border-width:1.5px}
+.od .art h2{border-top:1px solid rgba(15,61,100,.18)}
+.od .sc.pa,.od .sec.pa{background:var(--pp)}
+.od aside .box{border-radius:18px}
+.od .tile{border-radius:16px}
+.od input,.od select,.od textarea{border-radius:12px;border-width:1px}
+.od .two-col .pic{border-radius:22px}
+.od .fs{border-top-width:1px}
+
+/* ================= E  AURORA ================= */
+body.oe{background:#eef7fd;padding-top:92px}
+body.oe:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 60vw at -10% -10%,rgba(20,174,203,.45),transparent 60%),radial-gradient(55vw 55vw at 110% 15%,rgba(70,146,207,.4),transparent 60%),radial-gradient(45vw 45vw at 40% 110%,rgba(239,130,127,.3),transparent 60%),linear-gradient(180deg,#f2f9fe,#e6f3fb)}
+.oe header{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100vw - 28px));background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.75);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 40px -12px rgba(15,61,100,.2)}
+.oe header .w{height:60px;padding:0 10px 0 24px}
+.oe .nav a:hover,.oe .nav a.on{border-bottom-color:var(--t)}
+.oe .btn{border-radius:999px}.oe .btn.line{border-color:rgba(15,61,100,.3)}
+.oe .ph{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.34));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.75);margin:0 14px 14px;border-radius:32px;overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 12px 40px -12px rgba(15,61,100,.18)}
+.oe .ph h1{font-weight:300;letter-spacing:-.04em}.oe .ph p{font-weight:500;color:#34566f}
+.oe .ph .pic{border-radius:24px}
+.oe .cc,.oe .svc,.oe .tcard,.oe .ib,.oe aside .side,.oe .cal5,.oe .mcal,.oe .sc.pa .w>.filters+.mcal{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 12px 40px -12px rgba(15,61,100,.18);border-radius:26px;overflow:hidden}
+.oe .cc{border-top:1px solid rgba(255,255,255,.75)}.oe a.cc:hover,.oe .svc:hover{background:rgba(255,255,255,.85)}
+.oe .tcard{padding:10px}.oe .tcard img,.oe .tcard .init.big{border-radius:18px}.oe .tcard .tbd{padding:14px 8px}.oe .tcard .pill{border-radius:999px}
+.oe .cd{background:rgba(255,255,255,.7)}.oe .cd.x{background:rgba(255,255,255,.3)}.oe .cgrid{background:rgba(15,61,100,.1)}
+.oe .cell{border-radius:14px}.oe .wk button,.oe .filters button{border-radius:999px;background:rgba(255,255,255,.6)}.oe .wk button.on,.oe .filters button.on{background:var(--n)}
+.oe .sc.pa,.oe .sec.pa{background:transparent}
+.oe .art h2{border-top:0;padding-top:0}
+.oe aside .box{border-radius:26px}.oe .tile{border-radius:22px}
+.oe input,.oe select,.oe textarea{border-radius:14px;background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.oe .two-col .pic{border-radius:28px}
+.oe footer{margin:14px;border-radius:32px}
+@media(max-width:960px){.oe header{border-radius:28px}.oe header .w{height:56px}.oe .mnav{background:transparent;padding:0 22px 18px;border-top:1px solid rgba(15,61,100,.1)}.oe .hbtn{color:var(--n)}.oe .mnav a{border-bottom-color:rgba(15,61,100,.1)}}
+
+/* ================= F  NAVIGATOR ================= */
+body.of{background:#eaf5fc}
+.of header{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(15,61,100,.1)}
+.of .nav a:hover,.of .nav a.on{border-bottom-color:var(--t)}
+.of .btn{border-radius:12px}.of .btn.line{border-color:rgba(15,61,100,.35)}
+.of .ph{position:relative;isolation:isolate;margin:12px;border-radius:32px;overflow:hidden;background:var(--n);color:#fff}
+.of .ph .in{display:flex;align-items:flex-end;min-height:min(520px,62svh)}
+.of .ph .tx{padding:60px max(28px,calc((100vw - 1280px)/2 + 12px));width:100%}
+.of .ph .pic{position:absolute;inset:0;margin:0;z-index:-2;min-height:0;animation:zm 20s ease-out both}
+.of .ph:not(.nopic):after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,40,66,.92),rgba(8,40,66,.4) 55%,rgba(8,40,66,.2))}
+@keyframes zm{from{transform:scale(1.1)}to{transform:none}}
+.of .ph h1{font-weight:300;letter-spacing:-.04em;font-size:clamp(40px,5.6vw,84px);line-height:1}
+.of .ph p,.of .bc,.of .bc a{color:#fff}.of .ph p{font-weight:500;opacity:.92}
+.of .ph .btn.wh{background:#ef827f;border-color:#ef827f}
+.of .ph.nopic{background:linear-gradient(135deg,#0f3d64,#14688a)}
+.of .cc,.of .svc,.of .tcard,.of .ib,.of aside .side,.of .cal5,.of .mcal{background:#fff;border:0;border-radius:20px;overflow:hidden}
+.of .cc{border-top:0;border-left:4px solid var(--t)}
+.of .tcard{padding:10px}.of .tcard img,.of .tcard .init.big{border-radius:14px}.of .tcard .tbd{padding:14px 8px}.of .tcard .pill{border-radius:6px}
+.of .cal5,.of .mcal{border-top:0}
+.of .cell{border-radius:10px}.of .wk button,.of .filters button{border-radius:10px}
+.of .art h2{border-top:0;padding-top:0;font-weight:300;letter-spacing:-.035em}.of .sc h2{font-weight:300;letter-spacing:-.035em}
+.of .sc.pa,.of .sec.pa{background:#fff}
+.of aside .box{border-radius:20px}.of .tile{border-radius:18px}
+.of input,.of select,.of textarea{border-radius:12px}
+.of .two-col .pic{border-radius:24px}
+@media(max-width:960px){.of .ph .tx{padding:44px 24px}.of .ph .in{min-height:380px}.of .mnav{background:#fff;border-top-color:rgba(15,61,100,.1)}.of .hbtn{color:var(--n)}.of .mnav a{border-bottom-color:rgba(15,61,100,.1)}}
+@media(max-width:960px){.od .mnav,.oc .mnav{border-top-color:rgba(15,61,100,.1)}.od .mnav{background:#fff}.od .hbtn{color:var(--n)}.od .mnav a{border-bottom-color:rgba(15,61,100,.1)}}
+
+.od .ph .btn.line,.oe .ph .btn.line{color:var(--n)!important;border-color:rgba(15,61,100,.45)!important}
+.oe .ph{color:var(--n)}
+.od .ph .btn.wh,.oe .ph .btn.wh{background:var(--n);border-color:var(--n);color:#fff}
+.oa .ph .btn.wh{background:#fff}
+.of .ph .btn.line{color:#fff!important;border-color:#fff!important}
+.oc .ph .in{grid-template-columns:minmax(0,max(50%,calc((100vw - 1200px)/2 + 600px))) minmax(0,1fr)}
+@media(max-width:960px){.oc .ph .in{grid-template-columns:1fr}}
