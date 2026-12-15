@@ -352,3 +352,34 @@ body.ok{background:#fff}
 .ok .sc.pa,.ok .sec.pa{background:var(--pp)}.ok .art h2{border-top:3px solid var(--t)}.ok input,.ok select,.ok textarea{border-radius:12px;border-width:1.5px}.ok .two-col .pic{border-radius:200px 200px 16px 16px}
 .ok .wk button.on,.ok .filters button.on{background:var(--n)}
 @media(max-width:960px){.ok .ph{background:linear-gradient(180deg,var(--t) 0 62%,#ef827f 62%)}.ok .mnav{background:#fff}}
+
+body.ol{background:#fff}
+.ol header{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(15,61,100,.12)}
+.ol .nav a{font-weight:600;opacity:.8}.ol .nav a:hover,.ol .nav a.on{opacity:1;border-bottom-color:var(--t)}
+.ol .btn{border-radius:999px;border-width:1.5px}.ol .btn.line{border-color:var(--n)}
+.ol h1,.ol h2,.ol .ph h1,.ol .fm h1{font-weight:300;letter-spacing:-.04em}.ol .art h2,.ol .sc h2{font-weight:400;letter-spacing:-.03em}
+.ol .ph{background:var(--pp);color:var(--n);border-bottom:1px solid rgba(15,61,100,.12)}
+.ol .ph .pic{border-radius:22px}
+.ol .ph p{font-weight:500;color:#34566f}
+.ol .cc,.ol .svc,.ol .tcard,.ol .ib,.ol aside .side,.ol .cal5,.ol .mcal{background:#fff;border:1px solid rgba(15,61,100,.14);border-radius:18px;overflow:hidden}
+.ol .cc{border-top:1px solid rgba(15,61,100,.14)}.ol a.cc:hover,.ol .svc:hover{border-color:var(--t);background:#fff;box-shadow:0 20px 50px -24px rgba(15,61,100,.35)}
+.ol .tcard{padding:10px}.ol .tcard img,.ol .tcard .init.big{border-radius:14px}.ol .tcard .tbd{padding:14px 8px}.ol .tcard .pill{border-radius:999px}
+.ol .cal5,.ol .mcal{border-top:1px solid rgba(15,61,100,.14)}
+.ol .cell{border-radius:8px}.ol .wk button,.ol .filters button{border-radius:999px;border-width:1.5px}
+.ol .art h2{border-top:1px solid rgba(15,61,100,.18)}
+.ol .sc.pa,.ol .sec.pa{background:var(--pp)}
+.ol aside .box{border-radius:18px}
+.ol .tile{border-radius:16px}
+.ol input,.ol select,.ol textarea{border-radius:12px;border-width:1px}
+.ol .two-col .pic{border-radius:22px}
+.ol .fs{border-top-width:1px}
+
+
+body.ol{background:#fff;color:#0f3d64}
+.ol header{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(15,61,100,.14)}.ol .nav a{font-weight:600}
+.ol .btn{border-radius:6px;border-width:1.5px;box-shadow:none}.ol .btn:hover{transform:none;box-shadow:none}.ol header .btn,.ol .art .btn,.ol .sc .btn:not(.line){background:#0f3d64;border-color:#0f3d64;color:#fff}
+.ol .ph{background:#0f3d64;color:#fff;border-bottom:3px solid var(--t)}.ol .ph h1{font-weight:700;letter-spacing:-.035em}.ol .ph p,.ol .ph .bc,.ol .ph .bc a{color:#d7e6f3}.ol .ph .bc b{color:#fff}
+.ol .ph .pic{border-radius:8px;box-shadow:none}.ol .ph .btn.wh{background:#fff;border-color:#fff;color:#0f3d64!important}.ol .ph .btn.line{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+.ol .cc,.ol .svc,.ol .tcard,.ol .ib,.ol aside .side,.ol .cal5,.ol .mcal{background:#fff;border:1px solid rgba(15,61,100,.14);border-radius:8px;box-shadow:none}
+.ol a.cc:hover,.ol .svc:hover{box-shadow:0 14px 30px -16px rgba(15,61,100,.35);border-color:var(--t)}.ol .tcard img,.ol .tcard .init.big,.ol .two-col .pic{border-radius:6px}
+.ol aside .box{background:#0f3d64!important;color:#fff!important}.ol aside .box .btn.wh{color:#0f3d64!important}.ol .sc.pa,.ol .sec.pa{background:#f4f7f9}.ol .art h2{border-top:2px solid #0f3d64}.ol input,.ol select,.ol textarea{border-radius:6px}
