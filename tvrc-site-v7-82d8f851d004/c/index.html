@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>TVRC | Option C: Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><div class="w"><a class="logo" href="#top"><img src="../assets/logo_white.png" alt="TVRC, The Veterinary Referral Centre"></a>
+<nav><a href="#services">Services</a><a href="#people">Specialists</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav><button class="btn nv" data-refer>Refer a case</button></div></header>
+<main id="top">
+<section class="hero"><div class="w hg">
+ <div class="ht"><span class="kick">Referral only &middot; Dubai</span><h1>Specialist<br>led<i>.</i></h1><p>Board-certified specialists, CT, MRI and an in-house lab. For veterinary professionals who need a second set of expert hands.</p>
+ <div class="row"><button class="btn co" data-refer>Refer a case</button><a class="tl" href="#people">Meet the specialists</a></div></div>
+ <div class="arch"><img src="../assets/s-forvet.jpg" alt="TVRC surgical team with a patient"><span class="badge"><b>1,700+</b>cases referred in 2026</span></div>
+</div></section>
+
+<section class="aud"><div class="w ag"><div class="a1"><small>For vets</small><h2>Send us the cases that need a specialist.</h2><button class="btn wh" data-refer>Refer online</button></div><div class="a2"><small>For pet owners</small><h2>Your vet makes the referral. We do not take direct bookings.</h2><a class="btn ol" href="#contact">Contact us</a></div></div></section>
+
+<section class="sec" id="services"><div class="w"><div class="hd"><h2>Eight services</h2><div class="arrows"><button id="pv" aria-label="Previous">&larr;</button><button id="nx" aria-label="Next">&rarr;</button></div></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Services"></div></section>
+
+<section class="sec pe" id="people"><div class="w"><div class="hd2"><h2>Meet the specialists</h2><p>Dots show who is on site this week, live from the TVRC calendar. Select a specialist to refer a case.</p></div><div class="pg" id="pg"></div>
+<details class="mo"><summary>Open the full December calendar</summary><div class="mg" id="mg"></div></details></div></section>
+
+<section class="mis"><div class="w"><small>Our mission</small><p>Specialist care for every referred patient, delivered as one team with the vet who referred them.</p></div></section>
+
+<section class="how" id="how"><div class="w hw"><div class="sticky"><h2>How a referral works</h2><b id="cnt">01</b></div>
+<ol class="st"><li data-n="01"><h3>Refer</h3><p>Use the online form, call 04 370 5598 or message us on WhatsApp. Include the history and any images.</p></li><li data-n="02"><h3>Review</h3><p>A specialist reviews the case and we confirm the next steps with you.</p></li><li data-n="03"><h3>Treat</h3><p>Diagnosis and treatment on site, with advanced imaging and an in-house lab.</p></li><li data-n="04"><h3>Report</h3><p>A full report back to you, and the patient returns to your care.</p></li></ol></div></section>
+
+<section class="num"><div class="w ng"><div><b>1,700+</b><p>cases referred across the group</p></div><div><b>500+</b><p>CT scans</p></div><div><b>~300</b><p>MRI scans</p></div></div></section>
+
+<section class="go" id="contact"><div class="w gg"><div><h2>Ready to refer?</h2><div class="row"><button class="btn wh" data-refer>Refer online</button><a class="tl wt" href="https://www.tvrc.ae/wp-content/uploads/2026/07/TVRC-Lab-request-form-NEW-November-2025-V4.pdf">Lab form</a></div></div>
+<div class="aida"><span class="av">A</span><div><b>Aida</b><small>Referral account manager</small></div><p>New to referring? Ask Aida how to get started.</p><a class="btn dk" href="https://wa.me/971566703236">Message Aida</a></div></div></section>
+</main>
+<footer class="ft"><div class="w fw"><img src="../assets/logo_white.png" alt="TVRC"><p>Al Murooj Complex, Al Omlaat St, Trade Centre Second, Dubai<br>Daily 8:00 AM to 8:00 PM &middot; 04 370 5598 &middot; info@tvrc.ae</p><span>&copy; 2026 TVRC &middot; Design prototype, option C</span></div></footer>
+<nav class="dock" aria-label="Quick actions"><button data-refer>Refer a case</button><a href="tel:043705598">Call</a><a href="https://wa.me/971566703236">WhatsApp</a></nav>
+<script src="../cal.js"></script><script src="../app.js"></script>
+<script>
+(function(){var T=TVRC;
+// rail
+var rail=document.getElementById('rail');
+rail.innerHTML=T.SP.map(function(s,i){return '<a class="rc" href="'+s.url+'" style="--c:'+s.c+';--t:'+s.t+'"><div class="ri"><img src="../assets/'+s.img+'" alt="" loading="lazy"></div><div class="rb"><small>0'+(i+1)+'</small><h3>'+s.k+'</h3><p>'+s.d+'</p></div></a>'}).join('');
+function step(d){var c=rail.querySelector('.rc');rail.scrollBy({left:d*(c.offsetWidth+20),behavior:'smooth'})}
+document.getElementById('pv').onclick=function(){step(-1)};document.getElementById('nx').onclick=function(){step(1)};
+// people
+var mon=T.monday(T.now()),days=[0,1,2,3,4].map(function(i){return T.add(mon,i)}),td=T.iso(T.now());
+document.getElementById('pg').innerHTML=Object.keys(T.DOC).map(function(k){var o=T.DOC[k],s=T.spec(k),n=T.nextFor(k);
+ var dots=days.map(function(x){var on=T.on(x).indexOf(k)>-1;return '<i class="'+(on?'on':'')+(T.iso(x)===td?' now':'')+'" title="'+T.fmt(x)+'"><span>'+x.toLocaleDateString('en-GB',{weekday:'narrow'})+'</span></i>'}).join('');
+ return '<button class="pc" data-refer="'+k+'" style="--c:'+s.c+';--t:'+s.t+'"><div class="ph"><img src="../assets/'+o.p+'" alt=""></div><span class="tag">'+k+'</span><h3>'+o.n+'</h3><div class="dots" aria-label="On site this week">'+dots+'</div><small>'+(n?'Next on site: '+T.fmt(n):'Dates on request')+'</small></button>'}).join('');
+// month grid
+var first=new Date(2026,11,1),off=first.getDay(),g='';['S','M','T','W','T','F','S'].forEach(function(x){g+='<b class="wd">'+x+'</b>'});
+for(var i=0;i<off;i++)g+='<i></i>';
+for(var d=1;d<=31;d++){var dt=new Date(2026,11,d),l=T.on(dt);g+='<div class="md'+(T.iso(dt)===td?' now':'')+'"><span>'+d+'</span>'+l.map(function(k){return '<em style="--c:'+T.spec(k).c+'" title="'+k+'"></em>'}).join('')+'</div>'}
+document.getElementById('mg').innerHTML=g;
+// sticky counter
+var lis=document.querySelectorAll('.st li'),cnt=document.getElementById('cnt');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cnt.textContent=e.target.dataset.n;lis.forEach(function(l){l.classList.toggle('on',l===e.target)})}})},{rootMargin:'-45% 0px -45% 0px'});lis.forEach(function(l){io.observe(l)});
+})();
+</script></body></html>

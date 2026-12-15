@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>TVRC | Option D: Clinical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="w"><span>Referral line <a href="tel:043705598">04 370 5598</a></span><span>Open daily 8:00 AM to 8:00 PM</span></div></div>
+<header class="nav" id="nav"><div class="w"><a class="logo" href="#top"><img src="../assets/logo_turq.png" alt="TVRC, The Veterinary Referral Centre"></a>
+<nav><a href="#services">Services</a><a href="#people">Specialists</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+<button class="btn sm" data-refer>Refer a case</button></div></header>
+<main id="top">
+<section class="hero"><div class="w hg">
+ <div class="ht"><p class="eyebrow">Veterinary referral hospital &middot; Dubai</p>
+ <h1>Specialist care,<br><em>shared</em> with your clinic.</h1>
+ <p class="lead">Board-certified specialists, CT, MRI and an in-house laboratory. Every case comes from a veterinary clinic, and returns to it.</p>
+ <div class="row"><button class="btn" data-refer>Refer a case</button><a class="lnk" href="#people">Meet the specialists <span>&rarr;</span></a></div></div>
+ <figure class="ph"><img src="../assets/s-forvet.jpg" alt="TVRC surgical team with a patient"><figcaption class="nx"><small>Next on site</small><div id="nx"></div></figcaption></figure>
+</div>
+<div class="w facts"><div><b>Referral only</b><span>Every case comes from a vet</span></div><div><b>Board-certified</b><span>Diplomates lead each case</span></div><div><b>CT, MRI and lab</b><span>Diagnostics on one site</span></div><div><b>1,700+ cases</b><span>referred across the group in 2026</span></div></div></section>
+
+<section class="sec" id="services"><div class="w"><div class="hd"><p class="eyebrow">Services</p><h2>Eight services, one referral.</h2></div>
+<div class="acc" id="acc" role="list"></div></div></section>
+
+<section class="sec tint" id="people"><div class="w"><div class="hd"><p class="eyebrow">Specialists</p><h2>The people behind each case.</h2></div>
+<div class="ppl" id="ppl"></div>
+<div class="wk"><div class="wkh"><h3>On site this week</h3><p>Live from the TVRC calendar. Dark dots mean on site.</p></div><div id="wk" class="wkg"></div></div></div></section>
+
+<section class="mis"><div class="w"><p class="eyebrow">Our mission</p><p class="big">Specialist care for every referred patient, delivered as one team with the vet who referred them.</p></div></section>
+
+<section class="sec" id="how"><div class="w"><div class="hd"><p class="eyebrow">Process</p><h2>How a referral works.</h2></div>
+<div class="tl" id="tl"><div class="rail"><i id="fill"></i></div>
+<div class="s"><b>01</b><h3>Refer</h3><p>Online form, a call or WhatsApp, with the history and any images.</p></div>
+<div class="s"><b>02</b><h3>Review</h3><p>A specialist reviews the case and we confirm next steps with you.</p></div>
+<div class="s"><b>03</b><h3>Treat</h3><p>Diagnosis and care on site, with advanced imaging and an in-house lab.</p></div>
+<div class="s"><b>04</b><h3>Report</h3><p>A full report back to you. The patient returns to your care.</p></div></div></div></section>
+
+<section class="cta" id="contact"><div class="w cg"><div><h2>Ready to refer a case?</h2><p>Use the online form or call the referral line. Urgent cases: call first.</p><div class="row"><button class="btn" data-refer>Refer online</button><a class="btn ol" href="tel:043705598">04 370 5598</a><a class="lnk" href="https://www.tvrc.ae/wp-content/uploads/2026/07/TVRC-Lab-request-form-NEW-November-2025-V4.pdf">Lab request form <span>&rarr;</span></a></div></div>
+<aside class="ai"><span class="av">A</span><div><b>Aida</b><small>Referral account manager</small><p>New to referring? Ask Aida how to get started.</p><a class="lnk" href="https://wa.me/971566703236">Message on WhatsApp <span>&rarr;</span></a></div></aside></div></section>
+</main>
+<footer class="ft"><div class="w"><img src="../assets/logo_white.png" alt="TVRC"><p>Al Murooj Complex, Al Omlaat St, Trade Centre Second, Dubai &middot; info@tvrc.ae</p><span>&copy; 2026 TVRC &middot; Design prototype, option D</span></div></footer>
+<script src="../cal.js"></script><script src="../app.js"></script>
+<script>
+(function(){var T=TVRC;
+// next on site
+var d=T.nextWorking(),same=T.iso(d)===T.iso(T.now());
+document.getElementById('nx').innerHTML='<span>'+(same?'Today':T.fmt(d))+'</span>'+T.on(d).map(function(k){var o=T.DOC[k];return '<img src="../assets/'+o.p+'" alt="'+o.n+', '+k+'" title="'+o.n+', '+k+'">'}).join('');
+// accordion
+var acc=document.getElementById('acc');
+acc.innerHTML=T.SP.map(function(s,i){return '<a class="p'+(i===0?' on':'')+'" role="listitem" href="'+s.url+'" style="--c:'+s.c+';--t:'+s.t+'"><img src="../assets/'+s.img+'" alt="" loading="lazy"><span class="vn">'+s.k+'</span><span class="ib"><small>0'+(i+1)+'</small><b>'+s.k+'</b><em>'+s.d+'</em><u>Read more &rarr;</u></span></a>'}).join('');
+function act(p){acc.querySelectorAll('.p').forEach(function(x){x.classList.toggle('on',x===p)})}
+acc.querySelectorAll('.p').forEach(function(p){p.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover) and (min-width:861px)').matches)act(p)});p.addEventListener('focus',function(){if(p.matches(':focus-visible'))act(p)});p.addEventListener('click',function(e){if(!p.classList.contains('on')&&matchMedia('(max-width:860px)').matches){e.preventDefault();act(p)}})});
+// people
+document.getElementById('ppl').innerHTML=Object.keys(T.DOC).map(function(k){var o=T.DOC[k],n=T.nextFor(k);return '<button class="pc" data-refer="'+k+'"><div class="im"><img src="../assets/'+o.p+'" alt=""></div><small>'+k+'</small><h3>'+o.n+'</h3><span>'+(n?'Next on site '+T.fmt(n):'Dates on request')+'</span></button>'}).join('');
+// week
+var m=T.monday(T.now()),days=[0,1,2,3,4].map(function(i){return T.add(m,i)}),td=T.iso(T.now());
+var h='<div class="r hr"><span></span>'+days.map(function(x){return '<span class="'+(T.iso(x)===td?'now':'')+'">'+x.toLocaleDateString('en-GB',{weekday:'short'})+' '+x.getDate()+'</span>'}).join('')+'</div>';
+Object.keys(T.DOC).forEach(function(k){h+='<div class="r"><span class="nm">'+k+'</span>'+days.map(function(x){var on=T.on(x).indexOf(k)>-1;return '<span><i class="'+(on?'on':'')+'" title="'+(on?T.DOC[k].n+', '+T.fmt(x):'')+'"></i></span>'}).join('')+'</div>'});
+document.getElementById('wk').innerHTML=h;
+// timeline fill
+var tl=document.getElementById('tl'),fill=document.getElementById('fill'),steps=tl.querySelectorAll('.s');
+function sc(){var r=tl.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));fill.style.transform=(innerWidth<=560?'scaleY(':'scaleX(')+p+')';steps.forEach(function(s,i){s.classList.toggle('on',p>=(i+.4)/steps.length-.01)})}
+addEventListener('scroll',sc,{passive:true});sc();
+document.querySelectorAll('.sec .hd,.pc,.s,.facts>div,.cg>*,.mis .big').forEach(function(x){x.classList.add('rv')});
+var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){ob.observe(x)});
+var nav=document.getElementById('nav');addEventListener('scroll',function(){nav.classList.toggle('st',scrollY>40)},{passive:true});
+})();
+</script></body></html>

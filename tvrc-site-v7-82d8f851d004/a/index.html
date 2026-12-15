@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>TVRC | Option A: Bento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="logo" href="#top"><img src="../assets/logo_turq.png" alt="TVRC, The Veterinary Referral Centre"></a>
+<nav><a href="#finder">Where to refer</a><a href="#services">Services</a><a href="#schedule">Schedule</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+<button class="pill" data-refer>Refer a case</button></header>
+<main id="top">
+<section class="bento hero">
+ <div class="tile t1"><span class="chip">Referral only &middot; Dubai</span><h1>Specialist care, referred by you.</h1><p>Board-certified specialists, advanced imaging and an in-house lab. Working alongside your clinic, never instead of it.</p><div class="row"><button class="btn dk" data-refer>Refer a case</button><a class="btn gh" href="#schedule">Who is on site</a></div></div>
+ <div class="tile t2"><img src="../assets/s-forvet.jpg" alt="TVRC surgical team with a patient"><span class="float">Open daily &middot; 8:00 AM to 8:00 PM</span></div>
+ <div class="tile t3"><h3><i class="dot"></i>On site <span id="todayLbl">today</span></h3><div id="today" class="who"></div></div>
+ <div class="tile t4"><b class="big" data-n="1700">1,700+</b><p>cases referred across the group in 2026</p><div class="mini"><span><b>500+</b> CT scans</span><span><b>~300</b> MRIs</span></div></div>
+ <div class="tile t5"><h3>Talk to the team</h3><a class="ln" href="tel:043705598"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>04 370 5598</a><a class="ln" href="https://wa.me/971566703236"><svg viewBox="0 0 24 24"><path d="M4 20l1.200-4A8 8 0 1 1 8 19z"/></svg>WhatsApp</a></div>
+</section>
+
+<section class="bento finder" id="finder">
+ <div class="tile f1"><h2>Where should this case go?</h2><p>Pick what you are seeing. We will point you to the right service and the next specialist on site.</p>
+ <div class="chips" id="chips" role="group" aria-label="Case type"></div></div>
+ <div class="tile f2" id="res" aria-live="polite"></div>
+</section>
+
+<section class="sec" id="services"><div class="hd"><h2>Eight services, one referral</h2><p>Tap a service to read how the team works.</p></div>
+<div class="bento dept" id="dept"></div></section>
+
+<section class="sec" id="schedule"><div class="hd"><h2>Specialists on site</h2><p>Live from the TVRC calendar. Select a day to refer to that specialist.</p></div>
+<div class="tile cal"><div class="tabs" id="tabs"></div><div class="scroll"><table class="ct" id="ct"></table></div><p class="nt">Also available: Orthopaedics, CT, MRI and Laboratory. Contact the team for dates. Availability is subject to confirmation.</p></div></section>
+
+<section class="bento why">
+ <div class="tile w1"><h2>Our mission</h2><p>Specialist care for every referred patient, delivered as one team with the vet who referred them.</p></div>
+ <div class="tile w2"><b>01</b><h3>Referral only</h3><p>Every case comes from a veterinary clinic.</p></div>
+ <div class="tile w3"><b>02</b><h3>Specialist led</h3><p>Diplomates lead each case.</p></div>
+ <div class="tile w4"><b>03</b><h3>No GP work</h3><p>Patients return to you.</p></div>
+ <div class="tile w5"><b>04</b><h3>One team</h3><p>You hear from us at every step.</p></div>
+</section>
+
+<section class="sec" id="how"><div class="hd"><h2>How a referral works</h2></div>
+<ol class="steps"><li class="tile"><i>1</i><h3>Refer</h3><p>Online form or a call.</p></li><li class="tile"><i>2</i><h3>Review</h3><p>A specialist reviews the case.</p></li><li class="tile"><i>3</i><h3>Treat</h3><p>Diagnosis and care on site.</p></li><li class="tile"><i>4</i><h3>Report</h3><p>A full report back to you.</p></li></ol></section>
+
+<section class="bento ctc" id="contact">
+ <div class="tile c1"><h2>Ready to refer?</h2><div class="row"><button class="btn dk" data-refer>Refer online</button><a class="btn gh" href="https://www.tvrc.ae/wp-content/uploads/2026/07/TVRC-Lab-request-form-NEW-November-2025-V4.pdf">Lab request form</a></div></div>
+ <div class="tile c2"><span class="av">A</span><h3>Aida</h3><small>Referral account manager</small><p>New to referring? Ask Aida how to get started.</p><a class="btn dk" href="https://wa.me/971566703236">Message Aida</a></div>
+ <div class="tile c3"><h3>Find us</h3><p>Al Murooj Complex, Al Omlaat St, Trade Centre Second, Dubai</p><a class="ln" href="https://www.google.com/maps/search/?api=1&query=Al+Murooj+Complex+Dubai">Open in Maps &rarr;</a></div>
+</section>
+</main>
+<footer class="ft"><img src="../assets/logo_white.png" alt="TVRC"><p>Referral-only specialist veterinary centre in Dubai.</p><span>&copy; 2026 TVRC &middot; Design prototype, option A</span></footer>
+<script src="../cal.js"></script><script src="../app.js"></script>
+<script>
+(function(){var T=TVRC;
+// today
+var d=T.nextWorking(),same=T.iso(d)===T.iso(T.now());
+document.getElementById('todayLbl').textContent=same?'today':T.fmt(d);
+document.getElementById('today').innerHTML=T.on(d).map(function(k){var o=T.DOC[k];return '<button class="w" data-refer="'+k+'"><img src="../assets/'+o.p+'" alt=""><span><b>'+o.n+'</b><small>'+k+'</small></span></button>'}).join('');
+// finder
+var map=[['Skin, ear or coat','Dermatology'],['Lump or suspected cancer','Oncology'],['Eye problem','Ophthalmology'],['Heart murmur or cough','Cardiology'],['Seizures, spine or nerves','Neurology'],['Lameness or fracture','Orthopaedics'],['Needs CT or MRI','Computed Tomography'],['Samples or blood work','Laboratory']];
+var ch=document.getElementById('chips'),res=document.getElementById('res');
+ch.innerHTML=map.map(function(m,i){return '<button class="chipb" data-k="'+m[1]+'" aria-pressed="'+(i===3)+'">'+m[0]+'</button>'}).join('');
+function show(k){var s=T.spec(k),o=T.DOC[k],n=T.nextFor(k);
+ res.style.setProperty('--c',s.c);res.style.setProperty('--t',s.t);
+ res.innerHTML='<small>Recommended service</small><h3>'+s.k+'</h3><p>'+s.d+'</p>'+(o?'<div class="who one"><img src="../assets/'+o.p+'" alt=""><span><b>'+o.n+'</b><small>'+(n?'Next on site: '+T.fmt(n):'Dates on request')+'</small></span></div>':'<p class="soft">Contact the team for the next available slot.</p>')+'<div class="row"><button class="btn lt" data-refer="'+k+'">Refer to '+s.k+'</button><a class="btn gh2" href="'+s.url+'">Read more</a></div>'}
+ch.addEventListener('click',function(e){var b=e.target.closest('.chipb');if(!b)return;ch.querySelectorAll('.chipb').forEach(function(x){x.setAttribute('aria-pressed',x===b)});show(b.dataset.k)});show('Cardiology');
+// departments
+var sz=['a','b','c','d','e','f','g','h'];
+document.getElementById('dept').innerHTML=T.SP.map(function(s,i){return '<a class="tile dp '+sz[i]+'" href="'+s.url+'" style="--c:'+s.c+';--t:'+s.t+'"><img src="../assets/'+s.img+'" alt="" loading="lazy"><span class="lb"><b>'+s.k+'</b><small>'+s.d+'</small></span><i>&rarr;</i></a>'}).join('');
+// calendar
+var start=T.monday(T.now()),tabs=document.getElementById('tabs'),ct=document.getElementById('ct');
+var weeks=[];for(var w=-1;w<3;w++){var m=T.add(T.monday(T.now()),w*7);if(m.getMonth()===11||T.add(m,4).getMonth()===11)weeks.push(m)}
+function draw(m){var days=[0,1,2,3,4].map(function(i){return T.add(m,i)}),td=T.iso(T.now());
+ var h='<thead><tr><th></th>'+days.map(function(x){return '<th class="'+(T.iso(x)===td?'now':'')+'">'+x.toLocaleDateString('en-GB',{weekday:'short'})+'<b>'+x.getDate()+'</b></th>'}).join('')+'</tr></thead><tbody>';
+ Object.keys(T.DOC).forEach(function(k){var s=T.spec(k),o=T.DOC[k],any=days.some(function(x){return T.on(x).indexOf(k)>-1});
+  h+='<tr><th scope="row"><span class="who"><img src="../assets/'+o.p+'" alt=""><span><b>'+k+'</b><small>'+o.n+'</small></span></span></th>';
+  h+=days.map(function(x){var on=T.on(x).indexOf(k)>-1;return on?'<td><button class="cell" data-refer="'+k+'" style="--c:'+s.c+';--t:'+s.t+'">'+o.s+'</button></td>':'<td><i class="cell e"></i></td>'}).join('')+'</tr>'});
+ ct.innerHTML=h+'</tbody>'}
+tabs.innerHTML=weeks.map(function(m,i){var e=T.add(m,4);return '<button data-i="'+i+'" aria-pressed="'+(T.iso(m)===T.iso(T.monday(T.now())))+'">'+m.getDate()+' '+m.toLocaleDateString('en-GB',{month:'short'})+' to '+e.getDate()+' '+e.toLocaleDateString('en-GB',{month:'short'})+'</button>'}).join('');
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw(weeks[+b.dataset.i])});
+draw(T.monday(T.now()));
+})();
+</script></body></html>

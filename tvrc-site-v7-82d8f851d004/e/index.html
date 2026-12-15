@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>TVRC | Option E: Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css"></head><body>
+<div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<header class="nav glass"><a class="logo" href="#top"><img src="../assets/logo_turq.png" alt="TVRC, The Veterinary Referral Centre"></a>
+<nav><a href="#services">Services</a><a href="#week">This week</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+<button class="btn dk sm" data-refer>Refer a case</button></header>
+<main id="top">
+<section class="hero"><span class="pillt glass"><i class="dot"></i>Referral only &middot; Open daily 8:00 AM to 8:00 PM</span>
+<h1>Where should<br>this case <em>go?</em></h1>
+<p class="lead">Describe what you are seeing. We will point you to the right specialist and show when they are next on site.</p>
+<div class="srch glass" id="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" autocomplete="off" placeholder="Try: seizures, itchy ears, lump, murmur, limping" aria-label="Describe the case" aria-controls="out"><kbd id="kb">Ctrl K</kbd></div>
+<div class="sugg" id="sg"></div>
+<div class="out" id="out" aria-live="polite"></div></section>
+
+<section class="sec" id="services"><div class="hd"><h2>Eight services</h2><p>Everything a referred patient needs, in one building.</p></div>
+<div class="gr" id="gr"></div></section>
+
+<section class="sec" id="week"><div class="hd"><h2>On site this week</h2><p>Live from the TVRC calendar. Tap a specialist to refer.</p></div>
+<div class="wk glass" id="wk"></div></section>
+
+<section class="sec"><div class="nm"><div class="glass"><b data-n="1700" data-s="+">0</b><p>cases referred across the group in 2026</p></div><div class="glass"><b data-n="500" data-s="+">0</b><p>CT scans</p></div><div class="glass"><b data-n="300" data-s="~">0</b><p>MRI scans</p></div></div></section>
+
+<section class="sec" id="how"><div class="hd"><h2>How a referral works</h2></div>
+<ol class="st"><li class="glass"><i>1</i><h3>Refer</h3><p>Online form or a call.</p></li><li class="glass"><i>2</i><h3>Review</h3><p>A specialist reviews the case.</p></li><li class="glass"><i>3</i><h3>Treat</h3><p>Diagnosis and care on site.</p></li><li class="glass"><i>4</i><h3>Report</h3><p>A full report back to you.</p></li></ol></section>
+
+<section class="cta glass" id="contact"><div><h2>Ready to refer?</h2><p>Referral only. Urgent cases: call first.</p><div class="row"><button class="btn dk" data-refer>Refer a case</button><a class="btn gl" href="tel:043705598">04 370 5598</a><a class="btn gl" href="https://wa.me/971566703236">WhatsApp</a></div></div>
+<div class="ai"><span class="av">A</span><div><b>Aida</b><small>Referral account manager</small><p>New to referring? Ask Aida how to get started.</p></div></div></section>
+</main>
+<footer class="ft"><img src="../assets/logo_turq.png" alt="TVRC"><p>Al Murooj Complex, Al Omlaat St, Trade Centre Second, Dubai</p><span>&copy; 2026 TVRC &middot; Design prototype, option E</span></footer>
+<script src="../cal.js"></script><script src="../app.js"></script>
+<script>
+(function(){var T=TVRC;
+var KW={
+Cardiology:'heart murmur cough breathing arrhythmia collapse fainting syncope cardiac heart failure echo tired exercise',
+Oncology:'cancer tumour tumor lump mass chemo chemotherapy lymphoma biopsy swelling growth',
+Neurology:'seizure seizures epilepsy spine back disc paralysis wobbly walking neck pain nerve brain stroke tremor head',
+Dermatology:'skin itch itchy ear ears allergy coat hair loss rash infection scratching paws hot spots',
+Ophthalmology:'eye eyes vision cataract glaucoma squint cloudy ulcer red eye blind tear',
+'Computed Tomography':'ct scan imaging 3d scan x-ray radiology',
+Orthopaedics:'limp limping lameness fracture joint hip knee cruciate arthritis bone mobility orthopaedic',
+Laboratory:'lab blood samples sample test pathology cytology urine histology bloodwork'};
+var sg=['Seizures','Itchy ears','Lump','Heart murmur','Limping','Cloudy eye'];
+var q=document.getElementById('q'),out=document.getElementById('out'),sgE=document.getElementById('sg');
+sgE.innerHTML=sg.map(function(s){return '<button class="chp glass" type="button">'+s+'</button>'}).join('');
+function score(k,t){var w=KW[k].split(' '),s=0;t.split(/[^a-z0-9-]+/).filter(Boolean).forEach(function(x){if(x.length<2)return;if(k.toLowerCase().indexOf(x)>-1)s+=3;w.forEach(function(y){if(y===x)s+=3;else if(x.length>=3&&(y.indexOf(x)===0||x.indexOf(y)===0))s+=2})});return s}
+function card(s){var o=T.DOC[s.k],n=T.nextFor(s.k);
+ return '<article class="rc glass" style="--c:'+s.c+';--t:'+s.t+'"><div class="ri"><img src="../assets/'+s.img+'" alt=""></div><div class="rt"><small>Recommended</small><h3>'+s.k+'</h3><p>'+s.d+'</p>'+(o?'<div class="dr"><img src="../assets/'+o.p+'" alt=""><span><b>'+o.n+'</b><small>'+(n?'Next on site: '+T.fmt(n):'Dates on request')+'</small></span></div>':'<p class="soft">Contact the team for the next available slot.</p>')+'<div class="row"><button class="btn dk sm" data-refer="'+s.k+'">Refer to '+s.k+'</button><a class="lnk" href="'+s.url+'">Read more</a></div></div></article>'}
+function run(){var t=q.value.toLowerCase().trim();
+ if(!t){out.innerHTML='';out.classList.remove('on');return}
+ var r=T.SP.map(function(s){return {s:s,v:score(s.k,t)}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}).slice(0,2);
+ out.classList.add('on');
+ out.innerHTML=r.length?r.map(function(x){return card(x.s)}).join(''):'<div class="none glass"><h3>Not sure where this one goes?</h3><p>That is fine. Send it to us and a specialist will advise on the right service.</p><div class="row"><button class="btn dk sm" data-refer>Refer, advise me</button><a class="lnk" href="tel:043705598">Call 04 370 5598</a></div></div>'}
+q.addEventListener('input',run);
+sgE.addEventListener('click',function(e){var b=e.target.closest('.chp');if(!b)return;q.value=b.textContent;run();q.focus()});
+addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.scrollIntoView({block:'center',behavior:'smooth'})}});
+if(/Mac|iPhone|iPad/.test(navigator.platform))document.getElementById('kb').textContent='\u2318 K';
+// services grid
+document.getElementById('gr').innerHTML=T.SP.map(function(s,i){return '<a class="sv glass" href="'+s.url+'" style="--c:'+s.c+';--t:'+s.t+'"><img src="../assets/'+s.img+'" alt="" loading="lazy"><span class="ov"><small>0'+(i+1)+'</small><b>'+s.k+'</b><em>'+s.d+'</em></span></a>'}).join('');
+// week strip
+var m=T.monday(T.now()),days=[0,1,2,3,4].map(function(i){return T.add(m,i)}),td=T.iso(T.now());
+document.getElementById('wk').innerHTML=days.map(function(x){var l=T.on(x),isN=T.iso(x)===td;return '<div class="dy'+(isN?' now':'')+'"><div class="dh"><small>'+x.toLocaleDateString('en-GB',{weekday:'short'})+'</small><b>'+x.getDate()+'</b></div><div class="dl">'+(l.length?l.map(function(k){var o=T.DOC[k],s=T.spec(k);return '<button data-refer="'+k+'" style="--c:'+s.c+';--t:'+s.t+'"><img src="../assets/'+o.p+'" alt=""><span><b>'+o.s+'</b><small>'+k+'</small></span></button>'}).join(''):'<p>No specialists listed</p>')+'</div></div>'}).join('');
+// counters
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();io.unobserve(el);(function f(t){var p=Math.min(1,(t-t0)/1300),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=(s==='~'?'~':'')+v.toLocaleString('en-US')+(s==='+'?'+':'');if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(function(x){io.observe(x)});
+document.addEventListener('pointermove',function(e){var c=e.target.closest('.glass');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+})();
+</script></body></html>
