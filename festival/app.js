@@ -170,7 +170,7 @@ function bard(no){
   if(HASVID.indexOf(b.no)>=0)h+='<div class="vidbox"><video controls preload="none" playsinline poster="video/'+b.no+'.jpg" src="video/'+b.no+'.mp4"></video><span class="vidcap">'+ic('play')+' Короткое видео · '+esc(b.name)+'</span></div>';
   h+='<div class="bio panel"><h2>Об исполнителе</h2><p>'+esc(b.bio)+'</p></div>';
   if(b.poster)h+='<div class="banner zoom" style="margin:1.2rem 0"><img src="'+esc(b.poster)+'" alt="Плакат: '+esc(b.name)+'" loading="lazy"></div>';
-  h+='<div class="two"><div class="panel"><h2>Бюджет и спонсоры</h2><dl class="kv"><dt>Бюджет</dt><dd><b class="gold">'+money(b.budget)+'</b> <span class="muted">ориентировочно</span></dd><dt>Спонсоры</dt><dd>'+b.sponsors.map(function(s){return '<span class="chip gold">'+esc(s)+'</span>'}).join(' ')+'</dd></dl></div>';
+  h+='<div class="two"><div class="panel"><h2>Бюджет и спонсоры</h2><dl class="kv"><dt>Бюджет</dt><dd><b class="gold">'+money(b.budget)+'</b> <span class="muted">ориентировочно</span></dd><dt>Спонсоры</dt><dd>'+(b.sponsorsHidden?'<span class="chip">Скрыты</span>':b.sponsors.map(function(s){return '<span class="chip gold">'+esc(s)+'</span>'}).join(' '))+'</dd></dl></div>';
   if(b.songs&&b.songs.length)h+='<div class="panel"><h2>Пример музыки</h2><div class="tracks" data-queue>'+b.songs.map(function(s,j){return trackHtml(s,{name:b.name},j)}).join('')+'</div></div>';
   else h+='<div class="panel"><h2>Пример музыки</h2><p class="muted">Музыкальная программа пока не объявлена.</p></div>';
   h+='</div>';
