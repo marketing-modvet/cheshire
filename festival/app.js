@@ -268,16 +268,52 @@ function prizes(){
   sect('medal',P.round1_title,rows(P.round1))+sect('star',P.special_title,rows(P.special))+
   '<p class="muted note">'+esc(P.note)+'</p>';
 }
-function odds(){
-  var O=D.fest.odds, rows=O.rows, top=1/rows[0][2];
-  var list=rows.map(function(r,i){
+function odRows(m){return ((D.fest.odds||{})[m==='pass'?'pass_rows':'rows']||[])}
+function odList(rows){
+  var top=1/rows[0][2];
+  return rows.map(function(r,i){
     var b=D.bards.filter(function(x){return x.no===r[0]})[0]||{};
     var w=Math.max(2,Math.round((1/r[2])/top*100));
     return '<a class="od" href="#/bards/'+r[0]+'" style="--c:'+((b.colorHex||['#e6c36a'])[0])+'"><span class="rk">'+(i+1)+'</span><span class="oimg">'+(b.card?'<img src="'+esc(b.card)+'" alt="" loading="lazy">':'')+'</span><span class="on"><b>'+esc(r[1])+'</b><span class="bar"><i style="width:'+w+'%"></i></span></span><span class="oq"><small>котировка</small>1:'+r[2]+'</span></a>';
   }).join('');
+}
+function odds(){
+  var O=D.fest.odds;
+  var hint='<p class="muted" style="font-size:.85rem;margin-top:-.2rem">Полоса показывает относительный вес фаворита: чем длиннее, тем ниже котировка. Нажмите на участника, чтобы открыть его страницу.</p>';
   return '<span class="kicker">Тотализатор</span><h1>Фестивальные ставки</h1><h2 class="oh">'+esc(O.title)+'</h2><p class="lead">'+esc(O.intro)+'</p>'+
-  sect('dice',O.table_title,'<p class="muted" style="font-size:.85rem;margin-top:-.2rem">Полоса показывает относительный вес фаворита: чем длиннее, тем ниже котировка. Нажмите на участника, чтобы открыть его страницу.</p><div class="odds">'+list+'</div>')+
+  '<p><a class="chip gold" href="#odw" onclick="var e=document.getElementById(\'odw\');if(e){e.scrollIntoView({behavior:\'smooth\'});return false}">'+ic('dice')+' Сделать ставку ↓</a></p>'+
+  sect('dice',O.table_title,hint+'<div class="odds">'+odList(O.rows)+'</div>')+
+  sect('dice',O.pass_title,'<p class="muted" style="font-size:.85rem;margin-top:-.2rem">'+esc(O.pass_intro||'')+'</p><div class="odds">'+odList(O.pass_rows||[])+'</div>')+
+  '<section class="fs" id="odw"><h2><span class="hicon">'+ic('coins')+'</span>Сделать ставку</h2>'+
+  '<form class="spform odform" id="odform"><input type="text" id="odn" maxlength="40" placeholder="Ваше имя" autocomplete="off" required><input type="number" id="oda" min="1" max="1000000" step="1" placeholder="Сумма, GP" required><select id="odm"><option value="win">Победа в турнире</option><option value="pass">Проход во второй раунд</option></select><select id="odb"></select><button type="submit" class="fbtn on">Поставить</button><span class="odprev" id="odp"></span></form>'+
+  '<h3 class="odh">Принятые ставки</h3><div id="odl"><p class="spload">Загрузка\u2026</p></div></section>'+
   '<div class="rule notes-box">'+O.notes.map(function(n){return '<p>'+esc(n)+'</p>'}).join('')+'</div>';
+}
+function odRender(){
+  var el=$('#odl'); if(!el||!SPS)return; var bets=(SPS.bets||[]).slice().reverse();
+  if(!bets.length){el.innerHTML='<p class="muted">Пока ни одной ставки. Сделайте первую!</p>';return}
+  var totA=0,totW=0;
+  var h=bets.map(function(e){
+    var r=odRows(e.m).filter(function(x){return x[0]===e.b})[0]||[e.b,'?'];
+    var win=Math.round(e.a*e.c); totA+=e.a; totW+=win;
+    return '<div class="odbet"><div class="odwho"><b>'+esc(e.n)+'</b><span class="muted">'+(e.m==='pass'?'Проход во второй раунд':'Победа в турнире')+' · '+esc(r[1])+' · 1:'+e.c+'</span></div><div class="odamt"><small>ставка</small>'+money(e.a)+'</div><div class="odwin"><small>возможный выигрыш</small>'+money(win)+'</div><button type="button" class="fbtn" data-rm="'+esc(e.id)+'" title="Отозвать ставку">✕</button></div>';
+  }).join('');
+  el.innerHTML=h+'<p class="odtot">Всего ставок: <b>'+bets.length+'</b> · на сумму <b>'+money(totA)+'</b> · возможные выплаты <b>'+money(totW)+'</b></p>';
+}
+function odBind(){
+  stStart();
+  var nm=$('#odn'); try{nm.value=localStorage.getItem('festival-bettor')||''}catch(e){}
+  function cur(){var m=$('#odm').value,b=$('#odb').value;return odRows(m).filter(function(r){return r[0]===b})[0]}
+  function prev(){var a=parseInt($('#oda').value,10),r=cur(); $('#odp').innerHTML=(a>0&&r)?'Возможный выигрыш: <b>'+money(Math.round(a*r[2]))+'</b>':''}
+  function fill(){var m=$('#odm').value,sel=$('#odb'),old=sel.value; sel.innerHTML=odRows(m).map(function(r){return '<option value="'+r[0]+'">'+esc(r[1])+' · 1:'+r[2]+'</option>'}).join(''); if(old)sel.value=old; prev()}
+  fill();
+  $('#odm').addEventListener('change',fill); $('#odb').addEventListener('change',prev); $('#oda').addEventListener('input',prev);
+  $('#odform').addEventListener('submit',function(e){
+    e.preventDefault(); var n=nm.value.trim(),a=parseInt($('#oda').value,10),m=$('#odm').value,b=$('#odb').value;
+    if(!n||!(a>0))return;
+    spAct({a:'bet_add',n:n,amt:a,m:m,b:b}).then(function(ok){ if(ok){ try{localStorage.setItem('festival-bettor',n)}catch(e){} $('#oda').value=''; prev(); spToast('Ставка принята') } });
+  });
+  $('#odl').addEventListener('click',function(e){var x=e.target.closest('[data-rm]'); if(!x)return; if(!confirm('Отозвать эту ставку?'))return; spAct({a:'bet_remove',id:x.dataset.rm})});
 }
 var CATICON={'Кулинария':'utensils','Состязания':'medal','Магия и наука':'flask','Мода и торговля':'gem'};
 function evCards(cat){
@@ -390,7 +426,7 @@ function sponsors(){
    '<div class="spwrap" id="spw"><div class="spcol"><h2 class="sph">Ваши спонсоры <small>подтверждённого спонсора убрать нельзя</small></h2><div id="spl"><p class="spload">Загрузка\u2026</p></div></div><div class="spcol"><h2 class="sph">Потенциальные спонсоры <small>нажмите или перетащите на слот</small></h2><div id="spr"></div></div></div>';
 }
 function spToast(m){var t=document.createElement('div');t.className='sptoast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.classList.add('hide')},2600);setTimeout(function(){t.remove()},3100)}
-function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender(); if($('#pfw'))pfRender(); if($('#svw'))svRender()}
+function spRender(){ if(!SPS)return; if($('#spl')){$('#spl').innerHTML=spLeft(SPS); $('#spr').innerHTML=spRight(SPS)} if($('#blist'))renderBases(BKS.sort,BKS.n); if($('#bdw'))bdRender(); if($('#shw'))shRender(); if($('#tml'))tmRender(); if($('#pfw'))pfRender(); if($('#svw'))svRender(); if($('#odw'))odRender()}
 function spFetchState(quiet){
   return fetch(D.sp.api+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
     var changed=!SPS||SPS.rev!==s.rev; SPS=s; if(changed&&!spFormOpen&&!spPend&&!bdFormOpen&&bkOpen===null&&!tmPosForm&&!tmPplForm&&pfOpen===null&&svOpen===null)spRender(); return s;
@@ -407,7 +443,7 @@ function spAct(q){
 function stStart(){
   spFormOpen=false; spPend=null; SPS=null; spBusy=false; bdFormOpen=false; bkOpen=null;
   clearInterval(spTimer); spFetchState();
-  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team|performances|services)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
+  spTimer=setInterval(function(){ if(!/^#\/(sponsors|bases|budget|schedule|team|performances|services|odds)/.test(location.hash)){clearInterval(spTimer);return} spFetchState(true)},8000);
 }
 function spBind(){
   stStart();
@@ -902,7 +938,7 @@ function route(){
   else if(r==='expenses'){location.hash='#/budget'; return}
   else if(SOON[r])view.innerHTML=soon(r);
   else if(r==='prizes')view.innerHTML=prizes();
-  else if(r==='odds')view.innerHTML=odds();
+  else if(r==='odds'){view.innerHTML=odds(); odBind()}
   else if(r==='activities'){view.innerHTML=activities(); $('#ef').addEventListener('click',function(e){var b=e.target.closest('.fbtn');if(!b)return;this.querySelectorAll('.fbtn').forEach(function(x){x.classList.toggle('on',x===b)});$('#evlist').innerHTML=evCards(b.dataset.c)})}
   else view.innerHTML=notFound();
   document.querySelectorAll('#nav a').forEach(function(l){var on=l.dataset.r===section||(section==='home'&&l.dataset.r==='home');l.classList.toggle('on',on)});

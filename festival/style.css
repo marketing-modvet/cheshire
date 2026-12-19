@@ -679,3 +679,14 @@ p{margin:.4em 0 1em}
 .card .body{position:relative;padding-right:4.6rem;min-height:7.4rem}
 .cflag{position:absolute;right:.8rem;bottom:.9rem;width:3.4rem;height:3.4rem;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));transition:transform .25s}
 .card:hover .cflag{transform:scale(1.12) rotate(-4deg)}
+
+.odform select{flex:1 1 200px;min-width:0;padding:.55rem .8rem;border-radius:10px;border:1px solid rgba(230,195,106,.4);background:#0b0818;color:#f3e9d2;font:inherit;font-size:.9rem}
+.odform select:focus{outline:none;border-color:var(--gold)}
+.odprev{flex:1 0 100%;color:var(--muted);font-size:.9rem;min-height:1.2em}.odprev b{color:var(--gold)}
+.odh{margin:1.4rem 0 .6rem;font:600 1.4rem Cormorant,serif;color:var(--gold)}
+.odbet{display:grid;grid-template-columns:1fr auto auto auto;gap:1rem;align-items:center;padding:.6rem .9rem;margin-bottom:.5rem;border-radius:12px;border:1px solid rgba(230,195,106,.22);background:rgba(15,11,31,.5)}
+.odwho{display:flex;flex-direction:column;gap:.15rem;min-width:0}.odwho b{color:var(--cream)}.odwho .muted{font-size:.82rem}
+.odamt,.odwin{display:flex;flex-direction:column;align-items:flex-end;font:700 1.05rem Montserrat,sans-serif;color:var(--cream)}.odwin{color:var(--gold)}
+.odamt small,.odwin small{font:600 .6rem Montserrat;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.15rem}
+.odtot{margin-top:.8rem;color:var(--muted)}.odtot b{color:var(--gold)}
+@media(max-width:640px){.odbet{grid-template-columns:1fr auto;}.odamt,.odwin{align-items:flex-start}}
