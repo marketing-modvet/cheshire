@@ -690,3 +690,14 @@ p{margin:.4em 0 1em}
 .odamt small,.odwin small{font:600 .6rem Montserrat;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.15rem}
 .odtot{margin-top:.8rem;color:var(--muted)}.odtot b{color:var(--gold)}
 @media(max-width:640px){.odbet{grid-template-columns:1fr auto;}.odamt,.odwin{align-items:flex-start}}
+
+.cup{margin:2rem 0;padding:1.4rem;border-radius:20px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(80,50,140,.45),rgba(20,30,70,.55));box-shadow:0 0 36px rgba(230,195,106,.15)}
+.cup h2{margin:.2rem 0 1rem;color:var(--gold)}.cup h2.cupnew{margin-top:2rem}
+.cupposter{display:block;width:100%;height:auto;border-radius:14px}
+.cupsum{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.cupsum div{text-align:center;padding:1rem .5rem;border-radius:14px;border:1px solid rgba(230,195,106,.4);background:rgba(10,8,30,.45)}
+.cupsum span{display:block;color:var(--muted);font-size:.85rem}.cupsum b{color:var(--gold);font-size:clamp(1.3rem,4vw,2.2rem)}
+.cupcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.cupcards img{width:100%;height:auto;border-radius:10px;transition:transform .15s}
+.cupcards img:hover{transform:translateY(-4px)}
+@media(max-width:700px){.cup{padding:.8rem}.cupcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}}

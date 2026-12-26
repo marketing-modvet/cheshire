@@ -359,12 +359,24 @@ function decCalendar(){
   return '<section class="deccal"><h2>Календарь декабря 1662</h2><p class="muted" style="margin:.2rem 0 1rem">Точки отмечают дни проведения, тонкие полоски внизу клетки показывают многодневные события. Золотая рамка: первый тур музыкального конкурса, 1–7 декабря.</p><div class="calgrid">'+cells+'</div><div class="callg">'+leg+'</div></section>';
 }
 
+function goldCup(){
+  var N=["Эдриан Вейл", "Ариокси", "Амара", "Рашид Альвейр", "Клыки Бури", "Броггар", "Элиар Фаэльвин", "Раэль Монтера и Изабель Коста", "Морвейн Касс", "Валесса Дрейн", "Эсфия Бум", "Три Ласточки"];
+  var cards=N.map(function(n,i){var k=(i<9?'0':'')+(i+1);return '<img class="zoom" src="img/cup/card'+k+'.jpg" alt="'+esc(n)+'" title="'+esc(n)+'" loading="lazy">'}).join('');
+  return '<section class="cup"><span class="kicker">Новое событие · Состязания</span><h2>Кубок Золотой Лиры</h2>'+
+  '<img class="cupposter zoom" src="img/cup/poster_cup.jpg" alt="Кубок Золотой Лиры: турнир по карточной игре «Легенды Альраанира»">'+
+  '<div class="cupsum"><div><span>Призовой фонд</span><b>'+money(300000)+'</b></div><div><span>Взнос за участие</span><b>'+money(4000)+'</b></div></div>'+
+  '<p class="lead">Турнир по карточной игре «Легенды Альраанира». Играть будут по новой игровой системе, которую представят 20 ноября.</p>'+
+  '<h2 class="cupnew">Новый набор карт «Двенадцать струн Лорисанны»</h2>'+
+  '<img class="cupposter zoom" src="img/cup/poster_cards.jpg" alt="Легенды Альраанира: Двенадцать струн Лорисанны, набор из 12 карт бардов" loading="lazy">'+
+  '<div class="cupcards">'+cards+'</div></section>';
+}
+
 function activities(){
   var E=D.fest.events, A=D.acts;
   var f='<button class="fbtn on" data-c="">Все</button>'+E.cats.map(function(c){return '<button class="fbtn" data-c="'+esc(c)+'">'+ic(CATICON[c])+' '+esc(c)+'</button>'}).join('');
   var h='<span class="kicker">Целый месяц в Лорисанне</span><h1>Мероприятия и активности фестиваля</h1><p class="lead">'+esc(E.intro)+'</p>'+
   '<a class="feature" href="#/rules"><span class="evi big">'+ic('lute')+'</span><div><span class="where">Главное событие · первый тур 1–7 декабря</span><h3>Музыкальный конкурс «Двенадцать Струн Лорисанны»</h3><p>Двенадцать участников, шесть районов, пять обязательных выступлений. Правила, призы и ставки — в соседних разделах.</p></div></a>'+
-  decCalendar()+'<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
+  decCalendar()+goldCup()+'<div class="filters" id="ef">'+f+'</div><div class="evgrid" id="evlist">'+evCards('')+'</div>';
   if(A&&A.items&&A.items.length&&!A.hidden){
     h+='<h2 style="margin-top:2.4rem">'+esc(E.team_title)+'</h2>'+(A.draft?'<p><span class="draft">ЧЕРНОВИК · идеи для выбора и правок</span></p>':'')+'<p class="lead">'+esc(A.intro)+'</p><div class="grid" style="margin-top:1.2rem">'+
     A.items.map(function(a){return '<div class="panel act"><span class="where">'+esc(a.where)+'</span><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.what)+'</p><div class="row"><b>Подходит:</b> '+esc(a.who)+'</div><div class="row"><b>Награда:</b> '+esc(a.reward)+'</div></div>'}).join('')+'</div>';
