@@ -117,3 +117,40 @@ footer{text-align:center;color:var(--muted);font:italic 600 1.1rem "Cormorant",s
 @media(max-width:700px){.patch.entry{grid-template-columns:minmax(0,1fr)}.entry>.art,.entry:nth-child(even)>.art{order:0;min-height:0;height:auto;aspect-ratio:3/2;border-radius:15px 15px 0 0}
 .timeline{padding-left:18px}.timeline::before{left:3px}.timeline>.patch::before{left:-19px;width:8px;height:8px}.latest img{width:100px}.latest b{font-size:1.25rem}.note>.banner{height:170px}.shero{min-height:200px}.entry>.pad,.note>.pad{padding:12px 14px 16px}}
 @media(min-width:701px){.top{gap:14px}nav{flex-wrap:wrap;overflow:visible;gap:2px}nav a{padding:5px 8px;font-size:.86rem}#q{width:150px}}
+
+/* interactive map */
+.wm{position:relative;margin:0 0 26px;scroll-margin-top:70px}
+.wm .tools{display:flex;gap:8px;align-items:center;margin:0 0 8px;flex-wrap:wrap}.wm .tools span{color:var(--muted);font-size:.85rem;margin-left:auto}
+.wm button,.near button{font:inherit;color:var(--cream);background:#ffffff10;border:1px solid #a87c2a88;border-radius:99px;padding:4px 14px;cursor:pointer}
+.wm .scroll{overflow:auto;max-height:78vh;border:1px solid #a87c2a88;border-radius:14px;box-shadow:0 18px 50px #0008}
+.wm svg{display:block;width:100%;height:auto}
+.land{fill-opacity:.6;stroke:#fff8;stroke-width:3;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s;outline:none}
+.land:hover,.land:focus-visible{fill-opacity:.8;stroke:#fff}
+.land.sel{fill-opacity:.86;stroke:var(--gold);stroke-width:9}
+.wm.has .land:not(.sel){fill-opacity:.18}
+.wm.plain .land{fill-opacity:0;stroke-opacity:0}.wm.plain .land.sel{fill-opacity:.55;stroke-opacity:1}.wm.plain .names{display:none}
+.names text,.city text{font:700 30px "Cormorant",Georgia,serif;fill:#fff;stroke:#140f24;stroke-width:6;paint-order:stroke;text-anchor:middle;pointer-events:none}
+.city{pointer-events:none}.city text{font-size:25px}.city circle{fill:var(--gold);stroke:#140f24;stroke-width:4}
+.pop{position:absolute;right:12px;top:52px;width:320px;max-height:calc(100% - 64px);overflow:auto;background:linear-gradient(165deg,#2a1f5c,#171134 70%);border:1px solid var(--gold);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px #000a;z-index:4;animation:appear .25s ease-out}
+.pop.left{left:12px;right:auto}
+.pop .x{position:absolute;right:8px;top:8px;padding:0 10px;font-size:1.2rem}
+.ph{display:flex;gap:12px;align-items:center;padding-right:30px}.ph h3{margin:0;font-size:1.35rem}.ph img{width:64px;flex:none}
+.ph i,.state i{display:block;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);flex:none}
+.band{height:6px;border-radius:99px;margin:10px 0;border:1px solid #ffffff44}
+.pop h4{margin:12px 0 2px;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}.pop p{margin:4px 0;font-size:.92rem}
+.near{display:flex;flex-wrap:wrap;gap:6px}.near button{font-size:.8rem;padding:3px 10px}
+button.state{background:none;border:1px solid transparent;border-radius:14px;color:var(--cream);font:inherit;font-size:.88rem;cursor:pointer;padding:8px 4px}
+button.state:hover,button.state.sel{border-color:var(--gold);background:var(--panel)}
+.state i{width:104px;height:104px;margin:3px auto 11px}
+.searching .wm{display:none}
+@media(max-width:800px){.pop,.pop.left{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55vh;z-index:10}.wm .tools span{margin-left:0}.names text,.city text{font-size:36px}}
+.wm svg.defs{position:absolute;width:0;height:0}
+.wm .view.off,.states.off{display:none}.searching .states.off{display:grid}
+.wm .eras{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.wm .eras button{font:700 1.25rem "Cormorant",serif;padding:4px 24px}.wm .eras button.on{background:var(--gold);color:#1a1230;border-color:var(--gold)}
+.names text.huge{font-size:80px}
+.pop{top:110px;max-height:calc(100% - 122px)}
+@media(max-width:800px){.pop{top:auto;max-height:55vh}.wm .eras button{font-size:1.05rem;padding:4px 14px}}
+.land[data-id="ilta"],.view[data-era="1178"] .land[data-id="sindreya"]{fill-opacity:.8}
+.wm.has .land[data-id]:not(.sel){fill-opacity:.18}.wm.has .land.sel[data-id]{fill-opacity:.86}.wm.plain .land[data-id]:not(.sel){fill-opacity:0}
+@media(min-width:701px) and (max-width:1340px){.top{gap:8px;padding:10px 12px}.logo{font-size:1.25rem}nav{gap:0}nav a{padding:4px 6px;font-size:.79rem}#q{width:105px;padding:6px 10px}}
